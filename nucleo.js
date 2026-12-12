@@ -27,6 +27,21 @@ window.DC = (function () {
 
   return {
     demo, clone,
+    /* Completa cualquier dato que falte (por ejemplo de versiones anteriores) con los valores de fábrica */
+    normalize(d) {
+      d = d || {};
+      const base = clone(window.DEFAULT_MENU);
+      const uid = () => 'x' + Math.random().toString(36).slice(2, 8);
+      const out = Object.assign({}, base, d);
+      ['brand', 'contact', 'texts', 'theme', 'combos'].forEach(k => out[k] = Object.assign({}, base[k], d[k]));
+      out.categories = (d.categories || base.categories).map(c => Object.assign(
+        { id: uid(), icon: '', nav: '', num: '', title: '', sub: '', hidden: false, items: [] }, c,
+        { items: (c.items || []).map(i => Object.assign(
+          { id: uid(), name: '', price: '', variants: [], desc: '', note: '', micro: '', pair: '', tag: '', soldOut: false, hidden: false }, i,
+          { variants: i.variants || [] })) }));
+      out.combos.items = (out.combos.items || []).map(x => Object.assign({ id: uid(), pill: '', title: '', desc: '', was: '', now: '', hidden: false }, x));
+      return out;
+    },
     /* Menú del cliente: pinta al instante (caché o carta inicial) y luego escucha cambios en vivo */
     async watch(cb) {
       cb(cached() || clone(window.DEFAULT_MENU));

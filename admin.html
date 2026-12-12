@@ -39,6 +39,7 @@ label{display:block;font-size:12.5px;font-weight:600;margin-bottom:10px}
 label small{font-weight:400;opacity:.7}
 input[type=text],input[type=number],input:not([type]),select,textarea{width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;color:var(--ink)}
 textarea{min-height:70px;resize:vertical}
+input,select,textarea{font-size:16px!important}  /* evita el zoom automático de iPhone al tocar un campo */
 input[type=color]{width:100%;height:40px;margin-top:4px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:2px}
 input[type=range]{width:calc(100% - 52px);vertical-align:middle;margin-top:6px}
 .chk{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px}
@@ -96,6 +97,7 @@ details.cat > summary em{color:var(--red);font-size:12px}
   </header>
   <nav class="tabs" id="tabs">
     <button data-t="carta" class="on">Carta</button>
+    <button data-t="combos">Combos</button>
     <button data-t="marca">Marca y textos</button>
     <button data-t="contacto">Contacto y WiFi</button>
     <button data-t="aspecto">Apariencia</button>
@@ -104,6 +106,7 @@ details.cat > summary em{color:var(--red);font-size:12px}
   <main id="view"></main>
 </div>
 
+<datalist id="pills"><option value="✦ Experiencia de hoy"><option value="✦ Edición limitada"><option value="✦ Solo hoy"><option value="✦ Para compartir"></datalist>
 <datalist id="tags"><option value="Estrella de la casa"><option value="Imperdible"><option value="Favorito"><option value="Nuevo"><option value="Del día"><option value="Recomendado"></datalist>
 
 <script src="firebase-config.js"></script>
@@ -140,12 +143,11 @@ const range = (label, path, min, max) => `<label>${label}<br><input type="range"
 
 /* ---------- Vistas ---------- */
 function viewCarta(){
-  return D.categories.map((c, ci) => `
+  return '<p class="hint" style="margin:0 0 12px">Escribe los precios sin la «k» (12, 7.5): el menú la agrega sola → 12k.</p>' + D.categories.map((c, ci) => `
   <details class="cat" data-key="${esc(c.id)}" ${open.has(c.id) ? 'open' : ''}>
-    <summary><span>${esc(c.icon)}</span><b>${esc(c.title) || '(sin título)'}</b>${c.hidden ? '<em>oculta</em>' : ''}<small>${c.items.length} productos</small></summary>
+    <summary><b>${esc(c.title) || '(sin título)'}</b>${c.hidden ? '<em>oculta</em>' : ''}<small>${c.items.length} productos</small></summary>
     <div class="catbody">
       <div class="grid" style="margin-top:12px">
-        <label>Icono <small>(emoji)</small><input data-c="${ci}" data-f="icon" value="${esc(c.icon)}"></label>
         <label>Número<input data-c="${ci}" data-f="num" value="${esc(c.num)}"></label>
         <label class="wide">Título<input data-c="${ci}" data-f="title" value="${esc(c.title)}"></label>
         <label class="wide">Subtítulo<input data-c="${ci}" data-f="sub" value="${esc(c.sub)}"></label>
@@ -181,12 +183,16 @@ function itemCard(ci, it, ii){
       <button class="btn sm" data-act="vOff" ${a}>Volver a precio único</button>`
     : `<div class="row2">
         <label>Nombre<input ${a} data-f="name" value="${esc(it.name)}"></label>
-        <label>Precio<input ${a} data-f="price" value="${esc(it.price)}" inputmode="decimal"></label></div>
+        <label>Precio<input ${a} data-f="price" placeholder="12" value="${esc(it.price)}" inputmode="decimal"></label></div>
        <button class="btn sm" data-act="vOn" ${a}>Varias presentaciones (grande / clásica…)</button>`}
     <label style="margin-top:10px">Descripción<textarea ${a} data-f="desc">${esc(it.desc)}</textarea></label>
     <div class="grid">
       <label>Nota pequeña <small>(ej. disponibilidad)</small><input ${a} data-f="note" value="${esc(it.note)}"></label>
       <label>Etiqueta destacada<input list="tags" ${a} data-f="tag" value="${esc(it.tag)}" placeholder="Ninguna"></label>
+    </div>
+    <div class="grid">
+      <label>Micro-etiqueta <small>(ej. Con alcohol)</small><input ${a} data-f="micro" value="${esc(it.micro)}" placeholder="Ninguna"></label>
+      <label>Sugerencia de maridaje <small>(línea en cursiva)</small><input ${a} data-f="pair" value="${esc(it.pair)}" placeholder="Ninguna"></label>
     </div>
     <div class="flags">
       <label class="chk" style="margin:0"><input type="checkbox" ${a} data-f="soldOut" ${it.soldOut ? 'checked' : ''}> Agotado hoy</label>
@@ -198,31 +204,67 @@ function itemCard(ci, it, ii){
 function viewMarca(){ return `
   <div class="panel"><h2>Cabecera</h2>
     ${fld('Nombre del negocio','brand.name')}
-    ${fld('Subtítulo bajo el nombre','brand.sub')}
     ${fld('Frase de bienvenida','brand.tagline',{area:1,hint:'Usa **así** para resaltar en ámbar'})}</div>
-  <div class="panel"><h2>Caja de venta cruzada</h2>
+  <div class="panel"><h2>Saludo según la hora</h2>
+    ${chk('Cambiar el saludo automáticamente (mañana / tarde / noche)','brand.greeting')}<div style="height:10px"></div>
+    ${fld('Mañana (5:00 a 11:59)','brand.greetMorning')}
+    ${fld('Tarde (12:00 a 18:59)','brand.greetAfternoon')}
+    ${fld('Noche (19:00 a 4:59)','brand.greetNight')}
+    ${fld('Subtítulo fijo','brand.sub',{hint:'se usa en la carta impresa y si apagas el saludo'})}</div>
+  <div class="panel"><h2>Caja «¿Antojo extra?»</h2>
     ${chk('Mostrar esta caja','texts.showUpsell')}<div style="height:10px"></div>
     ${fld('Título','texts.upsellTitle')}
-    ${fld('Texto','texts.upsellText',{area:1,hint:'**3** resalta el precio'})}</div>
+    ${fld('Texto','texts.upsellText',{area:1,hint:'**3k** resalta el precio'})}</div>
   <div class="panel"><h2>Pie de página</h2>
     ${fld('Mensaje en el celular','texts.footerScreen',{area:1})}
-    ${fld('Mensaje en la carta impresa','texts.footerPrint',{area:1})}
-    ${chk('Mostrar nota de precios','texts.showPriceNote')}<div style="height:10px"></div>
-    ${fld('Nota de precios','texts.priceNote')}</div>`; }
+    ${fld('Mensaje en la carta impresa','texts.footerPrint',{area:1})}</div>`; }
 
-function viewContacto(){ return `
-  <div class="panel"><h2>WhatsApp (botón flotante)</h2>
-    ${chk('Mostrar el botón','contact.showWa')}<div style="height:10px"></div>
-    ${fld('Número','contact.whatsapp',{hint:'con código de país, sin + ni espacios. Colombia: 57…'})}
-    ${fld('Texto del botón','contact.waLabel')}
-    ${fld('Mensaje que llega pre-escrito','contact.waMessage',{area:1})}</div>
+function viewContacto(){
+  const ig = String(getP('contact.instagram') || '').trim();
+  const warn = (!ig || ig === 'TU_USUARIO_AQUI') ? '<p class="hint" style="color:var(--red);font-weight:700">⚠ Cambia TU_USUARIO_AQUI por tu usuario real de Instagram.</p>' : '';
+  return `
+  <div class="panel"><h2>Instagram</h2>
+    ${fld('Usuario de Instagram','contact.instagram',{ph:'tu_usuario',hint:'sin @'})}
+    ${warn}
+    <p class="hint">En el pie del menú aparecen dos botones: abrir tu perfil y copiar el usuario para etiquetarte. Si lo dejas vacío, no aparecen.</p></div>
   <div class="panel"><h2>Datos del local</h2>
     ${fld('Dirección','contact.address')}
-    ${fld('Horario','contact.hours',{ph:'Lun–Dom 8:00 a.m. – 9:00 p.m.',hint:'vacío = no se muestra'})}
-    ${fld('Instagram','contact.instagram',{ph:'@tuusuario',hint:'vacío = no se muestra'})}</div>
+    ${fld('Horario','contact.hours',{ph:'Lun a Dom 8:00 a.m. a 9:00 p.m.',hint:'vacío = no se muestra'})}</div>
   <div class="panel"><h2>WiFi para clientes</h2>
     <div class="grid">${fld('Nombre de la red','contact.wifiNet')}${fld('Clave','contact.wifiPass')}</div>
     <p class="hint">Si dejas el nombre vacío, el WiFi no aparece en el menú.</p></div>`; }
+
+const fmtN = n => String(Math.round(n * 100) / 100);
+function svText(c){ const w = num(c.was), n = num(c.now); return (w > 0 && n >= 0 && w > n) ? 'Se mostrará: «Ahorras ' + fmtN(w - n) + 'k» y el precio normal tachado.' : 'Pon un precio de hoy menor al normal para mostrar el ahorro.'; }
+function viewCombos(){
+  const K = D.combos;
+  return `
+  <div class="panel"><h2>Experiencias &amp; Combos del Día</h2>
+    ${chk('Activar esta sección en el menú','combos.enabled')}
+    <p class="hint" style="margin:8px 0 12px">Si la apagas (o no tienes combos visibles), la sección y su botón en la barra superior desaparecen sin dejar espacios.</p>
+    <div class="grid">${fld('Título de la sección','combos.title',{cls:'wide'})}${fld('Subtítulo','combos.sub',{cls:'wide'})}${fld('Texto del botón en la barra','combos.navLabel')}</div></div>
+  ${K.items.map((c, ki) => comboCard(c, ki)).join('')}
+  <button class="btn pri" data-act="addCombo">+ Nuevo combo</button>`;
+}
+function comboCard(c, ki){
+  const a = `data-k="${ki}"`;
+  return `<div class="item ${c.hidden ? 'is-hidden' : ''}">
+    <div class="ihead"><b>${esc(c.title) || '(combo nuevo)'}</b>
+      <button class="btn sm" data-act="comboUp" ${a}>↑</button><button class="btn sm" data-act="comboDn" ${a}>↓</button>
+      <button class="btn sm" data-act="comboDup" ${a} title="Duplicar">⧉</button><button class="btn sm danger" data-act="comboDel" ${a}>🗑</button></div>
+    <div class="grid">
+      <label>Etiqueta superior<input ${a} data-f="pill" value="${esc(c.pill)}" list="pills" placeholder="✦ Experiencia de hoy"></label>
+      <label>Título del combo<input ${a} data-f="title" value="${esc(c.title)}" placeholder="Ritual de la Tarde"></label>
+    </div>
+    <label>Qué incluye<textarea ${a} data-f="desc">${esc(c.desc)}</textarea></label>
+    <div class="grid">
+      <label>Precio normal (suma) <small>sin k</small><input ${a} data-f="was" value="${esc(c.was)}" inputmode="decimal" placeholder="15"></label>
+      <label>Precio de hoy <small>sin k</small><input ${a} data-f="now" value="${esc(c.now)}" inputmode="decimal" placeholder="12"></label>
+    </div>
+    <p class="hint sv" style="margin:0 0 8px">${svText(c)}</p>
+    <label class="chk" style="margin:0"><input type="checkbox" ${a} data-f="hidden" ${c.hidden ? 'checked' : ''}> Ocultar este combo (sin borrarlo)</label>
+  </div>`;
+}
 
 function viewAspecto(){
   const fontsS = ['Playfair Display','Cormorant Garamond','Lora','Libre Baskerville','Cinzel'];
@@ -254,13 +296,14 @@ function viewAyuda(){ return `
     <li><b>Cambiar un precio:</b> edita el número tal como quieres que se vea (12, 7.5…).</li>
     <li><b>Imprimir:</b> botón "🖨️ Imprimir / PDF" → Ctrl + P → Guardar como PDF (activa "Gráficos de fondo"). El cliente nunca ve ese botón.</li>
     <li><b>Código QR:</b> genera uno con el enlace de tu menú (la dirección de index.html). Como el menú se actualiza solo, el QR nunca cambia.</li>
+    <li><b>Combos del día:</b> pestaña «Combos». Crea, ordena y edita cada combo; el ahorro se calcula solo. Si un día no hay promociones, apaga la sección con un toque.</li>
     <li><b>Orden:</b> ordenar de mayor a menor precio ayuda a vender más (efecto ancla).</li></ul></div>
   <div class="panel"><h2>Zona delicada</h2>
     <button class="btn danger" data-act="resetAll">Restaurar la carta inicial</button>
     <button class="btn" id="btnOut" style="margin-left:8px">Cerrar sesión</button></div>`; }
 
 function renderView(){
-  const v = { carta: viewCarta, marca: viewMarca, contacto: viewContacto, aspecto: viewAspecto, ayuda: viewAyuda }[tab]();
+  const v = { carta: viewCarta, combos: viewCombos, marca: viewMarca, contacto: viewContacto, aspecto: viewAspecto, ayuda: viewAyuda }[tab]();
   $('view').innerHTML = v;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   const o = $('btnOut'); if (o) o.onclick = async () => { await DC.logout(); location.reload(); };
@@ -275,6 +318,14 @@ $('view').addEventListener('input', e => {
   if (t.dataset.p) {
     setP(t.dataset.p, val(t));
     if (t.type === 'range') t.nextElementSibling.textContent = ' ' + t.value + '%';
+    return dirty();
+  }
+  if (t.dataset.k !== undefined && t.dataset.f !== undefined) {
+    const cb = D.combos.items[+t.dataset.k]; cb[t.dataset.f] = val(t);
+    const card = t.closest('.item');
+    if (t.dataset.f === 'hidden') card.classList.toggle('is-hidden', t.checked);
+    if (t.dataset.f === 'title') card.querySelector('.ihead b').textContent = t.value || '(combo nuevo)';
+    if (t.dataset.f === 'was' || t.dataset.f === 'now') card.querySelector('.sv').textContent = svText(cb);
     return dirty();
   }
   if (t.dataset.f !== undefined && t.dataset.c !== undefined) {
@@ -312,6 +363,11 @@ $('view').addEventListener('click', e => {
   const cats = D.categories, c = cats[ci], it = c && c.items[ii];
   let re = true;
   switch (a) {
+    case 'addCombo': D.combos.items.push({ id:uid(), pill:'✦ Experiencia de hoy', title:'', desc:'', was:'', now:'', hidden:false }); break;
+    case 'comboDel': if (!confirm('¿Eliminar este combo?')) return; D.combos.items.splice(+b.dataset.k, 1); break;
+    case 'comboUp': move(D.combos.items, +b.dataset.k, -1); break;
+    case 'comboDn': move(D.combos.items, +b.dataset.k, 1); break;
+    case 'comboDup': { const k = +b.dataset.k, cp = JSON.parse(JSON.stringify(D.combos.items[k])); cp.id = uid(); D.combos.items.splice(k + 1, 0, cp); break; }
     case 'addCat': { const id = uid(); cats.push({ id, icon:'✨', nav:'Nueva', num:String(cats.length + 1).padStart(2,'0'), title:'Nueva categoría', sub:'', hidden:false, items:[] }); open.add(id); break; }
     case 'delCat': if (!confirm('¿Eliminar la categoría "' + c.title + '" y todos sus productos?')) return; cats.splice(ci, 1); break;
     case 'catUp': move(cats, ci, -1); break;
@@ -344,15 +400,7 @@ $('btnSave').onclick = async () => {
 };
 
 /* ---------- Arranque ---------- */
-function normalize(d){
-  const base = DC.clone(window.DEFAULT_MENU);
-  const out = Object.assign({}, base, d);
-  ['brand','contact','texts','theme'].forEach(k => out[k] = Object.assign({}, base[k], d && d[k]));
-  out.categories = (d && d.categories ? d.categories : base.categories).map(c => Object.assign({ id:uid(), icon:'', nav:'', num:'', title:'', sub:'', hidden:false, items:[] }, c, {
-    items: (c.items || []).map(i => Object.assign({ id:uid(), name:'', price:'', variants:[], desc:'', note:'', tag:'', soldOut:false, hidden:false }, i, { variants: i.variants || [] }))
-  }));
-  return out;
-}
+const normalize = d => DC.normalize(d);
 
 async function enter(){
   try { D = normalize(await DC.load()); } catch (e) { $('loginErr').hidden = false; $('loginErr').textContent = 'No se pudo cargar la carta: ' + (e.message || e); showLogin(); return; }
