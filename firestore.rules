@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // La carta la puede LEER cualquiera (tus clientes) pero SOLO la puede EDITAR el dueño.
+    match /site/menu {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.auth.token.email_verified == true
+                   && request.auth.token.email == "tucorreo@gmail.com";   // <-- CAMBIA POR TU CORREO DE GOOGLE
+    }
+  }
+}

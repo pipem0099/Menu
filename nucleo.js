@@ -1,0 +1,61 @@
+/* =========================================================
+   NÚCLEO: conexión con Firebase (o MODO DEMO si no está configurado)
+   Lo usan index.html (menú del cliente) y admin.html (panel del dueño).
+   No necesitas editar este archivo.
+   ========================================================= */
+window.DC = (function () {
+  const cfg  = window.FIREBASE_CONFIG || {};
+  const demo = !cfg.apiKey || String(cfg.apiKey).indexOf('PEGA') === 0;
+  const KEY  = 'dc_menu_v1';
+  const clone = o => JSON.parse(JSON.stringify(o));
+  let fb = null;
+
+  async function boot() {
+    if (demo || fb) return;
+    const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    const [app, auth, fs] = await Promise.all([
+      import(base + 'firebase-app.js'),
+      import(base + 'firebase-auth.js'),
+      import(base + 'firebase-firestore.js')
+    ]);
+    const a = app.initializeApp(cfg);
+    fb = { auth, fs, au: auth.getAuth(a), db: fs.getFirestore(a) };
+  }
+  const cached = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  const cache  = d  => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} };
+  const ref    = () => fb.fs.doc(fb.db, 'site', 'menu');
+
+  return {
+    demo, clone,
+    /* Menú del cliente: pinta al instante (caché o carta inicial) y luego escucha cambios en vivo */
+    async watch(cb) {
+      cb(cached() || clone(window.DEFAULT_MENU));
+      if (demo) return;
+      try {
+        await boot();
+        fb.fs.onSnapshot(ref(), s => { if (s.exists()) { const d = s.data(); cache(d); cb(d); } }, () => {});
+      } catch (e) { /* sin internet: se queda con lo que ya se ve */ }
+    },
+    /* Panel: carga la carta para editar */
+    async load() {
+      if (demo) return cached() || clone(window.DEFAULT_MENU);
+      await boot();
+      const s = await fb.fs.getDoc(ref());
+      return s.exists() ? s.data() : clone(window.DEFAULT_MENU);
+    },
+    async save(d) {
+      d.updated = Date.now();
+      if (demo) { cache(d); return; }
+      await boot();
+      await fb.fs.setDoc(ref(), d);
+      cache(d);
+    },
+    async onUser(cb) {
+      if (demo) { cb({ email: 'modo-demo', demo: true }); return; }
+      await boot();
+      fb.auth.onAuthStateChanged(fb.au, cb);
+    },
+    async login()  { await boot(); await fb.auth.signInWithPopup(fb.au, new fb.auth.GoogleAuthProvider()); },
+    async logout() { if (demo) return; await boot(); await fb.auth.signOut(fb.au); }
+  };
+})();

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menú · Dulce &amp; Café</title>
+<meta name="description" content="Carta de Dulce & Café, Neira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+<style>
+/* Los colores, fuentes y fotos se controlan desde el panel (admin.html). */
+:root{
+  --paper:#F9F5EB; --ink:#3B2618; --honey:#C88A4B; --amber:#D97724;
+  --serif:'Playfair Display', Georgia, serif;
+  --sans:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cuadro-img:url('cuadro.jpg');
+  --wmp:.06; --wmh:.08; --ps:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.5;padding-bottom:90px;position:relative}
+
+/* Marcas de agua con la foto del cuadro */
+.wm{position:absolute;pointer-events:none;overflow:hidden;background:var(--cuadro-img) center/cover no-repeat}
+.wm-page{position:fixed;inset:0;z-index:0;opacity:var(--wmp)}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto}
+
+/* Botón imprimir: SOLO aparece al abrir index.html?imprimir=1 (lo usa el dueño desde el panel) */
+.print-btn{position:absolute;top:10px;right:10px;z-index:30;font:600 .68rem var(--sans);color:var(--ink);
+  background:rgba(249,245,235,.92);border:1px solid rgba(59,38,24,.4);border-radius:20px;padding:6px 11px;cursor:pointer}
+
+/* Encabezado */
+.hero{position:relative;text-align:center;padding:50px 22px 30px;border-bottom:1px solid rgba(59,38,24,.25);overflow:hidden}
+.hero .wm{inset:0;opacity:var(--wmh);z-index:0}
+.hero > *:not(.wm){position:relative;z-index:1}
+.emblem{position:relative;display:block;width:210px;max-width:62%;aspect-ratio:1.43;margin:8px auto 22px;
+  background:var(--cuadro-img) center/cover no-repeat,#FFFCF4;
+  border:2.4px solid var(--ink);outline:1px solid var(--ink);outline-offset:5px;
+  box-shadow:inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--honey)}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,8vw,2.8rem);line-height:1.1;margin:6px 0 4px}
+.brand-sub{font:600 .68rem var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 14px;max-width:260px;color:var(--honey)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor}
+.orn i{width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
+.tagline{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.12rem;max-width:30ch;margin:0 auto}
+.tagline b{font-style:normal;font-weight:700;color:var(--amber)}
+
+/* Navegación pegajosa */
+nav.cats{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid rgba(59,38,24,.3);
+  display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+nav.cats::-webkit-scrollbar{display:none}
+nav.cats a{flex:0 0 auto;text-decoration:none;color:var(--ink);font:600 .8rem var(--sans);padding:8px 15px;
+  border:1px solid rgba(59,38,24,.45);border-radius:2px;background:rgba(255,252,244,.8);transition:.2s}
+nav.cats a.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Secciones y tarjetas */
+main{padding:6px 16px 10px}
+.cat{padding-top:26px;scroll-margin-top:58px}
+.cat-head{text-align:center;margin-bottom:22px}
+.cat-num{font:600 .7rem var(--sans);letter-spacing:.3em;color:var(--honey)}
+.cat-title{font-family:var(--serif);font-weight:700;font-size:1.65rem;line-height:1.15;margin:2px 0 4px}
+.cat-sub{font-family:var(--serif);font-style:italic;opacity:.85}
+.item{position:relative;background:rgba(255,252,244,.78);border:1px solid var(--ink);padding:17px 18px 15px;margin:0 0 20px;
+  box-shadow:inset 0 0 0 4px var(--paper), inset 0 0 0 5px rgba(59,38,24,.38);break-inside:avoid}
+.item.has-tag{border-color:var(--amber);box-shadow:inset 0 0 0 4px var(--paper), inset 0 0 0 5px rgba(217,119,36,.55)}
+.item.soldout{opacity:.6}
+.tag{position:absolute;top:-10px;left:16px;background:linear-gradient(135deg,var(--honey),var(--amber));color:#fff;
+  font:700 .6rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:4px 11px;border-radius:2px;box-shadow:0 2px 5px rgba(59,38,24,.25)}
+.row{display:flex;align-items:baseline;gap:8px}
+.row + .row{margin-top:6px}
+.name{font-family:var(--serif);font-weight:600;font-size:1.1rem;line-height:1.25}
+.leader{flex:1;min-width:14px;border-bottom:1px dotted rgba(59,38,24,.45);transform:translateY(-3px)}
+.price{font:700 1.2rem var(--sans);color:var(--amber);letter-spacing:-.01em}
+.sold{font:700 .62rem var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 7px;border-radius:2px}
+.desc{margin-top:6px;font-size:.88rem;color:rgba(59,38,24,.86)}
+.note{margin-top:5px;font:italic 500 .8rem var(--sans);color:var(--honey)}
+
+/* Venta cruzada */
+.upsell{margin:34px auto 0;padding:20px;text-align:center;position:relative;z-index:1;
+  background:linear-gradient(135deg,rgba(200,138,75,.16),rgba(217,119,36,.14));
+  border:1px dashed var(--amber);outline:1px solid var(--amber);outline-offset:4px;max-width:728px;width:calc(100% - 32px);break-inside:avoid}
+.upsell h3{font-family:var(--serif);font-size:1.3rem;color:var(--amber);margin-bottom:4px}
+.upsell p{font-size:.95rem}
+.upsell b{font-size:1.15em;color:var(--amber)}
+
+/* Pie */
+footer{position:relative;z-index:1;text-align:center;padding:34px 22px 20px}
+footer p{font-family:var(--serif);font-style:italic;font-size:1.05rem;max-width:34ch;margin:0 auto 12px}
+.info{display:flex;flex-direction:column;gap:4px;font:500 .85rem var(--sans);margin:4px 0 12px}
+.info b{font-weight:700;color:var(--amber)}
+.info a{color:inherit}
+.price-note{font:500 .72rem var(--sans);opacity:.6}
+.only-print{display:none}
+
+/* Botón flotante */
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:9px;
+  text-decoration:none;background:linear-gradient(135deg,var(--honey),var(--amber));color:#fff;font:700 .85rem var(--sans);
+  padding:13px 18px;border-radius:40px;box-shadow:0 6px 18px rgba(59,38,24,.38)}
+.print-frame{display:none}
+[hidden]{display:none!important}
+@media (min-width:700px){ .emblem{width:250px} .item{padding:19px 22px 17px} }
+
+/* =========================================================
+   VERSIÓN IMPRESA — carta, 2 columnas, doble marco
+   ========================================================= */
+@page{size:letter;margin:.42in}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:var(--paper)!important}
+  body{padding:0;font-size:9pt;line-height:1.38}
+  .print-btn,nav.cats,.fab,.no-print{display:none!important}
+  .only-screen{display:none!important}
+  .only-print{display:inline!important}
+  .print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:0;bottom:0;left:0;right:0;border:2.4pt solid var(--ink)}
+  .print-frame::after{content:"";position:absolute;inset:4.5pt;border:.8pt solid var(--ink)}
+  .wm-page{position:fixed;inset:-.3in;opacity:var(--wmp);display:block}
+  .wrap{max-width:none;margin:0;padding:.2in .26in;zoom:var(--ps);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .hero{padding:2pt 0 8pt;border-bottom:.8pt solid var(--ink);margin-bottom:8pt}
+  .emblem{width:1.6in;max-width:none;margin:5pt auto 10pt;border-width:1.6pt;outline-offset:3pt}
+  .brand-name{font-size:24pt;margin:0}
+  .brand-sub{font-size:6.5pt;margin-bottom:5pt}
+  .orn{margin-bottom:5pt;max-width:2in}
+  .tagline{font-size:9.5pt;max-width:none}
+  main{padding:0;column-count:2;column-gap:.32in;column-rule:.6pt solid rgba(59,38,24,.35)}
+  .cat{padding-top:0;margin-bottom:10pt}
+  .cat-head{margin-bottom:7pt;break-after:avoid;break-inside:avoid}
+  .cat-num{font-size:6.5pt}
+  .cat-title{font-size:13.5pt;border-bottom:.8pt solid var(--ink);padding-bottom:3pt}
+  .cat-sub{font-size:8pt}
+  .item,.item.has-tag{background:none;border:0;box-shadow:none;padding:0 0 5pt;margin:0 0 5pt;border-bottom:.5pt dotted rgba(59,38,24,.4);break-inside:avoid;page-break-inside:avoid}
+  .tag{position:static;display:inline-block;margin-bottom:2pt;box-shadow:none;font-size:5.8pt;padding:1.5pt 6pt}
+  .name{font-size:10pt} .price{font-size:10.5pt} .desc{font-size:7.8pt;margin-top:1.5pt} .note{font-size:7.2pt}
+  .upsell{margin:8pt 0 0;padding:9pt 12pt;max-width:none;width:auto;outline-offset:2pt}
+  .upsell h3{font-size:11pt} .upsell p{font-size:8.5pt}
+  footer{padding:10pt 0 0;break-inside:avoid}
+  footer p{font-size:9pt;max-width:none}
+  .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4pt 18pt;font-size:8pt;margin:2pt 0 4pt}
+  .price-note{font-size:6.5pt}
+}
+</style>
+</head>
+
+<body>
+<button class="print-btn no-print" id="printBtn" hidden onclick="window.print()">🖨️ Versión para Imprimir / PDF</button>
+<div class="print-frame" aria-hidden="true"></div>
+<div class="wm wm-page" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="wm" aria-hidden="true"></div>
+    <div class="emblem" id="emblem" role="img" aria-label="Grabado de la calle tradicional"></div>
+    <h1 class="brand-name" id="bName"></h1>
+    <div class="brand-sub" id="bSub"></div>
+    <div class="orn"><i></i></div>
+    <p class="tagline" id="bTag"></p>
+  </header>
+
+  <nav class="cats no-print" id="nav" aria-label="Categorías del menú"></nav>
+  <main id="menu"></main>
+
+  <aside class="upsell" id="upsell" hidden></aside>
+
+  <footer>
+    <p id="fCta"></p>
+    <div class="info" id="info"></div>
+    <div class="price-note" id="priceNote"></div>
+  </footer>
+</div>
+
+<a class="fab no-print" id="fab" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span> <span id="fabTxt"></span></a>
+
+<script src="firebase-config.js"></script>
+<script src="datos.js"></script>
+<script src="nucleo.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const hex = (v,d) => /^#[0-9a-f]{6}$/i.test(v||'') ? v : d;
+let spy = null;
+
+/* El botón de imprimir solo aparece con ?imprimir=1 (desde el panel del dueño) */
+if (/[?&]imprimir/.test(location.search)) $('printBtn').hidden = false;
+
+const row = (n,p,sold) => `<div class="row"><span class="name">${esc(n)}</span><span class="leader"></span>${
+  sold ? '<span class="sold">Agotado</span>' : `<span class="price">${esc(p)}</span>`}</div>`;
+
+function itemHTML(i){
+  const rows = (i.variants && i.variants.length) ? i.variants.map(v => row(v.n, v.p, i.soldOut)).join('') : row(i.name, i.price, i.soldOut);
+  return `<article class="item${i.tag?' has-tag':''}${i.soldOut?' soldout':''}">
+    ${i.tag ? `<span class="tag">★ ${esc(i.tag)}</span>` : ''}
+    ${rows}
+    ${i.desc ? `<p class="desc">${esc(i.desc)}</p>` : ''}
+    ${i.note ? `<p class="note">${esc(i.note)}</p>` : ''}
+  </article>`;
+}
+
+function render(D){
+  const T = D.theme || {}, B = D.brand || {}, C = D.contact || {}, X = D.texts || {};
+  const root = document.documentElement.style;
+
+  /* Tema */
+  root.setProperty('--paper', hex(T.paper,'#F9F5EB'));
+  root.setProperty('--ink',   hex(T.ink,'#3B2618'));
+  root.setProperty('--honey', hex(T.honey,'#C88A4B'));
+  root.setProperty('--amber', hex(T.amber,'#D97724'));
+  const serif = T.serif || 'Playfair Display', sans = T.sans || 'Plus Jakarta Sans';
+  root.setProperty('--serif', `'${serif}', Georgia, serif`);
+  root.setProperty('--sans',  `'${sans}', system-ui, -apple-system, 'Segoe UI', sans-serif`);
+  const href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(serif).replace(/%20/g,'+') +
+    ':ital,wght@0,500;0,600;0,700;1,500&family=' + encodeURIComponent(sans).replace(/%20/g,'+') + ':wght@400;500;600;700&display=swap';
+  if ($('gf').getAttribute('href') !== href) $('gf').setAttribute('href', href);
+  root.setProperty('--cuadro-img', `url("${T.image || 'cuadro.jpg'}")`);
+  root.setProperty('--wmp', (T.wmPage == null ? 6 : T.wmPage) / 100);
+  root.setProperty('--wmh', (T.wmHeader == null ? 8 : T.wmHeader) / 100);
+  root.setProperty('--ps', (T.printScale || 100) / 100);
+  $('emblem').hidden = T.showEmblem === false;
+
+  /* Cabecera */
+  document.title = 'Menú · ' + (B.name || '');
+  $('bName').textContent = B.name || '';
+  $('bSub').textContent = B.sub || ''; $('bSub').hidden = !B.sub;
+  $('bTag').innerHTML = rich(B.tagline || ''); $('bTag').hidden = !B.tagline;
+
+  /* Categorías */
+  const cats = (D.categories || []).filter(c => !c.hidden && (c.items || []).some(i => !i.hidden));
+  $('nav').innerHTML = cats.map((c,k) => `<a href="#${esc(c.id)}"${k?'':' class="active"'}>${esc(c.icon||'')} ${esc(c.nav||c.title)}</a>`).join('');
+  $('menu').innerHTML = cats.map(c => `
+    <section class="cat" id="${esc(c.id)}">
+      <div class="cat-head">
+        ${c.num ? `<div class="cat-num">— ${esc(c.num)} —</div>` : ''}
+        <h2 class="cat-title">${esc(c.title)}</h2>
+        ${c.sub ? `<div class="cat-sub">${esc(c.sub)}</div>` : ''}
+      </div>
+      ${c.items.filter(i => !i.hidden).map(itemHTML).join('')}
+    </section>`).join('');
+
+  /* Venta cruzada y pie */
+  $('upsell').hidden = !(X.showUpsell && (X.upsellText || X.upsellTitle));
+  $('upsell').innerHTML = (X.upsellTitle ? `<h3>${esc(X.upsellTitle)}</h3>` : '') + `<p>${rich(X.upsellText || '')}</p>`;
+  $('fCta').innerHTML = `<span class="only-screen">${esc(X.footerScreen || '')}</span><span class="only-print">${esc(X.footerPrint || X.footerScreen || '')}</span>`;
+  $('priceNote').textContent = X.showPriceNote ? (X.priceNote || '') : '';
+
+  const ig = String(C.instagram || '').replace(/^@/,'').trim();
+  const info = [];
+  if (C.address) info.push('📍 ' + esc(C.address));
+  if (C.hours)   info.push('🕒 ' + esc(C.hours));
+  if (C.wifiNet) info.push('📶 WiFi: <b>' + esc(C.wifiNet) + '</b>' + (C.wifiPass ? ' · Clave: <b>' + esc(C.wifiPass) + '</b>' : ''));
+  if (ig)        info.push(`📷 <a href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener">@${esc(ig)}</a>`);
+  $('info').innerHTML = info.map(t => `<span>${t}</span>`).join('');
+
+  /* WhatsApp flotante */
+  const num = String(C.whatsapp || '').replace(/\D/g,'');
+  $('fab').hidden = !(C.showWa && num);
+  $('fabTxt').textContent = C.waLabel || 'Pedir por WhatsApp';
+  $('fab').href = `https://wa.me/${num}?text=${encodeURIComponent(C.waMessage || '')}`;
+
+  /* Resalta la categoría visible en la barra */
+  if (spy) spy.disconnect();
+  if ('IntersectionObserver' in window){
+    const links = [...document.querySelectorAll('#nav a')];
+    spy = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      const act = links.find(a => a.classList.contains('active'));
+      if (act) act.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+    }), {rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('.cat').forEach(s => spy.observe(s));
+  }
+}
+
+DC.watch(render);
+</script>
+</body>
+</html>
