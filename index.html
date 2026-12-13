@@ -210,6 +210,8 @@ footer p{font-family:var(--serif);font-style:normal;font-size:1.02rem;line-heigh
 .totop.show:active{transform:scale(.94)}
 .print-frame{display:none}
 .upsell-print{display:none}
+.rest,.rest-cols,.cb-split,.cb-col{display:contents}
+.pgbrk{display:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
@@ -292,17 +294,19 @@ html[data-anim].js .reveal.in{opacity:1;transform:none}
   .brand-sub{font-size:6.5pt;margin-bottom:5pt;max-width:none}
   .orn{margin-bottom:5pt;max-width:2in}
   .tagline{font-size:9.5pt;max-width:none}
-  main{padding:0;column-count:2;column-gap:.32in;column-rule:.6pt solid var(--line-strong)}
-  .cat,.cat:first-child{margin:0 0 10pt}
-  /* COMPOSICIÓN DE LA CARTA IMPRESA (2 hojas)
-     Hoja 1: portada + 1.ª sección a todo el ancho (2 columnas) + recuadro «Antojo extra»
-     Hoja 2: 2.ª sección a todo el ancho (un subgrupo por columna) y debajo las demás secciones lado a lado.
-     Ninguna sección se parte entre columnas. */
-  .cat.span{column-span:all;break-inside:avoid;margin:0 0 13pt}
-  .cat.span .cat-body{column-count:2;column-gap:.34in;column-rule:.6pt solid var(--line-strong)}
-  .cat.span .cat-body .subgroup:not(:first-child){break-before:column}
-  .cat.pbreak{break-before:page}
-  .cat:not(.span){break-inside:avoid}
+  /* COMPOSICIÓN DE LA CARTA IMPRESA (sin column-span ni alturas en vh: funciona igual en PC y en Chrome de Android)
+     Hoja 1: portada + 1.ª sección (2 columnas) + recuadro «Antojo extra».
+     Hoja 2 en adelante: las demás secciones fluyen en 2 columnas; los productos nunca se parten. */
+  main{padding:0;column-count:2;column-gap:.34in}
+  .cat{margin:0 0 12pt}
+  .cat.first{column-span:all}
+  .rest{display:block;column-span:all;break-before:page;page-break-before:always}
+  .rest-cols{display:block;column-count:2;column-gap:.34in;column-rule:.6pt solid var(--line-strong)}
+  .rest .cat,.cat{break-inside:auto}
+  .cb-split{display:grid;grid-template-columns:1fr 1fr;column-gap:.34in;align-items:start}
+  .cb-col{display:block}
+  .cb-col + .cb-col{border-left:.6pt solid var(--line-strong);margin-left:-.17in;padding-left:.17in}
+  .cat-head{break-after:avoid}
   #upsell{display:none!important}
   .upsell-print{display:block;margin:12pt 0 0;break-inside:avoid}
   .subgroup{margin:2pt 0 5pt;font-size:6.8pt;break-after:avoid;gap:6pt}
@@ -310,18 +314,18 @@ html[data-anim].js .reveal.in{opacity:1;transform:none}
   .item.has-vars{padding:6pt 0 8pt;margin:4pt 0 7pt}
   .item.has-vars .row + .row,.row-title + .row{margin-top:4pt}
   .pair-p{display:inline-block;font:600 7.2pt/1.4 var(--sans);font-style:normal;color:var(--ink);background:#F6EAD0;border:.6pt solid rgba(139,94,52,.3);margin-top:3pt;padding:2.5pt 7pt;border-radius:6pt}
-  .k{display:none}   /* en papel los precios van sin «k» */
+  html:not([data-printk="1"]) .k{display:none}   /* en papel los precios van sin «k» (se puede activar en Imprimir) */
+  .price{color:#7A3E0B!important;font-weight:800}
+  .price .k{font-weight:800;font-size:.72em;margin-left:.04em;color:inherit}
   /* Pie corrido: dirección, horario e Instagram abajo en cada hoja */
   footer{display:contents}
   #fCta{display:block;max-width:none;margin:10pt auto 0;font-size:8.5pt;text-align:center;break-inside:avoid}
   .ig-print.only-print{position:fixed;left:0;right:0;bottom:.56in;margin:0;text-align:center}
   .info{position:fixed;left:0;right:0;bottom:.36in;justify-content:center}
   .wrap{padding-bottom:.95in}
-  /* Hoja 1 con más aire: la portada respira y la primera sección llena la hoja */
-  .cat.span:not(.pbreak){margin-top:16pt}
-  .cat.span:not(.pbreak) .item{padding-bottom:9pt;margin-bottom:9pt}
-  .cat.span:not(.pbreak) .name{font-size:11.5pt} .cat.span:not(.pbreak) .price{font-size:12pt} .cat.span:not(.pbreak) .desc{font-size:8.6pt;line-height:1.45}
-  .cat.span:not(.pbreak) .cat-title{font-size:16pt}
+  .cat.first .item{padding-bottom:8pt;margin-bottom:8pt}
+  .cat.first .name{font-size:10.8pt} .cat.first .desc{font-size:8.2pt}
+  .cat.first{margin-top:12pt}
   .cat-head{margin-bottom:5pt;break-after:avoid;break-inside:avoid}
   .cat-num{font-size:6.5pt}
   .cat-title{font-size:13.5pt;margin:2pt 0;border-bottom:.8pt solid var(--ink);padding-bottom:3pt}
@@ -331,7 +335,7 @@ html[data-anim].js .reveal.in{opacity:1;transform:none}
   .row + .row{margin-top:3pt}
   .tag{position:static;display:inline-block;margin-bottom:2pt;box-shadow:none;font-size:5.8pt;padding:1.5pt 6pt}
   .tag::after{display:none}
-  .name{font-size:10pt} .price{font-size:10.5pt} .desc{font-size:7.8pt;margin-top:1.5pt} .note{font-size:7.2pt;margin-top:1.5pt}
+  .name{font-size:10pt} .price{font-size:11.5pt} .desc{font-size:7.8pt;margin-top:1.5pt} .note{font-size:7.2pt;margin-top:1.5pt}
   .micro{font-size:5.8pt;margin-top:2pt;padding:1pt 6pt} .pair{font-size:7.4pt;margin-top:2pt}
   .combos-grid{display:block;margin-top:4pt}
   .combo{background:none;border:.6pt solid var(--ink);border-radius:7pt;padding:6pt 8pt;margin:0 0 5pt;break-inside:avoid}
@@ -449,6 +453,15 @@ function itemsHTML(items){
     if (g !== last) { last = g; if (g) h = `<h3 class="subgroup"${E('item.' + i.id + '.group')}>${esc(g)}</h3>`; }
     return h + itemHTML(i);
   }).join('');
+}
+
+/* 1.ª sección: se reparte en dos columnas equilibradas (solo se separan al imprimir; en pantalla es una lista normal) */
+function splitHTML(list){
+  if (list.length < 4) return itemsHTML(list);
+  const wt = i => 1 + (String(i.desc || '').length / 70) + (i.variants && i.variants.length > 1 ? i.variants.length * .7 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0);
+  const total = list.reduce((a, i) => a + wt(i), 0); let acc = 0, k = 0;
+  for (; k < list.length - 1; k++) { acc += wt(list[k]); if (acc >= total / 2) { k++; break; } }
+  return `<div class="cb-split"><div class="cb-col">${itemsHTML(list.slice(0, k))}</div><div class="cb-col">${itemsHTML(list.slice(k))}</div></div>`;
 }
 
 function comboHTML(c){
@@ -599,7 +612,7 @@ function render(raw){
   root.setProperty('--wmh', (T.wmHeader == null ? 8 : T.wmHeader) / 100);
   root.setProperty('--ps', (T.printScale || 100) / 100);
   $('emblem').hidden = T.showEmblem === false;
-  { const h = document.documentElement; h.dataset.look = T.look || 'clasico'; h.dataset.combo = T.comboStyle || 'carta'; window.SHOWWAS = !!T.comboWas; h.dataset.anim = T.anim || 'suave'; }
+  { const h = document.documentElement; h.dataset.look = T.look || 'clasico'; h.dataset.combo = T.comboStyle || 'carta'; window.SHOWWAS = !!T.comboWas; h.dataset.anim = T.anim || 'suave'; h.dataset.printk = T.printK ? '1' : ''; }
   setTheme(document.documentElement.getAttribute('data-theme') === 'night' ? 'night' : 'day', false);
 
   /* Cabecera */
@@ -634,15 +647,15 @@ function render(raw){
       ${window.EDIT ? '<button class="ed-add" type="button" data-e="add.combo">＋ Nuevo combo</button>' : ''}
     </section>` : '';
   $('menu').innerHTML = comboSec + cats.map((c, ix) => `
-    <section class="cat${ix < 2 ? ' span' : ''}${ix === 1 ? ' pbreak' : ''}${c.hidden?' ed-hidden':''}" id="${esc(c.id)}">
+    ${ix === 1 ? '<div class="rest"><div class="rest-cols">' : ''}<section class="cat${ix === 0 ? ' first' : ''}${c.hidden?' ed-hidden':''}" id="${esc(c.id)}">
       <div class="cat-head">
         ${c.num ? `<div class="cat-num">— ${esc(c.num)} —</div>` : ''}
         <h2 class="cat-title"${E('cat.' + c.id + '.title')}>${ph(c.title,'Título de la sección')}</h2>
         ${c.sub || window.EDIT ? `<div class="cat-sub"${E('cat.' + c.id + '.sub')}>${ph(c.sub,'Subtítulo')}</div>` : ''}
       </div>
-      <div class="cat-body">${itemsHTML(c.items.filter(i => window.EDIT || !i.hidden))}</div>
+      <div class="cat-body">${ix === 0 ? splitHTML(c.items.filter(i => window.EDIT || !i.hidden)) : itemsHTML(c.items.filter(i => window.EDIT || !i.hidden))}</div>
       ${window.EDIT ? `<button class="ed-add" type="button" data-e="add.item.${esc(c.id)}">＋ Agregar producto</button>` : ''}
-    </section>`).join('');
+    </section>${ix === cats.length - 1 && ix > 0 ? '</div></div>' : ''}`).join('');
 
   /* Venta cruzada y pie */
   $('upsell').hidden = !(X.showUpsell && (X.upsellText || X.upsellTitle));
