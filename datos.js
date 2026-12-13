@@ -4,11 +4,11 @@
    Esta es la carta "de fábrica". Una vez guardes cambios desde
    admin.html, la carta real vive en Firebase y esto solo sirve
    como respaldo y para "Restaurar carta inicial".
-   Los precios se escriben SIN la "k": 12 se muestra como 12k.
+   Los precios se escriben como número: 12 se muestra como 12 (activa «Mostrar la k» en Apariencia para verlo como 12k).
    ========================================================= */
 (function(){
   let n = 0;
-  const base = o => Object.assign({ id:'i'+(++n), name:'', price:'', variants:[], desc:'', note:'', micro:'', pair:'', tag:'', soldOut:false, hidden:false }, o);
+  const base = o => Object.assign({ id:'i'+(++n), name:'', price:'', variants:[], desc:'', note:'', micro:'', pair:'', tag:'', group:'', soldOut:false, hidden:false }, o);
   const it = (name, price, desc, o) => base(Object.assign({ name, price:String(price), desc:desc||'' }, o||{}));
   const vs = (variants, desc, o) => base(Object.assign({ variants:variants.map(v=>({n:v[0],p:String(v[1])})), desc:desc||'' }, o||{}));
   const cat = (id, nav, num, title, sub, items) => ({ id, nav, num, title, sub, hidden:false, items });
@@ -40,7 +40,7 @@
     theme: {
       paper: "#F9F5EB", ink: "#3B2618", honey: "#C88A4B", amber: "#D97724",
       serif: "Playfair Display", sans: "Plus Jakarta Sans",
-      showEmblem: true, wmHeader: 8, wmPage: 6, printScale: 100,
+      showEmblem: true, wmHeader: 8, wmPage: 6, printScale: 100, showK: true, look: 'clasico', comboStyle: 'carta', comboWas: false, anim: 'suave',
       image: ""            // vacío = usa cuadro.jpg; si subes otra foto en el panel se guarda aquí
     },
     /* EJEMPLOS: edita o borra estos combos desde el panel (pestaña "Combos") */
@@ -59,36 +59,41 @@
     categories: [
       cat('calientes','Calientes','01','Calientes & Tradición','El calor de nuestra casa',[
         it('Migote Tradicional',12,'La joya de la tradición: taza humeante de chocolate o café acompañado de trozos de queso campesino derretido, pan fresco y galletas para sopar.',{tag:'Estrella de la casa', pair:'Ideal para acompañar la tarde.'}),
-        it('Capuchino con Brownie',9,'Nuestro espresso de la casa con leche cremosa y espuma aterciopelada, coronado con trozos tibios de brownie artesanal.',{tag:'Imperdible'}),
-        it('Capuchino Caramelo',9,'Café espresso suave abrazado por leche vaporizada y un toque dulce de caramelo tostado.'),
-        it('Affogato',9,'El contraste perfecto: bola cremosa de helado artesanal bañada al momento con un shot intenso de espresso caliente.'),
-        it('Mocaccino',8,'Fusión irresistible de café espresso, cacao puro y leche espumada.'),
-        it('Capuchino Clásico',7,'Equilibrio perfecto entre espresso intenso, leche sedosa y capa densa de espuma.',{pair:'Combínalo con maní sabor a avellana y café +4k.'}),
+        it('Capuchino con Brownie',9,'Nuestro espresso de la casa con leche cremosa, acompañado de un brownie sabor a maní, arequipe o chocolate.',{tag:'Imperdible'}),
+        it('Capuchino Caramelo',9,'Café espresso suave abrazado por leche vaporizada y un toque dulce de caramelo.'),
+        it('Affogato',9,'El contraste perfecto: bola de helado bañada al momento con un shot intenso de espresso caliente.'),
+        it('Mocaccino',8,'Fusión irresistible de café espresso, cacao puro y leche texturizada.'),
+        it('Capuchino Clásico',7,'Equilibrio perfecto entre espresso intenso, y capa de leche texturizada.',{pair:'Combínalo con maní sabor a avellana y café · 4'}),
         it('Milo con Masmelos',6,'Bebida caliente y reconfortante coronada con masmelos suaves que se derriten poco a poco.'),
-        it('Chocolate Caliente',5,'Tradicional, espumoso y servido bien caliente para acompañar la tarde.'),
-        it('Milo Caliente',5,'Clásico cacao malteado servido a la temperatura ideal.'),
+        it('Chocolate Caliente',4,'Tradicional, espumoso y servido tibio para acompañar el día.'),
+        it('Milo Caliente',5,'Clásico servido a la temperatura ideal.'),
         vs([['Espresso Doble',6],['Espresso Sencillo',4],['Americano',4]],'Extracción pura de café seleccionado en su punto exacto.')
       ]),
+      /* 02 · Postres: de mayor a menor precio dentro de cada subgrupo */
       cat('postres','Postres','02','Postres & Helados Artesanales','Un dulce final, hecho en casa',[
-        it('Copa de Helado con Brownie',12,'Dos bolas generosas de helado artesanal cremoso sobre brownie de chocolate húmedo, salsas y toppings crujientes.',{tag:'Favorito'}),
-        it('Copa de Helado',10,'Combinación refrescante de helado artesanal con salsas de la casa.'),
-        it('Copa de Helado con Brownie (1 Bola)',8,'El antojo justo: una bola de helado artesanal con trozo de brownie tibio.'),
-        it('Helado Artesanal (Porción)',3,'Cremoso y hecho en casa.')
+        it('Copa de Helado con Brownie Clásica',13,'Tres bolas generosas de helado con tres brownies húmedos, chantilly, salsas y toppings.',{group:'Copas con brownie'}),
+        it('Copa de Helado con Brownie Especial',10,'Dos bolas generosas de helado con dos brownies húmedos, chantilly, salsas y toppings.',{group:'Copas con brownie', tag:'Imperdible',
+          comment:'REVISAR ESCALERA: esta copa (2 bolas + 2 brownies) cuesta 10, igual que la Copa de Helado Clásica de 3 bolas sin brownie.'}),
+        it('Copa de Helado con Brownie Sencilla',8,'El antojo justo: una bola de helado con trozo de brownie, chantilly, salsas y toppings.',{group:'Copas con brownie'}),
+        it('Copa de Helado Clásica',10,'Tres bolas de helado artesanal servidas con chantilly, salsas y toppings.',{group:'Copas de helado y artesanal'}),
+        it('Copa de Helado Sencilla',8,'Dos bolas de helado cremoso coronadas con chantilly, salsas y toppings.',{group:'Copas de helado y artesanal'}),
+        it('Copa de Helado Personal',5,'Una bola de helado a tu gusto con chantilly, salsas y toppings.',{group:'Copas de helado y artesanal'}),
+        it('Helado Artesanal',3,'Cremoso y hecho en casa.',{group:'Copas de helado y artesanal'})
       ]),
       cat('frias','Frías','03','Bebidas Frías & Refrescantes','Para cualquier hora del día',[
-        vs([['Malteada Grande',15],['Malteada Clásica',11]],'Ultra cremosa, batida al instante con helado artesanal y corona de crema.'),
-        vs([['Granizado Grande',15],['Granizado Clásico',11]],'Refrescante, frappé y lleno de sabor para cualquier hora del día.'),
-        it('Sodas Saborizadas',10,'Burbujas refrescantes con toques frutales ideales para compartir.'),
+        vs([['Malteada Grande',15],['Malteada Clásica',11]],'Ultra cremosa, batida al instante con helado y corona de crema.'),
+        vs([['Granizado Grande',15],['Granizado Clásico',11]],'Refrescante, y lleno de sabor para cualquier hora del día.'),
+        it('Sodas Saborizadas',10,'Burbujas refrescantes, siropes con toques frutales ideales para compartir.'),
         it('Limonada de Cereza',10,'Cítrica, vibrante y con el dulzor justo de la cereza.'),
-        it('Limonada de Coco',9,'Cremosa, tropical y refrescante.'),
-        it('Milo Frío',9,'Batido frío y espumoso con todo el sabor del cacao.'),
-        it('Limonada Natural',5,'Recién exprimida y bien fría.')
+        it('Limonada de Coco',9,'Tropical y refrescante.'),
+        it('Milo Frío',9,'Batido frío y espumoso con todo el sabor clásico a milo.'),
+        it('Limonada Natural',6,'Recién exprimida y bien fría.')
       ]),
       cat('jugos','Jugos & más','04','Jugos Naturales, Micheladas y Otros','Sabores para compartir',[
-        it('Jugo Natural de Lulo en Agua',7,'',{micro:'Opción en leche', note:'Pregunta por disponibilidad.'}),
+        vs([['En agua',7],['En leche',8.5]],'Lulo, Maracuyá, Mango, Mora, Maracumango',{name:'Jugo Natural', note:'Pregunta por disponibilidad'}),
         vs([['Michelada de Águila Light',7.5],['Michelada de Tamarindo',6]],'Escarchadas con sal y limón.',{micro:'Con alcohol'}),
-        vs([['Maní Sabor a Avellana y Café',4],['Maní Sabor a Café',4]],'El snack crocante ideal.'),
-        vs([['Bretaña',3],['Agua',2.5]])
+        vs([['Maní Sabor a Avellana y Café',4],['Maní Sabor a Café',4]],'El snack crocante ideal.',{group:'Acompañamientos y otros'}),
+        vs([['Bretaña',3],['Agua',2.5]],'',{group:'Acompañamientos y otros'})
       ])
     ]
   };

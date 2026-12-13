@@ -54,3 +54,18 @@ Panel → **🖨️ Imprimir / PDF** → `Ctrl + P` → *Guardar como PDF*, tama
 ## Seguridad en pocas palabras
 - La clave `apiKey` de Firebase **no es secreta** (es normal que esté visible); lo que protege tu carta es `firestore.rules`.
 - Sin tu cuenta de Google, nadie puede modificar el menú.
+
+---
+
+## Novedades del panel (editar tocando)
+- **Vista previa → toca cualquier texto, precio o descripción** y se abre un editor pegado al teclado. Lo ves cambiar arriba mientras escribes. Botón **Listo** siempre visible; **Guardar** también está en la vista previa.
+- **Ordenar:** en la lista, mantén presionado ⠿ y arrastra. También ▲ ▼ en el editor rápido. Secciones: botón **Ordenar** junto a las categorías.
+- **Pestaña Textos:** nombre, frase de bienvenida, saludo, recuadro «¿Antojo extra?» y pie del menú.
+- **Precios:** escribe solo el número (12 → 12k). Si escribes «3k» dentro de un texto, se ve igual que un precio. Para resaltar palabras usa el botón **B**.
+- **Actualizar tu sitio ya publicado:** vuelve a arrastrar esta carpeta a https://app.netlify.com/drop (o `firebase deploy --only hosting`). Tus datos en Firebase no se tocan.
+
+## Carta mejorada (7 puntos)
+- Panel → pestaña **Carta** → aviso «Carta mejorada lista» → **Aplicar** (o Ajustes → *Aplicar carta mejorada*). Conserva lo agotado, contacto y apariencia. Revisa y pulsa **Guardar**; antes de guardar puedes **Descartar**.
+- Los precios se ven sin «k». Si quieres la «k» otra vez: Apariencia → *Mostrar la «k» en los precios*.
+- Subtítulos de grupo (ej. «Copas con brownie»): en el editor de cada producto → *Extras* → *Subtítulo del grupo*.
+- Impresión: `@page { margin: 0 }`, fondo y marco de borde a borde. Imprime con «Gráficos de fondo» activado y márgenes en *Ninguno*.

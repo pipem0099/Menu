@@ -129,14 +129,21 @@ main{padding:0 24px}
 .row + .row{margin-top:9px}
 .name{font-family:var(--serif);font-weight:600;font-size:1.1rem;line-height:1.3}
 .leader{flex:1;min-width:14px;border-bottom:1px dotted var(--line-strong);transform:translateY(-4px)}
-.price{font:600 1.18rem/1 var(--sans);color:var(--amber);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.k{font-size:.75em;font-weight:400;opacity:.85;margin-left:1px;letter-spacing:0}
+.price{font:600 1.18rem/1 var(--sans);color:var(--amber);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:2ch}
+.k{font-size:.74em;font-weight:inherit;font-style:normal;margin-left:.05em;letter-spacing:0;font-variant-numeric:normal}
 .sold{font:700 .62rem var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 8px;border-radius:999px}
 .desc{margin-top:9px;font-size:.9rem;line-height:1.5;color:var(--soft)}
 .micro{display:inline-block;margin-top:10px;font:600 .64rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--honey);
   border:1px solid var(--honey-line);border-radius:999px;padding:2px 10px}
 .note{margin-top:8px;font:500 .8rem var(--sans);color:var(--faint)}
 .pair{margin-top:9px;font:italic 400 .86rem/1.45 var(--serif);color:var(--honey)}
+.pair-p{display:none}   /* nota «Combínalo con…»: solo en la carta impresa */
+/* Subtítulos de grupo y productos con varias presentaciones apiladas (aire arriba y abajo) */
+.subgroup{margin:34px 0 2px;text-align:center;font:700 .68rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--honey);
+  display:flex;align-items:center;gap:12px}
+.subgroup::before,.subgroup::after{content:"";flex:1;height:1px;background:var(--honey-line)}
+.cat-head + .cat-body > .subgroup:first-child{margin-top:12px}
+.row-title + .row{margin-top:8px}
 
 /* Tarjeta destacada: SOLO productos con etiqueta (los 3 estrella) */
 .item.has-tag{background:var(--warm);border:1px solid var(--honey-line);border-radius:14px;padding:26px 18px 20px;margin:28px 0 10px}
@@ -147,17 +154,19 @@ main{padding:0 24px}
 @keyframes shimmer{0%,82%{left:-70%}100%{left:140%}}
 
 /* Combos del día */
-.combos-grid{display:grid;gap:14px;margin-top:20px}
-.combo{position:relative;background:var(--warm);border:1px solid var(--honey-line);border-radius:20px;padding:22px 20px 20px}
+.combos-grid{display:grid;gap:16px;margin-top:22px}
+.combo{position:relative;background:var(--warm);border:1px solid var(--honey-line);border-radius:22px;padding:22px 22px 0;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 24px -16px rgba(59,38,24,.35)}
+.combo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--amber),var(--honey))}
 .pilltag{display:inline-block;font:700 .62rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
-  border:1px solid var(--honey-line);border-radius:999px;padding:4px 12px;margin-bottom:13px}
-.combo h3{font:600 1.35rem/1.2 var(--serif)}
-.combo p{margin-top:7px;font-size:.9rem;line-height:1.5;color:var(--soft)}
-.deal{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-top:18px}
+  background:rgba(217,119,36,.1);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.combo h3{font:600 1.45rem/1.18 var(--serif)}
+.combo p{margin-top:8px;font-size:.92rem;line-height:1.55;color:var(--soft)}
+.deal{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin:20px -22px 0;padding:14px 22px 16px;border-top:1px dashed var(--honey-line);background:rgba(217,119,36,.06)}
+.deal .px{display:flex;align-items:baseline;gap:10px}
 .was{font:500 .95rem var(--sans);color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px;font-variant-numeric:tabular-nums}
-.now{font:700 2rem/1 var(--sans);color:var(--amber);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.save{margin-left:auto;align-self:center;font:700 .68rem var(--sans);letter-spacing:.06em;color:var(--amber);
-  background:rgba(217,119,36,.13);border-radius:999px;padding:5px 11px}
+.now{font:700 2.1rem/1 var(--sans);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.save{font:700 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--amber);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.save.ph{background:rgba(217,119,36,.15);color:var(--amber)}
 @media (min-width:700px){ .combos-grid{grid-template-columns:1fr 1fr} .emblem{width:250px} }
 
 /* Venta cruzada */
@@ -200,6 +209,7 @@ footer p{font-family:var(--serif);font-style:normal;font-size:1.02rem;line-heigh
 .item.has-tag:active,.combo:active,.igbtn:active,.tbtn:active,.track a:active,.print-btn:active{transform:scale(.98);transition-duration:.15s}
 .totop.show:active{transform:scale(.94)}
 .print-frame{display:none}
+.upsell-print{display:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
@@ -210,7 +220,50 @@ footer p{font-family:var(--serif);font-style:normal;font-size:1.02rem;line-heigh
 /* =========================================================
    VERSIÓN IMPRESA — carta, 2 columnas, doble marco, siempre en modo claro
    ========================================================= */
-@page{size:letter;margin:.42in}
+@page{size:letter portrait;margin:0}   /* sin márgenes: fondo y marcos llegan de borde a borde (si imprimes horizontal: letter landscape) */
+
+/* ---------- Estilos elegibles desde Apariencia (solo pantalla; el PDF no cambia) ---------- */
+@media screen{
+/* Diseño de la carta */
+html[data-look="tarjetas"] .item:not(.has-tag){background:var(--warm);border:1px solid var(--honey-line);border-radius:16px;padding:16px 16px 15px;margin:0 0 12px;box-shadow:0 10px 22px -18px rgba(59,38,24,.5)}
+html[data-look="tarjetas"] .item.has-tag{box-shadow:0 10px 22px -16px rgba(59,38,24,.5)}
+html[data-look="lineas"] .leader{display:none}
+html[data-look="lineas"] .item{padding:18px 0 18px}
+html[data-look="lineas"] .name{letter-spacing:.03em}
+html[data-look="lineas"] .desc{font-size:.82rem;color:var(--faint)}
+html[data-look="lineas"] .cat-title{font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:1.4rem}
+html[data-look="lineas"] .item:not(.has-tag){border-bottom-color:var(--honey-line)}
+/* Tarjeta de combos */
+html[data-combo="carta"] .combo::before{display:none}
+html[data-combo="carta"] .combo{text-align:center;padding:30px 22px 26px;border-radius:10px;overflow:visible;box-shadow:inset 0 0 0 5px var(--warm),inset 0 0 0 6px var(--honey-line)}
+html[data-combo="carta"] .pilltag{background:none;padding:0;margin-bottom:12px;letter-spacing:.2em;color:var(--amber)}
+html[data-combo="carta"] .combo h3{font-size:1.55rem}
+html[data-combo="carta"] .combo p{font:italic 400 .98rem/1.5 var(--serif);margin:8px auto 0;max-width:30ch}
+html[data-combo="carta"] .deal{flex-direction:column;justify-content:center;gap:8px;margin:18px 0 0;padding:16px 0 0;border:0;background:none;position:relative}
+html[data-combo="carta"] .deal::before{content:"";position:absolute;top:0;left:50%;width:46px;height:1px;margin-left:-23px;background:var(--honey)}
+html[data-combo="carta"] .now{font-size:2.2rem;color:var(--amber)}
+html[data-combo="carta"] .save{background:none;color:var(--honey);text-transform:none;letter-spacing:0;padding:0;font:italic 500 .9rem var(--serif);white-space:normal}
+html[data-combo="clasico"] .combo::before{display:none}
+html[data-combo="clasico"] .combo{padding:22px 20px 20px;overflow:visible;box-shadow:none;border-radius:20px}
+html[data-combo="clasico"] .deal{margin:18px 0 0;padding:0;border:0;background:none;justify-content:flex-start}
+html[data-combo="clasico"] .now{color:var(--amber)}
+html[data-combo="clasico"] .save{margin-left:auto;background:rgba(217,119,36,.13);color:var(--amber);text-transform:none;letter-spacing:.06em;padding:5px 11px}
+html[data-combo="boleto"] .combo{background:var(--ink);color:var(--paper);border:0;border-radius:18px}
+html[data-combo="boleto"] .combo::before{display:none}
+html[data-combo="boleto"] .combo h3{color:var(--paper)}
+html[data-combo="boleto"] .combo p{color:var(--paper);opacity:.78}
+html[data-combo="boleto"] .pilltag{background:rgba(255,255,255,.14);color:#F3C98B}
+html[data-combo="boleto"] .deal{background:none;border-top:2px dashed rgba(255,255,255,.28)}
+html[data-combo="boleto"] .now{color:#F3C98B}
+html[data-combo="boleto"] .was{color:var(--paper);opacity:.55}
+/* Animación de entrada */
+html[data-anim="deslizar"].js .reveal{transform:translateX(-30px)}
+html[data-anim="deslizar"].js .reveal:nth-child(even){transform:translateX(30px)}
+html[data-anim="zoom"].js .reveal{transform:scale(.9)}
+html[data-anim="rebote"].js .reveal{transform:translateY(30px) scale(.96);transition:opacity .5s ease,transform .75s cubic-bezier(.34,1.56,.64,1)}
+html[data-anim="ninguna"].js .reveal{opacity:1;transform:none;transition:none}
+html[data-anim].js .reveal.in{opacity:1;transform:none}
+}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html[data-theme="night"]{
@@ -219,18 +272,20 @@ footer p{font-family:var(--serif);font-style:normal;font-size:1.02rem;line-heigh
     --honey-line:rgba(200,138,75,.6); --warm:#FBF0DD; --glass:transparent;
     --emblem-bg:#FFFCF4; --emblem-filter:none; --wm-filter:none; color-scheme:light;
   }
-  html,body{background:var(--paper)!important}
-  body{padding:0;font-size:9pt;line-height:1.38}
+  html,body{margin:0!important;padding:0!important;width:100%;min-height:100vh;background:var(--paper)!important}
+  body{font-size:9pt;line-height:1.38}
   .print-btn,nav.cats,.tbtn,.totop,.toast,.ig,.no-print{display:none!important}
   #combos{display:none!important}   /* los combos son 'del día': no se imprimen. Borra esta línea si quieres incluirlos */
   .only-screen{display:none!important}
   .only-print{display:inline!important}
   .ig-print.only-print{display:block!important;margin:0 0 6pt;font:600 8.5pt var(--sans)}
   .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
-  .print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:0;bottom:0;left:0;right:0;border:2.4pt solid var(--ink)}
+  /* Marco y fondo ilustrado: cubren cada hoja completa, de borde a borde (position:fixed se repite en cada página) */
+  .print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:0;bottom:0;left:0;right:0;width:100vw;height:100vh;border:2.4pt solid var(--ink);box-shadow:none;border-radius:0}
   .print-frame::after{content:"";position:absolute;inset:4.5pt;border:.8pt solid var(--ink)}
-  .wm-page{position:fixed;inset:-.3in;opacity:var(--wmp);display:block}
-  .wrap{max-width:none;margin:0;padding:.2in .26in;zoom:var(--ps);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .wm-page{position:fixed;inset:0;width:100vw;height:100vh;opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center}
+  /* El padding interno vive solo en el bloque de texto, así las letras no tocan el filo del papel */
+  .wrap{max-width:none;width:100%;min-height:100vh;margin:0;padding:.55in .62in;box-shadow:none;border-radius:0;zoom:var(--ps);-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .hero{padding:2pt 0 8pt;margin-bottom:8pt;border-bottom:.8pt solid var(--ink)}
   .emblem{width:1.6in;max-width:none;margin:5pt auto 10pt;border-width:1.6pt;outline-offset:3pt}
   .brand-name{font-size:24pt;margin:0}
@@ -239,6 +294,34 @@ footer p{font-family:var(--serif);font-style:normal;font-size:1.02rem;line-heigh
   .tagline{font-size:9.5pt;max-width:none}
   main{padding:0;column-count:2;column-gap:.32in;column-rule:.6pt solid var(--line-strong)}
   .cat,.cat:first-child{margin:0 0 10pt}
+  /* COMPOSICIÓN DE LA CARTA IMPRESA (2 hojas)
+     Hoja 1: portada + 1.ª sección a todo el ancho (2 columnas) + recuadro «Antojo extra»
+     Hoja 2: 2.ª sección a todo el ancho (un subgrupo por columna) y debajo las demás secciones lado a lado.
+     Ninguna sección se parte entre columnas. */
+  .cat.span{column-span:all;break-inside:avoid;margin:0 0 13pt}
+  .cat.span .cat-body{column-count:2;column-gap:.34in;column-rule:.6pt solid var(--line-strong)}
+  .cat.span .cat-body .subgroup:not(:first-child){break-before:column}
+  .cat.pbreak{break-before:page}
+  .cat:not(.span){break-inside:avoid}
+  #upsell{display:none!important}
+  .upsell-print{display:block;margin:12pt 0 0;break-inside:avoid}
+  .subgroup{margin:2pt 0 5pt;font-size:6.8pt;break-after:avoid;gap:6pt}
+  .subgroup:not(:first-child){margin-top:2pt}
+  .item.has-vars{padding:6pt 0 8pt;margin:4pt 0 7pt}
+  .item.has-vars .row + .row,.row-title + .row{margin-top:4pt}
+  .pair-p{display:inline-block;font:600 7.2pt/1.4 var(--sans);font-style:normal;color:var(--ink);background:#F6EAD0;border:.6pt solid rgba(139,94,52,.3);margin-top:3pt;padding:2.5pt 7pt;border-radius:6pt}
+  .k{display:none}   /* en papel los precios van sin «k» */
+  /* Pie corrido: dirección, horario e Instagram abajo en cada hoja */
+  footer{display:contents}
+  #fCta{display:block;max-width:none;margin:10pt auto 0;font-size:8.5pt;text-align:center;break-inside:avoid}
+  .ig-print.only-print{position:fixed;left:0;right:0;bottom:.56in;margin:0;text-align:center}
+  .info{position:fixed;left:0;right:0;bottom:.36in;justify-content:center}
+  .wrap{padding-bottom:.95in}
+  /* Hoja 1 con más aire: la portada respira y la primera sección llena la hoja */
+  .cat.span:not(.pbreak){margin-top:16pt}
+  .cat.span:not(.pbreak) .item{padding-bottom:9pt;margin-bottom:9pt}
+  .cat.span:not(.pbreak) .name{font-size:11.5pt} .cat.span:not(.pbreak) .price{font-size:12pt} .cat.span:not(.pbreak) .desc{font-size:8.6pt;line-height:1.45}
+  .cat.span:not(.pbreak) .cat-title{font-size:16pt}
   .cat-head{margin-bottom:5pt;break-after:avoid;break-inside:avoid}
   .cat-num{font-size:6.5pt}
   .cat-title{font-size:13.5pt;margin:2pt 0;border-bottom:.8pt solid var(--ink);padding-bottom:3pt}
@@ -308,7 +391,15 @@ footer p{font-family:var(--serif);font-style:normal;font-size:1.02rem;line-heigh
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+/* "3k" escrito dentro de cualquier texto se ve igual que un precio: número + k pegada */
+const kify = h => h.replace(/(\d+(?:[.,]\d+)?)k(?![\wÀ-ÿ])/gi, (m, n) => window.SHOWK ? n + '<span class="k">k</span>' : n);
+const KS = () => window.SHOWK ? '<span class="k">k</span>' : '';
+const txt  = s => kify(esc(s));
+const rich = s => kify(esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>'));
+/* Modo edición (solo lo activa el panel del dueño dentro de la vista previa): marca cada texto tocable */
+const E  = k => window.EDIT ? ' data-e="' + esc(k) + '"' : '';
+const ph = (v, hint) => v ? esc(v) : (window.EDIT ? '<span class="ph">' + hint + '</span>' : '');
+function setE(el, k){ if (window.EDIT) el.setAttribute('data-e', k); else el.removeAttribute('data-e'); }
 const hex = (v,d) => /^#[0-9a-f]{6}$/i.test(v||'') ? v : d;
 const IG_SVG = '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>';
 const COPY_SVG = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
@@ -316,38 +407,63 @@ const COPY_SVG = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="
 /* El botón de imprimir solo aparece con ?imprimir=1 (lo abre el dueño desde el panel) */
 if (/[?&]imprimir/.test(location.search)) $('printBtn').hidden = false;
 
+
 /* ---------- Precios: "12" → 12k (la k en un span más fino) ---------- */
 function toNum(p){ const n = parseFloat(String(p == null ? '' : p).trim().replace(/k$/i,'').replace(',','.')); return isNaN(n) ? null : n; }
 const fmt = n => String(Math.round(n * 100) / 100);
 function money(p){
   const s = String(p == null ? '' : p).trim().replace(/\s*k$/i,'').replace(',','.');
   if (s === '') return '';
-  return /^\d+(\.\d+)?$/.test(s) ? esc(s) + '<span class="k">k</span>' : esc(String(p));
+  return /^\d+(\.\d+)?$/.test(s) ? esc(s) + KS() : esc(String(p));
 }
 
 /* ---------- Piezas del menú ---------- */
-const row = (n,p,sold) => `<div class="row"><span class="name">${esc(n)}</span><span class="leader"></span>${
-  sold ? '<span class="sold">Agotado</span>' : `<span class="price">${money(p)}</span>`}</div>`;
+const row = (n,p,sold,en,ep) => `<div class="row"><span class="name"${E(en)}>${ph(n,'Sin nombre')}</span><span class="leader"></span>${
+  sold ? `<span class="sold"${E(ep)}>Agotado</span>` : `<span class="price"${E(ep)}>${money(p) || ph('','Precio')}</span>`}</div>`;
 
 function itemHTML(i){
-  const rows = (i.variants && i.variants.length) ? i.variants.map(v => row(v.n, v.p, i.soldOut)).join('') : row(i.name, i.price, i.soldOut);
-  return `<article class="item reveal${i.tag?' has-tag':''}${i.soldOut?' soldout':''}">
-    ${i.tag ? `<span class="tag">★ ${esc(i.tag)}</span>` : ''}
+  const id = i.id, t = k => E('item.' + id + '.' + k);
+  const hv = i.variants && i.variants.length;
+  let rows = hv
+    ? (i.name ? `<div class="row row-title"><span class="name"${E(`item.${id}.name`)}>${esc(i.name)}</span></div>` : '') + i.variants.map((v,k) => row(v.n, v.p, i.soldOut, `item.${id}.v${k}.n`, `item.${id}.v${k}.p`)).join('')
+    : row(i.name, i.price, i.soldOut, `item.${id}.name`, `item.${id}.price`);
+  /* Comentario HTML junto al precio (solo para el dueño, no se ve): <!-- REVISAR ... --> */
+  if (i.comment && !window.EDIT) rows = rows.replace(/<\/div>$/, '<!-- ' + String(i.comment).replace(/-{2,}|>/g, ' ') + ' --></div>');
+  return `<article class="item reveal${i.tag?' has-tag':''}${hv && i.variants.length > 1 ? ' has-vars' : ''}${i.soldOut?' soldout':''}${i.hidden?' ed-hidden':''}">
+    ${i.tag ? `<span class="tag"${t('tag')}>★ ${esc(i.tag)}</span>` : ''}
     ${rows}
-    ${i.desc ? `<p class="desc">${esc(i.desc)}</p>` : ''}
-    ${i.micro ? `<span class="micro">${esc(i.micro)}</span>` : ''}
-    ${i.note ? `<p class="note">${esc(i.note)}</p>` : ''}
-    ${i.pair ? `<p class="pair">${esc(i.pair)}</p>` : ''}
+    ${i.desc ? `<p class="desc"${t('desc')}>${txt(i.desc)}</p>` : (window.EDIT ? `<p class="desc"${t('desc')}><span class="ph">Agregar descripción</span></p>` : '')}
+    ${i.micro ? `<span class="micro"${t('micro')}>${esc(i.micro)}</span>` : ''}
+    ${i.note ? `<p class="note"${t('note')}>${txt(i.note)}</p>` : ''}
+    ${i.pair ? `<p class="pair${window.EDIT ? '' : ' pair-p'}"${t('pair')}>${txt(i.pair)}</p>` : ''}
+    ${i.hidden ? '<span class="ed-badge">Oculto para clientes</span>' : ''}
   </article>`;
 }
 
+/* Productos de una sección; si cambian de "grupo" se pone un subtítulo (ej.: «Copas con brownie») */
+function itemsHTML(items){
+  let last = '';
+  return items.map(i => {
+    const g = i.group || '';
+    let h = '';
+    if (g !== last) { last = g; if (g) h = `<h3 class="subgroup"${E('item.' + i.id + '.group')}>${esc(g)}</h3>`; }
+    return h + itemHTML(i);
+  }).join('');
+}
+
 function comboHTML(c){
-  const w = toNum(c.was), n = toNum(c.now), deal = w != null && n != null && w > n;
-  return `<article class="combo reveal">
-    ${c.pill ? `<span class="pilltag">${esc(c.pill)}</span>` : ''}
-    <h3>${esc(c.title)}</h3>
-    ${c.desc ? `<p>${esc(c.desc)}</p>` : ''}
-    <div class="deal">${deal ? `<span class="was">${money(c.was)}</span>` : ''}<span class="now">${money(c.now)}</span>${deal ? `<span class="save">Ahorras ${fmt(w - n)}k</span>` : ''}</div>
+  const w = toNum(c.was), n = toNum(c.now), deal = w != null && n != null && w > n, t = k => E('combo.' + c.id + '.' + k);
+  /* Por defecto el cliente NO ve cuánto se ahorra: solo el precio de hoy. El precio normal tachado y el texto del ahorro son opcionales. */
+  const was = deal && window.SHOWWAS ? `<span class="was"${t('was')}>${money(c.was)}</span>`
+    : (window.EDIT && window.SHOWWAS ? `<span class="was ph"${t('was')}>${c.was ? money(c.was) + ' (sin ahorro)' : 'Precio normal'}</span>` : '');
+  const label = (c.save || '').trim() ? txt(c.save) : '';
+  const save = label ? `<span class="save"${t('save')}>${label}</span>`
+    : (window.EDIT ? `<span class="save ph"${t('save')}>＋ Mensaje opcional</span>` : '');
+  return `<article class="combo reveal${c.hidden?' ed-hidden':''}">
+    ${(c.pill || window.EDIT) ? `<span class="pilltag"${t('pill')}>${ph(c.pill,'Etiqueta')}</span>` : ''}
+    <h3${t('title')}>${ph(c.title,'Título del combo')}</h3>
+    ${(c.desc || window.EDIT) ? `<p${t('desc')}>${c.desc ? txt(c.desc) : '<span class="ph">Qué incluye</span>'}</p>` : ''}
+    <div class="deal"><div class="px">${was}<span class="now"${t('now')}>${money(c.now) || ph('','Precio de hoy')}</span></div>${save}</div>
   </article>`;
 }
 
@@ -360,7 +476,7 @@ function greeting(B){
 }
 function paintSub(){
   const B = curB, g = greeting(B);
-  $('bSub').hidden = !(g || B.sub);
+  $('bSub').hidden = !(g || B.sub); setE($('bSub'),'brand.sub');
   $('bSub').innerHTML = `<span class="only-screen">${esc(g || '')}</span><span class="only-print">${esc(B.sub || g || '')}</span>`;
 }
 setInterval(paintSub, 300000);
@@ -444,7 +560,7 @@ function measureNav(){ document.documentElement.style.setProperty('--navh', $('n
 
 function setupObservers(){
   if (io) io.disconnect(); if (revealIO) revealIO.disconnect(); vis.clear();
-  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(e => e.classList.add('in')); return; }
+  if (!('IntersectionObserver' in window) || window.EDIT) { document.querySelectorAll('.reveal').forEach(e => e.classList.add('in')); if (!('IntersectionObserver' in window)) return; }
   const navh = $('nav').offsetHeight;
   io = new IntersectionObserver(es => {
     es.forEach(e => e.isIntersecting ? vis.add(e.target.id) : vis.delete(e.target.id));
@@ -452,16 +568,20 @@ function setupObservers(){
     const first = ids.find(id => vis.has(id)); if (first) setActive(first);
   }, { rootMargin: `-${navh + 16}px 0px -55% 0px` });
   document.querySelectorAll('.cat').forEach(s => io.observe(s));
-  revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }),
-    { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
-  document.querySelectorAll('.reveal').forEach(e => revealIO.observe(e));
+  if (!window.EDIT) {
+    revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }),
+      { threshold: 0.06, rootMargin: '0px 0px -4% 0px' });
+    document.querySelectorAll('.reveal').forEach(e => revealIO.observe(e));
+  }
 }
 
 /* ---------- Pintar todo ---------- */
 function render(raw){
+  const keepY = window.EDIT ? scrollY : null;          // en edición no saltamos de lugar al repintar
   const D = DC.normalize(raw);
   const T = D.theme, B = D.brand, C = D.contact, X = D.texts, K = D.combos;
   const root = document.documentElement.style;
+  window.SHOWK = !!T.showK;                              // «Mostrar la k» (Apariencia): 12 o 12k
 
   /* Tema (los colores del panel son los del modo día) */
   root.setProperty('--day-paper', hex(T.paper,'#F9F5EB'));
@@ -479,18 +599,20 @@ function render(raw){
   root.setProperty('--wmh', (T.wmHeader == null ? 8 : T.wmHeader) / 100);
   root.setProperty('--ps', (T.printScale || 100) / 100);
   $('emblem').hidden = T.showEmblem === false;
+  { const h = document.documentElement; h.dataset.look = T.look || 'clasico'; h.dataset.combo = T.comboStyle || 'carta'; window.SHOWWAS = !!T.comboWas; h.dataset.anim = T.anim || 'suave'; }
   setTheme(document.documentElement.getAttribute('data-theme') === 'night' ? 'night' : 'day', false);
 
   /* Cabecera */
   document.title = 'Menú · ' + (B.name || '');
-  $('bName').textContent = B.name || '';
+  $('bName').textContent = B.name || ''; setE($('bName'),'brand.name');
   curB = B; paintSub();
-  $('bTag').innerHTML = rich(B.tagline || ''); $('bTag').hidden = !B.tagline;
+  $('bTag').innerHTML = rich(B.tagline || ''); $('bTag').hidden = !B.tagline && !window.EDIT; setE($('bTag'),'brand.tagline');
+  if (window.EDIT && !B.tagline) $('bTag').innerHTML = '<span class="ph">Frase de bienvenida</span>';
 
   /* Secciones: combos (si está activa) + categorías */
-  const combos = (K.items || []).filter(c => !c.hidden && (c.title || c.desc));
-  const showCombos = K.enabled && combos.length > 0;
-  const cats = D.categories.filter(c => !c.hidden && c.items.some(i => !i.hidden));
+  const combos = (K.items || []).filter(c => window.EDIT || (!c.hidden && (c.title || c.desc)));
+  const showCombos = K.enabled && (combos.length > 0 || window.EDIT);
+  const cats = D.categories.filter(c => window.EDIT || (!c.hidden && c.items.some(i => !i.hidden)));
   const sections = [];
   if (showCombos) sections.push({ id:'combos', label: K.navLabel || 'Combos' });
   cats.forEach(c => sections.push({ id:c.id, label: c.nav || c.title }));
@@ -505,47 +627,58 @@ function render(raw){
     <section class="cat" id="combos">
       <div class="cat-head">
         <div class="cat-num">✦</div>
-        <h2 class="cat-title">${esc(K.title)}</h2>
-        ${K.sub ? `<div class="cat-sub">${esc(K.sub)}</div>` : ''}
+        <h2 class="cat-title"${E('combos.title')}>${ph(K.title,'Título')}</h2>
+        ${K.sub || window.EDIT ? `<div class="cat-sub"${E('combos.sub')}>${ph(K.sub,'Subtítulo')}</div>` : ''}
       </div>
       <div class="combos-grid">${combos.map(comboHTML).join('')}</div>
+      ${window.EDIT ? '<button class="ed-add" type="button" data-e="add.combo">＋ Nuevo combo</button>' : ''}
     </section>` : '';
-  $('menu').innerHTML = comboSec + cats.map(c => `
-    <section class="cat" id="${esc(c.id)}">
+  $('menu').innerHTML = comboSec + cats.map((c, ix) => `
+    <section class="cat${ix < 2 ? ' span' : ''}${ix === 1 ? ' pbreak' : ''}${c.hidden?' ed-hidden':''}" id="${esc(c.id)}">
       <div class="cat-head">
         ${c.num ? `<div class="cat-num">— ${esc(c.num)} —</div>` : ''}
-        <h2 class="cat-title">${esc(c.title)}</h2>
-        ${c.sub ? `<div class="cat-sub">${esc(c.sub)}</div>` : ''}
+        <h2 class="cat-title"${E('cat.' + c.id + '.title')}>${ph(c.title,'Título de la sección')}</h2>
+        ${c.sub || window.EDIT ? `<div class="cat-sub"${E('cat.' + c.id + '.sub')}>${ph(c.sub,'Subtítulo')}</div>` : ''}
       </div>
-      ${c.items.filter(i => !i.hidden).map(itemHTML).join('')}
+      <div class="cat-body">${itemsHTML(c.items.filter(i => window.EDIT || !i.hidden))}</div>
+      ${window.EDIT ? `<button class="ed-add" type="button" data-e="add.item.${esc(c.id)}">＋ Agregar producto</button>` : ''}
     </section>`).join('');
 
   /* Venta cruzada y pie */
   $('upsell').hidden = !(X.showUpsell && (X.upsellText || X.upsellTitle));
-  $('upsell').innerHTML = (X.upsellTitle ? `<h3>${esc(X.upsellTitle)}</h3>` : '') + `<p>${rich(X.upsellText || '')}</p>`;
+  $('upsell').innerHTML = (X.upsellTitle ? `<h3${E('texts.upsellTitle')}>${esc(X.upsellTitle)}</h3>` : '') + `<p${E('texts.upsellText')}>${rich(X.upsellText || '')}</p>`;
+  /* Copia del recuadro «Antojo extra» al final de la 1.ª sección: solo se ve al imprimir (hoja 1) */
+  const firstCat = $('menu').querySelector('.cat');
+  if (firstCat && X.showUpsell && (X.upsellText || X.upsellTitle))
+    firstCat.insertAdjacentHTML('beforeend', `<aside class="upsell upsell-print">${X.upsellTitle ? `<h3>${esc(X.upsellTitle)}</h3>` : ''}<p>${rich(X.upsellText || '')}</p></aside>`);
   $('fCta').innerHTML = `<span class="only-screen">${esc(X.footerScreen || '')}</span><span class="only-print">${esc(X.footerPrint || X.footerScreen || '')}</span>`;
+  setE($('fCta'),'texts.footerScreen');
 
   const ig = String(C.instagram || '').replace(/^@/,'').trim();
-  $('igRow').hidden = !ig;
+  $('igRow').hidden = !ig && !window.EDIT;
   $('igRow').innerHTML = ig ? `
-    <a class="igbtn pri" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener">${IG_SVG}<span>Abrir Instagram</span></a>
-    <button class="igbtn" type="button" id="igCopy" data-u="@${esc(ig)}" aria-label="Copiar usuario de Instagram">${COPY_SVG}<span>@${esc(ig)}</span></button>` : '';
+    <a class="igbtn pri" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener"${E('contact.instagram')}>${IG_SVG}<span>Abrir Instagram</span></a>
+    <button class="igbtn" type="button" id="igCopy" data-u="@${esc(ig)}" aria-label="Copiar usuario de Instagram"${E('contact.instagram')}>${COPY_SVG}<span>@${esc(ig)}</span></button>`
+    : (window.EDIT ? `<button class="igbtn" type="button"${E('contact.instagram')}>${IG_SVG}<span class="ph">Agregar Instagram</span></button>` : '');
   $('igPrint').textContent = ig ? 'Instagram: @' + ig : '';
 
-  const info = [];
-  if (C.address) info.push(esc(C.address));
-  if (C.hours)   info.push('Horario: ' + esc(C.hours));
-  if (C.wifiNet) info.push('WiFi: <b>' + esc(C.wifiNet) + '</b>' + (C.wifiPass ? ' · Clave: <b>' + esc(C.wifiPass) + '</b>' : ''));
-  $('info').innerHTML = info.map(t => `<span>${t}</span>`).join('');
+  const info = [], ed = window.EDIT;
+  if (C.address || ed) info.push([C.address ? esc(C.address) : '<span class="ph">Dirección</span>', 'contact.address']);
+  if (C.hours || ed)   info.push([C.hours ? 'Horario: ' + esc(C.hours) : '<span class="ph">Horario</span>', 'contact.hours']);
+  if (C.wifiNet || ed) info.push([C.wifiNet ? 'WiFi: <b>' + esc(C.wifiNet) + '</b>' + (C.wifiPass ? ' · Clave: <b>' + esc(C.wifiPass) + '</b>' : '') : '<span class="ph">WiFi y clave</span>', 'contact.wifiNet']);
+  $('info').innerHTML = info.map(t => `<span${E(t[1])}>${t[0]}</span>`).join('');
 
   /* Navegación y animaciones */
   measureNav();
   setupObservers();
   if (ids.length) { if (!activeId) activeId = ids[0]; setActive(activeId, false); }
   onScroll();
+  if (keepY != null) scrollTo({ top: keepY, behavior: 'instant' });
+  if (typeof window.onRendered === 'function') { try { window.onRendered(); } catch (e) {} }
 }
 
-DC.watch(render);
+/* Si el panel del dueño tiene el menú abierto en la vista previa, él manda lo que se ve (evita que un dato guardado pise el borrador) */
+DC.watch(d => { if (!window.FROZEN) render(d); });
 </script>
 </body>
 </html>
