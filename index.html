@@ -163,6 +163,10 @@ main{padding:0 24px}
 .combo p{margin-top:8px;font-size:.92rem;line-height:1.55;color:var(--soft)}
 .deal{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin:20px -22px 0;padding:14px 22px 16px;border-top:1px dashed var(--honey-line);background:rgba(217,119,36,.06)}
 .deal .px{display:flex;align-items:baseline;gap:10px}
+.pp{display:flex;flex-direction:column;align-items:center;gap:3px}
+.pp small{font:700 .58rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.pp .was{font-size:1.15rem}
+.deal .px{align-items:flex-end;gap:22px}
 .was{font:500 .95rem var(--sans);color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px;font-variant-numeric:tabular-nums}
 .now{font:700 2.1rem/1 var(--sans);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .save{font:700 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--amber);border-radius:999px;padding:7px 14px;white-space:nowrap}
@@ -243,6 +247,7 @@ html[data-combo="carta"] .combo h3{font-size:1.55rem}
 html[data-combo="carta"] .combo p{font:italic 400 .98rem/1.5 var(--serif);margin:8px auto 0;max-width:30ch}
 html[data-combo="carta"] .deal{flex-direction:column;justify-content:center;gap:8px;margin:18px 0 0;padding:16px 0 0;border:0;background:none;position:relative}
 html[data-combo="carta"] .deal::before{content:"";position:absolute;top:0;left:50%;width:46px;height:1px;margin-left:-23px;background:var(--honey)}
+html[data-combo="carta"] .deal .px{justify-content:center}
 html[data-combo="carta"] .now{font-size:2.2rem;color:var(--amber)}
 html[data-combo="carta"] .save{background:none;color:var(--honey);text-transform:none;letter-spacing:0;padding:0;font:italic 500 .9rem var(--serif);white-space:normal}
 html[data-combo="clasico"] .combo::before{display:none}
@@ -274,79 +279,81 @@ html[data-anim].js .reveal.in{opacity:1;transform:none}
     --honey-line:rgba(200,138,75,.6); --warm:#FBF0DD; --glass:transparent;
     --emblem-bg:#FFFCF4; --emblem-filter:none; --wm-filter:none; color-scheme:light;
   }
-  html,body{margin:0!important;padding:0!important;width:100%;min-height:100vh;background:var(--paper)!important}
-  body{font-size:9pt;line-height:1.38}
+  html{font-size:calc(100vw / 51)}
+  html,body{margin:0!important;padding:0!important;width:100%;background:var(--paper)!important}
+  body{font-size:0.75rem;line-height:1.38}
+  .hero .wm{display:none!important}   /* un solo fondo para toda la hoja */
   .print-btn,nav.cats,.tbtn,.totop,.toast,.ig,.no-print{display:none!important}
   #combos{display:none!important}   /* los combos son 'del día': no se imprimen. Borra esta línea si quieres incluirlos */
   .only-screen{display:none!important}
   .only-print{display:inline!important}
-  .ig-print.only-print{display:block!important;margin:0 0 6pt;font:600 8.5pt var(--sans)}
+  .ig-print.only-print{display:block!important;margin:0 0 0.5rem;font:600 0.7083rem var(--sans)}
   .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
   /* Marco y fondo ilustrado: cubren cada hoja completa, de borde a borde (position:fixed se repite en cada página) */
-  .print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:0;bottom:0;left:0;right:0;width:100vw;height:100vh;border:2.4pt solid var(--ink);box-shadow:none;border-radius:0}
-  .print-frame::after{content:"";position:absolute;inset:4.5pt;border:.8pt solid var(--ink)}
-  .wm-page{position:fixed;inset:0;width:100vw;height:100vh;opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center}
+  .print-frame{box-sizing:border-box;display:block;position:fixed;z-index:50;pointer-events:none;top:0;bottom:0;left:0;right:0;width:100vw;height:calc(100vw * 11 / 8.5);border:0.2rem solid var(--ink);box-shadow:none;border-radius:0}
+  .print-frame::after{content:"";position:absolute;inset:0.375rem;border:0.0667rem solid var(--ink)}
+  .wm-page{position:fixed;inset:0;width:100vw;height:calc(100vw * 11 / 8.5);opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center}
   /* El padding interno vive solo en el bloque de texto, así las letras no tocan el filo del papel */
-  .wrap{max-width:none;width:100%;min-height:100vh;margin:0;padding:.55in .62in;box-shadow:none;border-radius:0;zoom:var(--ps);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-  .hero{padding:2pt 0 8pt;margin-bottom:8pt;border-bottom:.8pt solid var(--ink)}
-  .emblem{width:1.6in;max-width:none;margin:5pt auto 10pt;border-width:1.6pt;outline-offset:3pt}
-  .brand-name{font-size:24pt;margin:0}
-  .brand-sub{font-size:6.5pt;margin-bottom:5pt;max-width:none}
-  .orn{margin-bottom:5pt;max-width:2in}
-  .tagline{font-size:9.5pt;max-width:none}
+  .wrap{max-width:none;width:100%;min-height:0;margin:0;padding:3.3rem 3.72rem;box-shadow:none;border-radius:0;zoom:var(--ps);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .hero{padding:0.1667rem 0 0.6667rem;margin-bottom:0.6667rem;border-bottom:0.0667rem solid var(--ink)}
+  .emblem{width:9.6rem;max-width:none;margin:0.4167rem auto 0.8333rem;border-width:0.1333rem;outline-offset:0.25rem}
+  .brand-name{font-size:2rem;margin:0}
+  .brand-sub{font-size:0.5417rem;margin-bottom:0.4167rem;max-width:none}
+  .orn{margin-bottom:0.4167rem;max-width:12rem}
+  .tagline{font-size:0.7917rem;max-width:none}
   /* COMPOSICIÓN DE LA CARTA IMPRESA (sin column-span ni alturas en vh: funciona igual en PC y en Chrome de Android)
      Hoja 1: portada + 1.ª sección (2 columnas) + recuadro «Antojo extra».
      Hoja 2 en adelante: las demás secciones fluyen en 2 columnas; los productos nunca se parten. */
-  main{padding:0;column-count:2;column-gap:.34in}
-  .cat{margin:0 0 12pt}
+  main{padding:0;column-count:2;column-gap:2.04rem}
+  .cat{margin:0 0 1rem}
   .cat.first{column-span:all}
   .rest{display:block;column-span:all;break-before:page;page-break-before:always}
-  .rest-cols{display:block;column-count:2;column-gap:.34in;column-rule:.6pt solid var(--line-strong)}
+  .rest-cols{display:block;column-count:2;column-gap:2.04rem;column-rule:0.05rem solid var(--line-strong)}
   .rest .cat,.cat{break-inside:auto}
-  .cb-split{display:grid;grid-template-columns:1fr 1fr;column-gap:.34in;align-items:start}
+  .cb-split{display:grid;grid-template-columns:1fr 1fr;column-gap:2.04rem;align-items:start}
   .cb-col{display:block}
-  .cb-col + .cb-col{border-left:.6pt solid var(--line-strong);margin-left:-.17in;padding-left:.17in}
+  .cb-col + .cb-col{border-left:0.05rem solid var(--line-strong);margin-left:-.17in;padding-left:1.02rem}
   .cat-head{break-after:avoid}
   #upsell{display:none!important}
-  .upsell-print{display:block;margin:12pt 0 0;break-inside:avoid}
-  .subgroup{margin:2pt 0 5pt;font-size:6.8pt;break-after:avoid;gap:6pt}
-  .subgroup:not(:first-child){margin-top:2pt}
-  .item.has-vars{padding:6pt 0 8pt;margin:4pt 0 7pt}
-  .item.has-vars .row + .row,.row-title + .row{margin-top:4pt}
-  .pair-p{display:inline-block;font:600 7.2pt/1.4 var(--sans);font-style:normal;color:var(--ink);background:#F6EAD0;border:.6pt solid rgba(139,94,52,.3);margin-top:3pt;padding:2.5pt 7pt;border-radius:6pt}
+  .upsell-print{display:block;margin:1rem 0 0;break-inside:avoid}
+  .subgroup{margin:0.1667rem 0 0.4167rem;font-size:0.5667rem;break-after:avoid;gap:0.5rem}
+  .subgroup:not(:first-child){margin-top:0.1667rem}
+  .item.has-vars{padding:0.5rem 0 0.6667rem;margin:0.3333rem 0 0.5833rem}
+  .item.has-vars .row + .row,.row-title + .row{margin-top:0.3333rem}
+  .pair-p{display:inline-block;font:600 0.6rem/1.4 var(--sans);font-style:normal;color:var(--ink);background:#F6EAD0;border:0.05rem solid rgba(139,94,52,.3);margin-top:0.25rem;padding:0.2083rem 0.5833rem;border-radius:0.5rem}
   html:not([data-printk="1"]) .k{display:none}   /* en papel los precios van sin «k» (se puede activar en Imprimir) */
   .price{color:#7A3E0B!important;font-weight:800}
   .price .k{font-weight:800;font-size:.72em;margin-left:.04em;color:inherit}
   /* Pie corrido: dirección, horario e Instagram abajo en cada hoja */
   footer{display:contents}
-  #fCta{display:block;max-width:none;margin:10pt auto 0;font-size:8.5pt;text-align:center;break-inside:avoid}
-  .ig-print.only-print{position:fixed;left:0;right:0;bottom:.56in;margin:0;text-align:center}
-  .info{position:fixed;left:0;right:0;bottom:.36in;justify-content:center}
-  .wrap{padding-bottom:.95in}
-  .cat.first .item{padding-bottom:8pt;margin-bottom:8pt}
-  .cat.first .name{font-size:10.8pt} .cat.first .desc{font-size:8.2pt}
-  .cat.first{margin-top:12pt}
-  .cat-head{margin-bottom:5pt;break-after:avoid;break-inside:avoid}
-  .cat-num{font-size:6.5pt}
-  .cat-title{font-size:13.5pt;margin:2pt 0;border-bottom:.8pt solid var(--ink);padding-bottom:3pt}
-  .cat-sub{font-size:8pt}
-  .item,.item.has-tag{background:none;border:0;border-bottom:.5pt dotted var(--line-strong);border-radius:0;padding:0 0 5pt;margin:0 0 5pt;break-inside:avoid;page-break-inside:avoid}
-  .item:last-child{border-bottom:.5pt dotted var(--line-strong)}
-  .row + .row{margin-top:3pt}
-  .tag{position:static;display:inline-block;margin-bottom:2pt;box-shadow:none;font-size:5.8pt;padding:1.5pt 6pt}
+  #fCta{display:block;max-width:none;margin:0.8333rem auto 0;font-size:0.7083rem;text-align:center;break-inside:avoid}
+  .ig-print.only-print{position:fixed;left:0;right:0;bottom:3.36rem;margin:0;text-align:center}
+  .info{position:fixed;left:0;right:0;bottom:2.16rem;justify-content:center}
+  .wrap{padding-bottom:5.7rem}
+  .cat.first .item{padding-bottom:0.6667rem;margin-bottom:0.6667rem}
+  .cat.first .name{font-size:0.9rem} .cat.first .desc{font-size:0.6833rem}
+  .cat.first{margin-top:1rem}
+  .cat-head{margin-bottom:0.4167rem;break-after:avoid;break-inside:avoid}
+  .cat-num{font-size:0.5417rem}
+  .cat-title{font-size:1.125rem;margin:0.1667rem 0;border-bottom:0.0667rem solid var(--ink);padding-bottom:0.25rem}
+  .cat-sub{font-size:0.6667rem}
+  .item,.item.has-tag{background:none;border:0;border-bottom:0.0417rem dotted var(--line-strong);border-radius:0;padding:0 0 0.4167rem;margin:0 0 0.4167rem;break-inside:avoid;page-break-inside:avoid}
+  .item:last-child{border-bottom:0.0417rem dotted var(--line-strong)}
+  .row + .row{margin-top:0.25rem}
+  .tag{position:static;display:inline-block;margin-bottom:0.1667rem;box-shadow:none;font-size:0.4833rem;padding:0.125rem 0.5rem}
   .tag::after{display:none}
-  .name{font-size:10pt} .price{font-size:11.5pt} .desc{font-size:7.8pt;margin-top:1.5pt} .note{font-size:7.2pt;margin-top:1.5pt}
-  .micro{font-size:5.8pt;margin-top:2pt;padding:1pt 6pt} .pair{font-size:7.4pt;margin-top:2pt}
-  .combos-grid{display:block;margin-top:4pt}
-  .combo{background:none;border:.6pt solid var(--ink);border-radius:7pt;padding:6pt 8pt;margin:0 0 5pt;break-inside:avoid}
-  .pilltag{font-size:5.8pt;padding:1pt 6pt;margin-bottom:3pt}
-  .combo h3{font-size:10.5pt} .combo p{font-size:7.8pt;margin-top:2pt}
-  .deal{margin-top:4pt;gap:4pt 8pt} .was{font-size:8pt} .now{font-size:13pt} .save{font-size:6pt;padding:2pt 6pt}
-  .upsell{margin:8pt 0 0;padding:9pt 12pt;border-radius:8pt;break-inside:avoid}
-  .upsell h3{font-size:11pt} .upsell p{font-size:8.5pt}
-  footer{padding:10pt 0 0;break-inside:avoid}
-  footer p{font-size:9pt;max-width:none;margin-bottom:6pt}
-  .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:3pt 18pt;font-size:8pt}
+  .name{font-size:0.8333rem} .price{font-size:0.9583rem} .desc{font-size:0.65rem;margin-top:0.125rem} .note{font-size:0.6rem;margin-top:0.125rem}
+  .micro{font-size:0.4833rem;margin-top:0.1667rem;padding:0.0833rem 0.5rem} .pair{font-size:0.6167rem;margin-top:0.1667rem}
+  .combos-grid{display:block;margin-top:0.3333rem}
+  .combo{background:none;border:0.05rem solid var(--ink);border-radius:0.5833rem;padding:0.5rem 0.6667rem;margin:0 0 0.4167rem;break-inside:avoid}
+  .pilltag{font-size:0.4833rem;padding:0.0833rem 0.5rem;margin-bottom:0.25rem}
+  .combo h3{font-size:0.875rem} .combo p{font-size:0.65rem;margin-top:0.1667rem}
+  .deal{margin-top:0.3333rem;gap:0.3333rem 0.6667rem} .was{font-size:0.6667rem} .now{font-size:1.0833rem} .save{font-size:0.5rem;padding:0.1667rem 0.5rem}
+  .upsell{margin:0.6667rem 0 0;padding:0.75rem 1rem;border-radius:0.6667rem;break-inside:avoid}
+  .upsell h3{font-size:0.9167rem} .upsell p{font-size:0.7083rem}
+  footer{padding:0.8333rem 0 0;break-inside:avoid}
+  footer p{font-size:0.75rem;max-width:none;margin-bottom:0.5rem}
+  .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0.25rem 1.5rem;font-size:0.6667rem}
 }
 </style>
 </head>
@@ -476,7 +483,7 @@ function comboHTML(c){
     ${(c.pill || window.EDIT) ? `<span class="pilltag"${t('pill')}>${ph(c.pill,'Etiqueta')}</span>` : ''}
     <h3${t('title')}>${ph(c.title,'Título del combo')}</h3>
     ${(c.desc || window.EDIT) ? `<p${t('desc')}>${c.desc ? txt(c.desc) : '<span class="ph">Qué incluye</span>'}</p>` : ''}
-    <div class="deal"><div class="px">${was}<span class="now"${t('now')}>${money(c.now) || ph('','Precio de hoy')}</span></div>${save}</div>
+    <div class="deal"><div class="px">${was ? `<span class="pp"><small>Antes</small>${was}</span>` : ''}<span class="pp">${was ? '<small>Ahora</small>' : ''}<span class="now"${t('now')}>${money(c.now) || ph('','Precio de hoy')}</span></span></div>${save}</div>
   </article>`;
 }
 
