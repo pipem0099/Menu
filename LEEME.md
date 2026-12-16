@@ -69,3 +69,9 @@ Panel → **🖨️ Imprimir / PDF** → `Ctrl + P` → *Guardar como PDF*, tama
 - Los precios se ven sin «k». Si quieres la «k» otra vez: Apariencia → *Mostrar la «k» en los precios*.
 - Subtítulos de grupo (ej. «Copas con brownie»): en el editor de cada producto → *Extras* → *Subtítulo del grupo*.
 - Impresión: `@page { margin: 0 }`, fondo y marco de borde a borde. Imprime con «Gráficos de fondo» activado y márgenes en *Ninguno*.
+
+## Carta impresa (2 hojas, armado automático)
+- Hoja 1: encabezado + 01 Calientes + 02 Copas de Helado (todas las copas, con y sin brownie). Hoja 2: 03 Bebidas Frías, 04 Jugos, Micheladas & Snacks + cierre.
+- Se arma sola con los productos visibles (los ocultos no salen; los «agotados» salen sin la etiqueta). Cada categoría se reparte en 2 columnas parejas y se ajusta espaciado/letra para que cada hoja siempre quepa (`fitPages()` en index.html).
+- El pie (Instagram, dirección, horario, WiFi) y la frase de cierre se copian de lo que editas en el panel; nada va fijo en el código.
+- Los títulos de papel salen del menú; para cambiar uno, ajusta `PRINT_TITLES al inicio del bloque «Versión impresa» de index.html.

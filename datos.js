@@ -40,7 +40,7 @@
     theme: {
       paper: "#F9F5EB", ink: "#3B2618", honey: "#C88A4B", amber: "#D97724",
       serif: "Playfair Display", sans: "Plus Jakarta Sans",
-      showEmblem: true, wmHeader: 8, wmPage: 6, printScale: 100, showK: true, printK: true, look: 'clasico', comboStyle: 'carta', comboWas: false, anim: 'suave',
+      showEmblem: true, wmHeader: 8, wmPage: 6, printScale: 100, showK: true, printK: true, look: 'clasico', comboStyle: 'carta', showBefore: false, anim: 'suave',
       image: ""            // vacío = usa cuadro.jpg; si subes otra foto en el panel se guarda aquí
     },
     /* EJEMPLOS: edita o borra estos combos desde el panel (pestaña "Combos") */

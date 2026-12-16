@@ -81,7 +81,7 @@ html:not([data-theme="night"]) .i-sun{display:none}
    ENCABEZADO
    ========================================================= */
 .hero{position:relative;text-align:center;padding:calc(58px + env(safe-area-inset-top)) 24px 34px;border-bottom:1px solid var(--line);overflow:hidden}
-.hero .wm{inset:0;opacity:var(--wmh);z-index:0}
+.hero .wm{display:none}   /* un solo fondo fijo para toda la página (antes la portada tenía el suyo y se veía doble) */
 .hero > *:not(.wm){position:relative;z-index:1}
 .emblem{position:relative;display:block;width:210px;max-width:62%;aspect-ratio:1.43;margin:8px auto 22px;
   background:var(--emblem-bg);border:2.4px solid var(--ink);outline:1px solid var(--ink);outline-offset:5px;
@@ -231,135 +231,122 @@ footer p{font-family:var(--serif);font-style:normal;font-size:1.02rem;line-heigh
 /* ---------- Estilos elegibles desde Apariencia (solo pantalla; el PDF no cambia) ---------- */
 @media screen{
 /* Diseño de la carta */
-html[data-look="tarjetas"] .item:not(.has-tag){background:var(--warm);border:1px solid var(--honey-line);border-radius:16px;padding:16px 16px 15px;margin:0 0 12px;box-shadow:0 10px 22px -18px rgba(59,38,24,.5)}
-html[data-look="tarjetas"] .item.has-tag{box-shadow:0 10px 22px -16px rgba(59,38,24,.5)}
-html[data-look="lineas"] .leader{display:none}
-html[data-look="lineas"] .item{padding:18px 0 18px}
-html[data-look="lineas"] .name{letter-spacing:.03em}
-html[data-look="lineas"] .desc{font-size:.82rem;color:var(--faint)}
-html[data-look="lineas"] .cat-title{font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:1.4rem}
-html[data-look="lineas"] .item:not(.has-tag){border-bottom-color:var(--honey-line)}
+html:not(.simprint)[data-look="tarjetas"] .item:not(.has-tag){background:var(--warm);border:1px solid var(--honey-line);border-radius:16px;padding:16px 16px 15px;margin:0 0 12px;box-shadow:0 10px 22px -18px rgba(59,38,24,.5)}
+html:not(.simprint)[data-look="tarjetas"] .item.has-tag{box-shadow:0 10px 22px -16px rgba(59,38,24,.5)}
+html:not(.simprint)[data-look="lineas"] .leader{display:none}
+html:not(.simprint)[data-look="lineas"] .item{padding:18px 0 18px}
+html:not(.simprint)[data-look="lineas"] .name{letter-spacing:.03em}
+html:not(.simprint)[data-look="lineas"] .desc{font-size:.82rem;color:var(--faint)}
+html:not(.simprint)[data-look="lineas"] .cat-title{font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:1.4rem}
+html:not(.simprint)[data-look="lineas"] .item:not(.has-tag){border-bottom-color:var(--honey-line)}
 /* Tarjeta de combos */
-html[data-combo="carta"] .combo::before{display:none}
-html[data-combo="carta"] .combo{text-align:center;padding:30px 22px 26px;border-radius:10px;overflow:visible;box-shadow:inset 0 0 0 5px var(--warm),inset 0 0 0 6px var(--honey-line)}
-html[data-combo="carta"] .pilltag{background:none;padding:0;margin-bottom:12px;letter-spacing:.2em;color:var(--amber)}
-html[data-combo="carta"] .combo h3{font-size:1.55rem}
-html[data-combo="carta"] .combo p{font:italic 400 .98rem/1.5 var(--serif);margin:8px auto 0;max-width:30ch}
-html[data-combo="carta"] .deal{flex-direction:column;justify-content:center;gap:8px;margin:18px 0 0;padding:16px 0 0;border:0;background:none;position:relative}
-html[data-combo="carta"] .deal::before{content:"";position:absolute;top:0;left:50%;width:46px;height:1px;margin-left:-23px;background:var(--honey)}
-html[data-combo="carta"] .deal .px{justify-content:center}
-html[data-combo="carta"] .now{font-size:2.2rem;color:var(--amber)}
-html[data-combo="carta"] .save{background:none;color:var(--honey);text-transform:none;letter-spacing:0;padding:0;font:italic 500 .9rem var(--serif);white-space:normal}
-html[data-combo="clasico"] .combo::before{display:none}
-html[data-combo="clasico"] .combo{padding:22px 20px 20px;overflow:visible;box-shadow:none;border-radius:20px}
-html[data-combo="clasico"] .deal{margin:18px 0 0;padding:0;border:0;background:none;justify-content:flex-start}
-html[data-combo="clasico"] .now{color:var(--amber)}
-html[data-combo="clasico"] .save{margin-left:auto;background:rgba(217,119,36,.13);color:var(--amber);text-transform:none;letter-spacing:.06em;padding:5px 11px}
-html[data-combo="boleto"] .combo{background:var(--ink);color:var(--paper);border:0;border-radius:18px}
-html[data-combo="boleto"] .combo::before{display:none}
-html[data-combo="boleto"] .combo h3{color:var(--paper)}
-html[data-combo="boleto"] .combo p{color:var(--paper);opacity:.78}
-html[data-combo="boleto"] .pilltag{background:rgba(255,255,255,.14);color:#F3C98B}
-html[data-combo="boleto"] .deal{background:none;border-top:2px dashed rgba(255,255,255,.28)}
-html[data-combo="boleto"] .now{color:#F3C98B}
-html[data-combo="boleto"] .was{color:var(--paper);opacity:.55}
+html:not(.simprint)[data-combo="carta"] .combo::before{display:none}
+html:not(.simprint)[data-combo="carta"] .combo{text-align:center;padding:30px 22px 26px;border-radius:10px;overflow:visible;box-shadow:inset 0 0 0 5px var(--warm),inset 0 0 0 6px var(--honey-line)}
+html:not(.simprint)[data-combo="carta"] .pilltag{background:none;padding:0;margin-bottom:12px;letter-spacing:.2em;color:var(--amber)}
+html:not(.simprint)[data-combo="carta"] .combo h3{font-size:1.55rem}
+html:not(.simprint)[data-combo="carta"] .combo p{font:italic 400 .98rem/1.5 var(--serif);margin:8px auto 0;max-width:30ch}
+html:not(.simprint)[data-combo="carta"] .deal{flex-direction:column;justify-content:center;gap:8px;margin:18px 0 0;padding:16px 0 0;border:0;background:none;position:relative}
+html:not(.simprint)[data-combo="carta"] .deal::before{content:"";position:absolute;top:0;left:50%;width:46px;height:1px;margin-left:-23px;background:var(--honey)}
+html:not(.simprint)[data-combo="carta"] .deal .px{justify-content:center}
+html:not(.simprint)[data-combo="carta"] .now{font-size:2.2rem;color:var(--amber)}
+html:not(.simprint)[data-combo="carta"] .save{background:none;color:var(--honey);text-transform:none;letter-spacing:0;padding:0;font:italic 500 .9rem var(--serif);white-space:normal}
+html:not(.simprint)[data-combo="clasico"] .combo::before{display:none}
+html:not(.simprint)[data-combo="clasico"] .combo{padding:22px 20px 20px;overflow:visible;box-shadow:none;border-radius:20px}
+html:not(.simprint)[data-combo="clasico"] .deal{margin:18px 0 0;padding:0;border:0;background:none;justify-content:flex-start}
+html:not(.simprint)[data-combo="clasico"] .now{color:var(--amber)}
+html:not(.simprint)[data-combo="clasico"] .save{margin-left:auto;background:rgba(217,119,36,.13);color:var(--amber);text-transform:none;letter-spacing:.06em;padding:5px 11px}
+html:not(.simprint)[data-combo="boleto"] .combo{background:var(--ink);color:var(--paper);border:0;border-radius:18px}
+html:not(.simprint)[data-combo="boleto"] .combo::before{display:none}
+html:not(.simprint)[data-combo="boleto"] .combo h3{color:var(--paper)}
+html:not(.simprint)[data-combo="boleto"] .combo p{color:var(--paper);opacity:.78}
+html:not(.simprint)[data-combo="boleto"] .pilltag{background:rgba(255,255,255,.14);color:#F3C98B}
+html:not(.simprint)[data-combo="boleto"] .deal{background:none;border-top:2px dashed rgba(255,255,255,.28)}
+html:not(.simprint)[data-combo="boleto"] .now{color:#F3C98B}
+html:not(.simprint)[data-combo="boleto"] .was{color:var(--paper);opacity:.55}
 /* Animación de entrada */
-html[data-anim="deslizar"].js .reveal{transform:translateX(-30px)}
-html[data-anim="deslizar"].js .reveal:nth-child(even){transform:translateX(30px)}
-html[data-anim="zoom"].js .reveal{transform:scale(.9)}
-html[data-anim="rebote"].js .reveal{transform:translateY(30px) scale(.96);transition:opacity .5s ease,transform .75s cubic-bezier(.34,1.56,.64,1)}
-html[data-anim="ninguna"].js .reveal{opacity:1;transform:none;transition:none}
-html[data-anim].js .reveal.in{opacity:1;transform:none}
+html:not(.simprint)[data-anim="deslizar"].js .reveal{transform:translateX(-30px)}
+html:not(.simprint)[data-anim="deslizar"].js .reveal:nth-child(even){transform:translateX(30px)}
+html:not(.simprint)[data-anim="zoom"].js .reveal{transform:scale(.9)}
+html:not(.simprint)[data-anim="rebote"].js .reveal{transform:translateY(30px) scale(.96);transition:opacity .5s ease,transform .75s cubic-bezier(.34,1.56,.64,1)}
+html:not(.simprint)[data-anim="ninguna"].js .reveal{opacity:1;transform:none;transition:none}
+html:not(.simprint)[data-anim].js .reveal.in{opacity:1;transform:none}
 }
-@media print{
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+<style id="pcss" media="print">
+/* ============ CARTA IMPRESA · 2 hojas carta, borde a borde ============
+   Todo se mide en «rem» (1rem = 1/51 del ancho de la hoja): se ve igual en PC y en el celular.
+   Hoja 1: encabezado + categorías 01 y 02. Hoja 2: categorías 03, 04, 05 + cierre.
+   El JS (fitPages) ajusta --sp (espaciado) y --fs (letra) de cada hoja para que siempre quepa. */
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
   html[data-theme="night"]{
     --paper:var(--day-paper); --ink:var(--day-ink); --honey:var(--day-honey); --amber:var(--day-amber);
     --line:rgba(59,38,24,.25); --line-strong:rgba(59,38,24,.4); --soft:rgba(59,38,24,.82); --faint:rgba(59,38,24,.5);
     --honey-line:rgba(200,138,75,.6); --warm:#FBF0DD; --glass:transparent;
     --emblem-bg:#FFFCF4; --emblem-filter:none; --wm-filter:none; color-scheme:light;
   }
-  html{font-size:calc(100vw / 51)}
-  html,body{margin:0!important;padding:0!important;width:100%;background:var(--paper)!important}
-  body{font-size:0.75rem;line-height:1.38}
-  .hero .wm{display:none!important}   /* un solo fondo para toda la hoja */
-  .print-btn,nav.cats,.tbtn,.totop,.toast,.ig,.no-print{display:none!important}
-  #combos{display:none!important}   /* los combos son 'del día': no se imprimen. Borra esta línea si quieres incluirlos */
-  .only-screen{display:none!important}
-  .only-print{display:inline!important}
-  .ig-print.only-print{display:block!important;margin:0 0 0.5rem;font:600 0.7083rem var(--sans)}
-  .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
-  /* Marco y fondo ilustrado: cubren cada hoja completa, de borde a borde (position:fixed se repite en cada página) */
-  .print-frame{box-sizing:border-box;display:block;position:fixed;z-index:50;pointer-events:none;top:0;bottom:0;left:0;right:0;width:100vw;height:calc(100vw * 11 / 8.5);border:0.2rem solid var(--ink);box-shadow:none;border-radius:0}
-  .print-frame::after{content:"";position:absolute;inset:0.375rem;border:0.0667rem solid var(--ink)}
-  .wm-page{position:fixed;inset:0;width:100vw;height:calc(100vw * 11 / 8.5);opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center}
-  /* El padding interno vive solo en el bloque de texto, así las letras no tocan el filo del papel */
-  .wrap{max-width:none;width:100%;min-height:0;margin:0;padding:3.3rem 3.72rem;box-shadow:none;border-radius:0;zoom:var(--ps);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-  .hero{padding:0.1667rem 0 0.6667rem;margin-bottom:0.6667rem;border-bottom:0.0667rem solid var(--ink)}
-  .emblem{width:9.6rem;max-width:none;margin:0.4167rem auto 0.8333rem;border-width:0.1333rem;outline-offset:0.25rem}
-  .brand-name{font-size:2rem;margin:0}
-  .brand-sub{font-size:0.5417rem;margin-bottom:0.4167rem;max-width:none}
-  .orn{margin-bottom:0.4167rem;max-width:12rem}
-  .tagline{font-size:0.7917rem;max-width:none}
-  /* COMPOSICIÓN DE LA CARTA IMPRESA (sin column-span ni alturas en vh: funciona igual en PC y en Chrome de Android)
-     Hoja 1: portada + 1.ª sección (2 columnas) + recuadro «Antojo extra».
-     Hoja 2 en adelante: las demás secciones fluyen en 2 columnas; los productos nunca se parten. */
-  main{padding:0;column-count:2;column-gap:2.04rem}
-  .cat{margin:0 0 1rem}
-  .cat.first{column-span:all}
-  .rest{display:block;column-span:all;break-before:page;page-break-before:always}
-  .rest-cols{display:block;column-count:2;column-gap:2.04rem;column-rule:0.05rem solid var(--line-strong)}
-  .rest .cat,.cat{break-inside:auto}
-  .cb-split{display:grid;grid-template-columns:1fr 1fr;column-gap:2.04rem;align-items:start}
-  .cb-col{display:block}
-  .cb-col + .cb-col{border-left:0.05rem solid var(--line-strong);margin-left:-.17in;padding-left:1.02rem}
-  .cat-head{break-after:avoid}
-  #upsell{display:none!important}
-  .upsell-print{display:block;margin:1rem 0 0;break-inside:avoid}
-  .subgroup{margin:0.1667rem 0 0.4167rem;font-size:0.5667rem;break-after:avoid;gap:0.5rem}
-  .subgroup:not(:first-child){margin-top:0.1667rem}
-  .item.has-vars{padding:0.5rem 0 0.6667rem;margin:0.3333rem 0 0.5833rem}
-  .item.has-vars .row + .row,.row-title + .row{margin-top:0.3333rem}
-  .pair-p{display:inline-block;font:600 0.6rem/1.4 var(--sans);font-style:normal;color:var(--ink);background:#F6EAD0;border:0.05rem solid rgba(139,94,52,.3);margin-top:0.25rem;padding:0.2083rem 0.5833rem;border-radius:0.5rem}
-  html:not([data-printk="1"]) .k{display:none}   /* en papel los precios van sin «k» (se puede activar en Imprimir) */
-  .price{color:#7A3E0B!important;font-weight:800}
-  .price .k{font-weight:800;font-size:.72em;margin-left:.04em;color:inherit}
-  /* Pie corrido: dirección, horario e Instagram abajo en cada hoja */
-  footer{display:contents}
-  #fCta{display:block;max-width:none;margin:0.8333rem auto 0;font-size:0.7083rem;text-align:center;break-inside:avoid}
-  .ig-print.only-print{position:fixed;left:0;right:0;bottom:3.36rem;margin:0;text-align:center}
-  .info{position:fixed;left:0;right:0;bottom:2.16rem;justify-content:center}
-  .wrap{padding-bottom:5.7rem}
-  .cat.first .item{padding-bottom:0.6667rem;margin-bottom:0.6667rem}
-  .cat.first .name{font-size:0.9rem} .cat.first .desc{font-size:0.6833rem}
-  .cat.first{margin-top:1rem}
-  .cat-head{margin-bottom:0.4167rem;break-after:avoid;break-inside:avoid}
-  .cat-num{font-size:0.5417rem}
-  .cat-title{font-size:1.125rem;margin:0.1667rem 0;border-bottom:0.0667rem solid var(--ink);padding-bottom:0.25rem}
-  .cat-sub{font-size:0.6667rem}
-  .item,.item.has-tag{background:none;border:0;border-bottom:0.0417rem dotted var(--line-strong);border-radius:0;padding:0 0 0.4167rem;margin:0 0 0.4167rem;break-inside:avoid;page-break-inside:avoid}
-  .item:last-child{border-bottom:0.0417rem dotted var(--line-strong)}
-  .row + .row{margin-top:0.25rem}
-  .tag{position:static;display:inline-block;margin-bottom:0.1667rem;box-shadow:none;font-size:0.4833rem;padding:0.125rem 0.5rem}
-  .tag::after{display:none}
-  .name{font-size:0.8333rem} .price{font-size:0.9583rem} .desc{font-size:0.65rem;margin-top:0.125rem} .note{font-size:0.6rem;margin-top:0.125rem}
-  .micro{font-size:0.4833rem;margin-top:0.1667rem;padding:0.0833rem 0.5rem} .pair{font-size:0.6167rem;margin-top:0.1667rem}
-  .combos-grid{display:block;margin-top:0.3333rem}
-  .combo{background:none;border:0.05rem solid var(--ink);border-radius:0.5833rem;padding:0.5rem 0.6667rem;margin:0 0 0.4167rem;break-inside:avoid}
-  .pilltag{font-size:0.4833rem;padding:0.0833rem 0.5rem;margin-bottom:0.25rem}
-  .combo h3{font-size:0.875rem} .combo p{font-size:0.65rem;margin-top:0.1667rem}
-  .deal{margin-top:0.3333rem;gap:0.3333rem 0.6667rem} .was{font-size:0.6667rem} .now{font-size:1.0833rem} .save{font-size:0.5rem;padding:0.1667rem 0.5rem}
-  .upsell{margin:0.6667rem 0 0;padding:0.75rem 1rem;border-radius:0.6667rem;break-inside:avoid}
-  .upsell h3{font-size:0.9167rem} .upsell p{font-size:0.7083rem}
-  footer{padding:0.8333rem 0 0;break-inside:avoid}
-  footer p{font-size:0.75rem;max-width:none;margin-bottom:0.5rem}
-  .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0.25rem 1.5rem;font-size:0.6667rem}
-}
+
+html{font-size:calc(100vw / 51)}
+html,body{margin:0!important;padding:0!important;width:100%;background:var(--paper)!important;overflow-x:hidden}
+body{font-size:.75rem;line-height:1.38}
+.wrap,.print-btn,nav.cats,.tbtn,.totop,.toast,.ig,.no-print,#upsell,#combos{display:none!important}
+.only-screen{display:none!important}
+.only-print{display:inline!important}
+.js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+/* Un solo fondo y un solo marco por hoja (position:fixed se repite en cada página) */
+.print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:0;left:0;width:100vw;height:calc(100vw * 11 / 8.5);border:.2rem solid var(--ink);box-shadow:none;border-radius:0}
+.print-frame::after{content:"";position:absolute;inset:.375rem;border:.0667rem solid var(--ink)}
+.wm-page{position:fixed;top:0;left:0;width:100vw;height:calc(100vw * 11 / 8.5);opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center;z-index:0}
+#pd,html.simprint #pd{display:block!important;position:relative;z-index:1}
+/* Hoja */
+.pg{--sp:1;--fs:1;position:relative;width:51rem;height:65.9rem;padding:2.4rem 3.3rem 5.3rem;break-after:page;page-break-after:always;overflow:visible}
+.pg:last-child{break-after:auto;page-break-after:auto}
+.pg-in{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.pg-in > *{flex:none}
+.pg .hero{padding:.15rem 0 calc(.7rem*var(--sp));margin:0;border-bottom:.0667rem solid var(--ink);overflow:visible}
+.emblem{width:7.2rem;max-width:none;margin:.3rem auto .7rem;border-width:.1333rem;outline-offset:.25rem}
+.brand-name{font-size:2rem;margin:0}
+.brand-sub{font-size:.55rem;margin-bottom:.4rem;max-width:none}
+.orn{margin-bottom:.4rem;max-width:12rem}
+.tagline{font-size:.8rem;max-width:none}
+/* Categoría: nunca se parte entre hojas */
+.psec{break-inside:avoid;page-break-inside:avoid;margin:0}
+.psec .cat-head{margin:0 0 calc(.45rem*var(--sp));break-after:avoid;page-break-after:avoid;break-inside:avoid}
+.psec .cat-num{font-size:.5rem}
+.psec .cat-title{font-size:calc(1.15rem*var(--fs));margin:.15rem 0;border-bottom:.0667rem solid var(--ink);padding-bottom:.25rem}
+.psec .cat-sub{font-size:calc(.66rem*var(--fs))}
+.pbody{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;align-items:start}
+.pcol{min-width:0}
+.pcol + .pcol{border-left:.05rem solid var(--line-strong);margin-left:-1rem;padding-left:1rem}
+/* Productos: nunca se parten */
+#pd .item,#pd .item.has-tag{background:none;border:0;border-bottom:.04rem dotted var(--line-strong);border-radius:0;box-shadow:none;opacity:1;padding:0 0 calc(.4rem*var(--sp));margin:0 0 calc(.4rem*var(--sp));break-inside:avoid;page-break-inside:avoid}
+#pd .row + .row{margin-top:calc(.22rem*var(--sp))}
+#pd .item.has-vars{padding-top:calc(.2rem*var(--sp))}
+#pd .row-title + .row{margin-top:.2rem}
+#pd .name{font-size:calc(.84rem*var(--fs))}
+#pd .price{font-size:calc(.98rem*var(--fs));color:#7A3E0B!important;font-weight:800}
+html:not([data-printk="1"]) .k{display:none}   /* con «k» o sin «k»: se cambia en el panel → Imprimir */
+#pd .price .k{font-weight:800;font-size:.72em;margin-left:.04em;color:inherit}
+#pd .desc{font-size:calc(.65rem*var(--fs));margin-top:.12rem;line-height:1.36}
+#pd .note{font-size:calc(.6rem*var(--fs));margin-top:.1rem}
+#pd .micro{font-size:.48rem;margin-top:.15rem;padding:.08rem .5rem}
+#pd .tag{position:static;display:inline-block;margin-bottom:.15rem;box-shadow:none;font-size:.48rem;padding:.12rem .5rem}
+#pd .tag::after{display:none}
+#pd .subgroup{margin:calc(.15rem*var(--sp)) 0 calc(.35rem*var(--sp));font-size:.5rem;gap:.5rem;break-after:avoid}
+#pd .pair-p{display:inline-block;font:600 .6rem/1.4 var(--sans);font-style:normal;color:var(--ink);background:#F6EAD0;border:.05rem solid rgba(139,94,52,.3);margin-top:.25rem;padding:.2rem .6rem;border-radius:.5rem}
+/* Cierre + pie editable (se copian de los textos que editas en el panel) */
+.p-close{margin:0;text-align:center;font-size:.72rem;break-inside:avoid}
+.p-foot{position:absolute;left:0;right:0;bottom:2rem;text-align:center}
+.p-ig{font:600 .7rem var(--sans);margin:0 0 .2rem}
+.p-foot .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.15rem 1.4rem;font-size:.64rem}
 </style>
+<style>
+@media screen{#pd{display:none}}
+</style>
+
 </head>
 
 <body>
-<button class="print-btn no-print" id="printBtn" hidden onclick="window.print()">🖨️ Versión para Imprimir / PDF</button>
+<button class="print-btn no-print" id="printBtn" hidden onclick="printNow()">🖨️ Versión para Imprimir / PDF</button>
 <div class="print-frame" aria-hidden="true"></div>
 <div class="wm wm-page" aria-hidden="true"></div>
 
@@ -390,6 +377,8 @@ html[data-anim].js .reveal.in{opacity:1;transform:none}
     <div class="info" id="info"></div>
   </footer>
 </div>
+
+<div id="pd" aria-hidden="true"></div>
 
 <button class="totop no-print" id="totop" type="button" aria-label="Volver arriba">
   <svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
@@ -596,6 +585,69 @@ function setupObservers(){
 }
 
 /* ---------- Pintar todo ---------- */
+
+/* ---------- Versión impresa: 2 hojas (frente y respaldo), armadas a partir de los productos activos ----------
+   Hoja 1: encabezado + 01 y 02 · Hoja 2: 03, 04, 05 + cierre. Se arma sola desde la carta; si agregas, editas o ocultas
+   productos desde el panel, se vuelve a repartir y a ajustar el espaciado para que siempre quepa. */
+const PRINT_TITLES = { jugos: 'Jugos, Micheladas & Snacks', postres: 'Copas de Helado' };   // título en papel por sección (si no, el mismo del menú)
+function printSections(cats){
+  const out = [];
+  cats.forEach(c => {
+    let items = c.items.filter(i => !i.hidden).map(i => Object.assign({}, i, { soldOut: false }));   // en papel no se marca «Agotado»
+    if (!items.length) return;
+    if (items.every(i => i.group)) items = items.map(i => Object.assign({}, i, { group: '' }));      // subgrupos del menú → una sola lista en papel
+    out.push({ title: c.printTitle || PRINT_TITLES[c.id] || c.title, sub: c.sub, items });
+  });
+  return out;
+}
+const pWeight = i => 1 + String(i.desc || '').length / 62 + (i.variants && i.variants.length > 1 ? i.variants.length * .75 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0) + (i.note ? .4 : 0);
+function pColumns(items){                                           // reparte los productos en 2 columnas lo más parejas posible
+  if (items.length < 2) return [items, []];
+  let best = 1, diff = 1e9, tot = items.reduce((a, i) => a + pWeight(i), 0), acc = 0;
+  for (let k = 1; k < items.length; k++) { acc += pWeight(items[k - 1]); const d = Math.abs(tot - 2 * acc); if (d < diff) { diff = d; best = k; } }
+  return [items.slice(0, best), items.slice(best)];
+}
+function buildPrintDoc(cats, X){
+  const pd = $('pd'); if (!pd) return;
+  if (window.EDIT) { pd.innerHTML = ''; return; }
+  const secs = printSections(cats);
+  const sec = (s, n) => { const [a, b] = pColumns(s.items);
+    return `<section class="psec"><div class="cat-head"><div class="cat-num">— ${String(n).padStart(2, '0')} —</div><h2 class="cat-title">${esc(s.title)}</h2>${s.sub ? `<div class="cat-sub">${esc(s.sub)}</div>` : ''}</div>
+      <div class="pbody"><div class="pcol">${itemsHTML(a)}</div>${b.length ? `<div class="pcol">${itemsHTML(b)}</div>` : ''}</div></section>`; };
+  const hero = document.querySelector('.wrap > .hero').cloneNode(true);
+  hero.querySelectorAll('.wm').forEach(e => e.remove()); hero.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  const ig = $('igPrint').textContent, info = $('info').innerHTML, close = X.footerPrint || X.footerScreen || '';
+  const foot = `<div class="p-foot">${ig ? `<div class="p-ig">${esc(ig)}</div>` : ''}<div class="info">${info}</div></div>`;
+  const p1 = secs.slice(0, 2), p2 = secs.slice(2);
+  pd.innerHTML = `<div class="pg"><div class="pg-in">${hero.outerHTML}${p1.map((s, k) => sec(s, k + 1)).join('')}</div>${foot}</div>` +
+    (p2.length ? `<div class="pg"><div class="pg-in">${p2.map((s, k) => sec(s, k + 3)).join('')}${close ? `<p class="p-close">${esc(close)}</p>` : ''}</div>${foot}</div>` : '');
+}
+/* Ajuste automático: mide cada hoja con los estilos de impresión y reduce (o amplía sutilmente) espaciado y letra hasta que quepa */
+function fitPages(){
+  const pd = $('pd'), st = $('pcss'); if (!pd || !st || window.EDIT || !pd.firstChild) return;
+  const prev = st.media, root = document.documentElement; st.media = 'all'; root.classList.add('simprint');
+  try {
+    pd.querySelectorAll('.pg').forEach(pg => {
+      const inn = pg.querySelector('.pg-in'), fits = () => inn.scrollHeight <= inn.clientHeight + 1;
+      const set = (sp, fs) => { pg.style.setProperty('--sp', sp.toFixed(3)); pg.style.setProperty('--fs', fs.toFixed(3)); };
+      set(1, 1);
+      if (fits()) {                                                  // sobra lugar: se amplía el aire hasta un máximo
+        let lo = 1, hi = 1.6; set(hi, 1);
+        if (fits()) lo = hi; else for (let k = 0; k < 8; k++) { const m = (lo + hi) / 2; set(m, 1); if (fits()) lo = m; else hi = m; }
+        set(lo, 1);
+      } else {                                                       // no cabe: primero se compacta el espaciado y luego la letra
+        let lo = .3, hi = 1; set(lo, 1);
+        if (fits()) { for (let k = 0; k < 8; k++) { const m = (lo + hi) / 2; set(m, 1); if (fits()) lo = m; else hi = m; } set(lo, 1); }
+        else { let f = 1; while (f > .7) { f -= .03; set(.3, f); if (fits()) break; } set(.3, Math.max(f, .7)); }
+      }
+    });
+  } finally { root.classList.remove('simprint'); st.media = prev; }
+}
+let fitT; const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitPages, 120); };
+function printNow(){ fitPages(); window.print(); }
+window.addEventListener('beforeprint', fitPages);
+if (document.fonts) { document.fonts.ready.then(fitSoon); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fitSoon); }
+
 function render(raw){
   const keepY = window.EDIT ? scrollY : null;          // en edición no saltamos de lugar al repintar
   const D = DC.normalize(raw);
@@ -619,7 +671,7 @@ function render(raw){
   root.setProperty('--wmh', (T.wmHeader == null ? 8 : T.wmHeader) / 100);
   root.setProperty('--ps', (T.printScale || 100) / 100);
   $('emblem').hidden = T.showEmblem === false;
-  { const h = document.documentElement; h.dataset.look = T.look || 'clasico'; h.dataset.combo = T.comboStyle || 'carta'; window.SHOWWAS = !!T.comboWas; h.dataset.anim = T.anim || 'suave'; h.dataset.printk = T.printK ? '1' : ''; }
+  { const h = document.documentElement; h.dataset.look = T.look || 'clasico'; h.dataset.combo = T.comboStyle || 'carta'; window.SHOWWAS = !!T.showBefore; h.dataset.anim = T.anim || 'suave'; h.dataset.printk = T.printK ? '1' : ''; }
   setTheme(document.documentElement.getAttribute('data-theme') === 'night' ? 'night' : 'day', false);
 
   /* Cabecera */
@@ -654,15 +706,15 @@ function render(raw){
       ${window.EDIT ? '<button class="ed-add" type="button" data-e="add.combo">＋ Nuevo combo</button>' : ''}
     </section>` : '';
   $('menu').innerHTML = comboSec + cats.map((c, ix) => `
-    ${ix === 1 ? '<div class="rest"><div class="rest-cols">' : ''}<section class="cat${ix === 0 ? ' first' : ''}${c.hidden?' ed-hidden':''}" id="${esc(c.id)}">
+    <section class="cat${ix === 0 ? ' first' : ''}${c.hidden?' ed-hidden':''}" id="${esc(c.id)}">
       <div class="cat-head">
         ${c.num ? `<div class="cat-num">— ${esc(c.num)} —</div>` : ''}
         <h2 class="cat-title"${E('cat.' + c.id + '.title')}>${ph(c.title,'Título de la sección')}</h2>
         ${c.sub || window.EDIT ? `<div class="cat-sub"${E('cat.' + c.id + '.sub')}>${ph(c.sub,'Subtítulo')}</div>` : ''}
       </div>
-      <div class="cat-body">${ix === 0 ? splitHTML(c.items.filter(i => window.EDIT || !i.hidden)) : itemsHTML(c.items.filter(i => window.EDIT || !i.hidden))}</div>
+      <div class="cat-body">${itemsHTML(c.items.filter(i => window.EDIT || !i.hidden))}</div>
       ${window.EDIT ? `<button class="ed-add" type="button" data-e="add.item.${esc(c.id)}">＋ Agregar producto</button>` : ''}
-    </section>${ix === cats.length - 1 && ix > 0 ? '</div></div>' : ''}`).join('');
+    </section>`).join('');
 
   /* Venta cruzada y pie */
   $('upsell').hidden = !(X.showUpsell && (X.upsellText || X.upsellTitle));
@@ -687,6 +739,8 @@ function render(raw){
   if (C.hours || ed)   info.push([C.hours ? 'Horario: ' + esc(C.hours) : '<span class="ph">Horario</span>', 'contact.hours']);
   if (C.wifiNet || ed) info.push([C.wifiNet ? 'WiFi: <b>' + esc(C.wifiNet) + '</b>' + (C.wifiPass ? ' · Clave: <b>' + esc(C.wifiPass) + '</b>' : '') : '<span class="ph">WiFi y clave</span>', 'contact.wifiNet']);
   $('info').innerHTML = info.map(t => `<span${E(t[1])}>${t[0]}</span>`).join('');
+
+  buildPrintDoc(cats, X); fitSoon();
 
   /* Navegación y animaciones */
   measureNav();
