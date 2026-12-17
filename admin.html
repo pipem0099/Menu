@@ -639,7 +639,7 @@ async function enter(){try{D=DC.normalize(await DC.load())}catch(e){$('#loginErr
   try{const d=JSON.parse(localStorage.getItem('dc_draft')||'null');if(d&&JSON.stringify(d)!==JSON.stringify(D)&&await ask('Borrador encontrado','Hay cambios sin guardar de tu última sesión.','Recuperar')){D=DC.normalize(d);touch();render(true)}}catch(e){}}
 function showLogin(){$('#app').hidden=true;$('#login').hidden=false;$('#demoNote').hidden=!DC.demo}
 $('#btnLogin').onclick=async()=>{try{await DC.login()}catch(e){$('#loginErr').hidden=false;$('#loginErr').textContent='No se pudo iniciar sesión: '+(e.message||e)}};
-DC.onUser(u=>{if(!u)return showLogin();const o=(window.OWNER_EMAIL||'').toLowerCase();if(!u.demo&&o&&u.email.toLowerCase()!==o){$('#loginErr').hidden=false;$('#loginErr').textContent='Esta cuenta no es la del dueño.';DC.logout();return showLogin()}enter()});
+DC.onUser(u=>{if(!u)return showLogin();const o=[].concat(window.OWNER_EMAIL||[]).join(',').toLowerCase().split(/[,;\s]+/).filter(Boolean);if(!u.demo&&o.length&&o.indexOf(u.email.toLowerCase())<0){$('#loginErr').hidden=false;$('#loginErr').textContent='Esta cuenta no es la del dueño.';DC.logout();return showLogin()}enter()});
 </script>
 </body>
 </html>

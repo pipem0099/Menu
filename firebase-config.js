@@ -1,20 +1,16 @@
 /* =========================================================
-   CONFIGURACIÓN DE FIREBASE  (se llena UNA sola vez)
-   ---------------------------------------------------------
-   Mientras diga "PEGA_AQUI", la página funciona en MODO DEMO:
-   puedes probar el panel y el menú en tu computador sin internet,
-   pero los cambios solo se guardan en ese navegador.
-
-   Cuando crees tu proyecto en Firebase (ver LEEME.md), copia aquí
-   los datos que te muestra la consola.
+   CONFIGURACIÓN DE FIREBASE (proyecto menu-4bb98)
    ========================================================= */
 window.FIREBASE_CONFIG = {
-  apiKey: "PEGA_AQUI",
-  authDomain: "PEGA_AQUI.firebaseapp.com",
-  projectId: "PEGA_AQUI",
-  appId: "PEGA_AQUI"
+  apiKey: "AIzaSyCX4lE_qD0AlJ8zpOb8Ofkffrm60KTBk8g",
+  authDomain: "menu-4bb98.firebaseapp.com",
+  projectId: "menu-4bb98",
+  storageBucket: "menu-4bb98.firebasestorage.app",
+  messagingSenderId: "384940342694",
+  appId: "1:384940342694:web:331872ac09af6a7688e367"
 };
 
-/* Correo de Google del DUEÑO (el único que podrá editar el menú).
-   Debe ser el mismo que pongas en firestore.rules */
-window.OWNER_EMAIL = "tucorreo@gmail.com";
+/* Correo(s) de Google que pueden EDITAR el menú.
+   Para varios: ["uno@gmail.com", "otro@gmail.com"]
+   Deben ser los mismos que estén en las reglas de Firestore. */
+window.OWNER_EMAIL = ["arangojuan385@gmail.com"];
