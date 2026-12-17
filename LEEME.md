@@ -17,7 +17,7 @@
 ## Puesta en marcha (≈ 20 min, una sola vez)
 
 ### 1) Crear el proyecto en Firebase (gratis)
-1. Entra a https://console.firebase.google.com con tu cuenta de Google → **Agregar proyecto** → nómbralo `dulce-cafe`. (Puedes desactivar Google Analytics.)
+1. Entra a https://console.firebase.google.com con tu cuenta de Google → **Agregar proyecto** → ponle el nombre que quieras (el actual es `menu-4bb98`). (Puedes desactivar Google Analytics.)
 2. En el proyecto: **Configuración del proyecto (⚙️) → Tus apps → icono `</>` (Web)** → registra la app → copia el bloque `firebaseConfig`.
 3. Pega esos valores (`apiKey`, `authDomain`, `projectId`, `appId`) en **`firebase-config.js`** y escribe tu correo de Google en `OWNER_EMAIL`.
 
@@ -26,7 +26,7 @@
 
 ### 3) Crear la base de datos
 **Build → Firestore Database → Crear base de datos** → región `us-east1` (o la más cercana) → **modo producción**.
-Luego pestaña **Reglas**: borra todo, pega el contenido de `firestore.rules` **cambiando `tucorreo@gmail.com` por tu correo** → **Publicar**.
+Luego pestaña **Reglas**: borra todo, pega el contenido de `firestore.rules` (ya trae los correos del dueño; deben ser **los mismos** que `OWNER_EMAIL` en `firebase-config.js`) → **Publicar**.
 
 ### 4) Publicar la página (Firebase Hosting, gratis)
 En una terminal, dentro de esta carpeta:
@@ -34,8 +34,9 @@ En una terminal, dentro de esta carpeta:
 npm install -g firebase-tools
 firebase login
 firebase use --add        # elige tu proyecto
-firebase deploy --only hosting
+firebase deploy            # publica la página y también las reglas de seguridad
 ```
+(Si solo quieres la página: `firebase deploy --only hosting`. Si solo cambiaste los correos: `firebase deploy --only firestore:rules`.)
 Te dará un enlace tipo `https://dulce-cafe.web.app`. Ese es tu menú. Tu panel está en `https://dulce-cafe.web.app/admin.html`.
 
 > Alternativa sin terminal: arrastra esta carpeta a https://app.netlify.com/drop. Después, en Firebase → Authentication → Configuración → **Dominios autorizados**, agrega el dominio que te dé Netlify.
@@ -49,7 +50,10 @@ Genera un QR (por ejemplo en https://www.qr-code-generator.com o desde Canva) co
 ---
 
 ## Para imprimir
-Panel → **🖨️ Imprimir / PDF** → `Ctrl + P` → *Guardar como PDF*, tamaño **Carta**, activa **Gráficos de fondo**. El cliente nunca ve ese botón (solo aparece con `index.html?imprimir=1`).
+Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendiente y abre **directo el diálogo de imprimir** (en el diálogo elige *Guardar como PDF*, tamaño **Carta**, y activa **Gráficos de fondo**). Al terminar o cancelar, esa pestaña se cierra sola y vuelves al panel. El cliente nunca ve el botón de imprimir (solo aparece con `index.html?imprimir=1`).
+
+## Foto de fondo
+Se guarda dentro de la carta (máx. ≈ 250 KB, se comprime sola). Si la carta pesara demasiado para Firebase (1 MB), el panel avisa y no guarda hasta que cambies o quites la foto. El historial local no guarda la foto.
 
 ## Seguridad en pocas palabras
 - La clave `apiKey` de Firebase **no es secreta** (es normal que esté visible); lo que protege tu carta es `firestore.rules`.
@@ -66,20 +70,23 @@ Panel → **🖨️ Imprimir / PDF** → `Ctrl + P` → *Guardar como PDF*, tama
 
 ## Carta mejorada (7 puntos)
 - Panel → pestaña **Carta** → aviso «Carta mejorada lista» → **Aplicar** (o Ajustes → *Aplicar carta mejorada*). Conserva lo agotado, contacto y apariencia. Revisa y pulsa **Guardar**; antes de guardar puedes **Descartar**.
-- Los precios se ven sin «k». Si quieres la «k» otra vez: Apariencia → *Mostrar la «k» en los precios*.
+- Los precios se ven sin «k» (también en textos: «3k» se muestra «3»). Si quieres la «k» otra vez: Apariencia → *Mostrar la «k» en los precios*.
 - Subtítulos de grupo (ej. «Copas con brownie»): en el editor de cada producto → *Extras* → *Subtítulo del grupo*.
 - Impresión: `@page { margin: 0 }`, fondo y marco de borde a borde. Imprime con «Gráficos de fondo» activado y márgenes en *Ninguno*.
 
-## Carta impresa (2 hojas, armado automático)
-- Hoja 1: encabezado + 01 Calientes + 02 Copas de Helado (todas las copas, con y sin brownie). Hoja 2: 03 Bebidas Frías, 04 Jugos, Micheladas & Snacks + cierre.
-- Se arma sola con los productos visibles (los ocultos no salen; los «agotados» salen sin la etiqueta). Cada categoría se reparte en 2 columnas parejas y se ajusta espaciado/letra para que cada hoja siempre quepa (`fitPages()` en index.html).
-- El pie (Instagram, dirección, horario, WiFi) y la frase de cierre se copian de lo que editas en el panel; nada va fijo en el código.
-- Los títulos de papel salen del menú; para cambiar uno, ajusta `PRINT_TITLES al inicio del bloque «Versión impresa» de index.html.
+## Carta impresa (hojas carta, armado automático)
+- Las hojas se arman solas **midiendo el contenido real**: tantas hojas como hagan falta. Antes de imprimir, `fitPages()` mide el encabezado y cada categoría, las reparte por hojas y ajusta espaciado/letra de cada hoja para que se vea llena y simétrica.
+- **Categoría completa o nada:** el título, el subtítulo y todos los productos de una categoría van juntos. Si no cabe en lo que queda de la hoja, pasa entera a la siguiente. Solo si una categoría ocupa más del 85 % de la hoja se permite partirla (`PRINT_FILL`).
+- **Dos columnas por categoría:** la mitad exacta (`Math.ceil(n/2)`) a la izquierda y el resto a la derecha. Con un solo producto, se centra a ancho destacado.
+- **Categorías compactas** (hasta 3 productos) consecutivas se ponen de a dos, lado a lado. Si una queda sin pareja (por ejemplo, si borras una), ocupa el ancho completo en 2 columnas.
+- **Numeración dinámica** (01, 02, 03…) según el orden que dejes en el panel, igual en el menú digital y en el impreso. Las categorías ocultas o vacías no gastan número.
+- Se arma con los productos visibles (los ocultos no salen). Los «agotados» salen con la etiqueta «Agotado»; para cambiarlo, ajusta `PRINT_SOLDOUT` en index.html: `'etiqueta'`, `'normal'` (salen como disponibles) u `'ocultar'` (no salen).
+- Los títulos de papel salen del menú; para cambiar uno, ajusta `PRINT_TITLES` al inicio del bloque «Versión impresa» de index.html.
 
 
 ## Bienvenida con frases y eliminar productos
 
-- **Pantalla de bienvenida:** al abrir el menú (o «Ver como cliente») aparece un saludo según la hora, «Dulce & Café» y una frase; dura 2,8 s y se cierra tocando. Cada cliente ve frases distintas hasta haber visto las 25 (se recuerda en su teléfono).
+- **Pantalla de bienvenida:** al abrir el menú (o «Ver como cliente») aparece un saludo según la hora, «Dulce & Café» y una frase; dura como mínimo 8 s (configurable de 3 a 20 s) y se alarga sola si la frase es larga, para que se alcance a leer; se cierra tocando. Cada cliente ve frases distintas hasta haber visto las 25 (se recuerda en su teléfono).
 - **Editar:** en el panel → Vista previa → *Editar* están los botones **Frases de bienvenida** (activar/desactivar, editar, agregar, borrar, restaurar las 25) y **Probar bienvenida**. También en Apariencia. Se guarda con **Guardar**.
 - **Eliminar productos:** en *Editar* cada producto tiene un botón rojo con papelera; pide confirmación y se borra de verdad al guardar (en el formulario del producto el botón Eliminar también confirma). «Descartar» o «Deshacer» lo recuperan si te equivocas.
 

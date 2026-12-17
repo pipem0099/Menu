@@ -307,7 +307,7 @@ html.splash-on,html.splash-on body{overflow:hidden}
 <style id="pcss" media="print">
 /* ============ CARTA IMPRESA · 2 hojas carta, borde a borde ============
    Todo se mide en «rem» (1rem = 1/51 del ancho de la hoja): se ve igual en PC y en el celular.
-   Hoja 1: encabezado + categorías 01 y 02. Hoja 2: categorías 03, 04, 05 + cierre.
+   Las hojas se arman solas midiendo el contenido (paginate() en el JS): tantas hojas como hagan falta.
    El JS (fitPages) ajusta --sp (espaciado) y --fs (letra) de cada hoja para que siempre quepa. */
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
   html[data-theme="night"]{
@@ -332,7 +332,7 @@ body{font-size:.75rem;line-height:1.38}
 /* Hoja */
 .pg{--sp:1;--fs:1;position:relative;width:51rem;height:65.9rem;padding:2.4rem 3.3rem 5.3rem;break-after:page;page-break-after:always;overflow:visible}
 .pg:last-child{break-after:auto;page-break-after:auto}
-.pg-in{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.pg-in{display:flex;flex-direction:column;justify-content:space-between;gap:calc(.6rem*var(--sp));height:100%}
 .pg-in > *{flex:none}
 .pg .hero{padding:.15rem 0 calc(.7rem*var(--sp));margin:0;border-bottom:.0667rem solid var(--ink);overflow:visible}
 .emblem{width:7.2rem;max-width:none;margin:.3rem auto .7rem;border-width:.1333rem;outline-offset:.25rem}
@@ -346,9 +346,13 @@ body{font-size:.75rem;line-height:1.38}
 .psec .cat-num{font-size:.5rem}
 .psec .cat-title{font-size:calc(1.15rem*var(--fs));margin:.15rem 0;border-bottom:.0667rem solid var(--ink);padding-bottom:.25rem}
 .psec .cat-sub{font-size:calc(.66rem*var(--fs))}
-.pbody{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;align-items:start}
+.pbody{display:grid;grid-template-columns:1fr 1fr;column-gap:1.75rem;align-items:start}
+.pbody.one{grid-template-columns:minmax(0,1fr)}
+.pbody.solo{grid-template-columns:minmax(0,27rem);justify-content:center}   /* un solo producto: centrado y a ancho destacado */
+.prow{display:grid;grid-template-columns:1fr 1fr;column-gap:1.75rem;align-items:start;break-inside:avoid;page-break-inside:avoid}   /* dos categorías compactas en paralelo */
+.prow > .psec + .psec{border-left:.05rem solid var(--line-strong);margin-left:-.875rem;padding-left:.875rem}
 .pcol{min-width:0}
-.pcol + .pcol{border-left:.05rem solid var(--line-strong);margin-left:-1rem;padding-left:1rem}
+.pcol + .pcol{border-left:.05rem solid var(--line-strong);margin-left:-.875rem;padding-left:.875rem}
 /* Productos: nunca se parten */
 #pd .item,#pd .item.has-tag{background:none;border:0;border-bottom:.04rem dotted var(--line-strong);border-radius:0;box-shadow:none;opacity:1;padding:0 0 calc(.4rem*var(--sp));margin:0 0 calc(.4rem*var(--sp));break-inside:avoid;page-break-inside:avoid}
 #pd .row + .row{margin-top:calc(.22rem*var(--sp))}
@@ -440,8 +444,9 @@ const hex = (v,d) => /^#[0-9a-f]{6}$/i.test(v||'') ? v : d;
 const IG_SVG = '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>';
 const COPY_SVG = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
 
-/* El botón de imprimir solo aparece con ?imprimir=1 (lo abre el dueño desde el panel) */
-if (/[?&]imprimir/.test(location.search)) $('printBtn').hidden = false;
+/* ?imprimir=1 (lo abre el dueño desde el panel): va directo al diálogo de imprimir. El botón queda como respaldo para volver a imprimir. */
+const AUTOPRINT = /[?&]imprimir/.test(location.search) && window.top === window;
+if (AUTOPRINT) $('printBtn').hidden = false;
 
 
 /* ---------- Precios: "12" → 12k (la k en un span más fino) ---------- */
@@ -544,12 +549,16 @@ function showSplash(force){
   const h = new Date().getHours();
   $('spG').textContent = (h >= 5 && h < 12) ? 'Buenos días' : (h >= 12 && h < 19) ? 'Buenas tardes' : 'Buenas noches';
   $('spT').textContent = (window.CURB && window.CURB.name) || 'Dulce & Café';
-  $('spP').textContent = pickPhrase(list, !force);
+  const phrase = pickPhrase(list, !force);
+  $('spP').textContent = phrase;
   clearTimeout(splashT1); clearTimeout(splashT2);
   s.classList.remove('out', 'go'); s.hidden = false; void s.offsetWidth;
   document.documentElement.classList.add('splash-on');
   s.classList.add('go');
-  splashT1 = setTimeout(() => hideSplash(), (W.secs || 5) * 1000);
+  /* Tiempo cómodo: el que configures como mínimo, o más si la frase es larga (≈ 2,5 palabras por segundo + 4 s). Se cierra tocando. */
+  const words = String(phrase || '').trim().split(/\s+/).length;
+  const secs = Math.max(W.secs || 8, Math.min(25, Math.ceil(words / 2.5) + 4));
+  splashT1 = setTimeout(() => hideSplash(), secs * 1000);
 }
 document.addEventListener('click', e => { const s = $('splash'); if (s && !s.hidden && s.contains(e.target)) { e.stopPropagation(); hideSplash(true); } }, true);
 
@@ -661,47 +670,110 @@ function setupObservers(){
 
 /* ---------- Pintar todo ---------- */
 
-/* ---------- Versión impresa: 2 hojas (frente y respaldo), armadas a partir de los productos activos ----------
-   Hoja 1: encabezado + 01 y 02 · Hoja 2: 03, 04, 05 + cierre. Se arma sola desde la carta; si agregas, editas o ocultas
-   productos desde el panel, se vuelve a repartir y a ajustar el espaciado para que siempre quepa. */
+/* ---------- Versión impresa: hojas carta armadas por medición real del DOM ----------
+   Se parte de los productos visibles, en el orden y con la numeración (01, 02, 03…) que dejes en el panel.
+   · Cada categoría es un bloque indivisible (título + subtítulo + productos): si no cabe en lo que queda de la hoja, pasa completa a la siguiente.
+     Solo si una categoría mide más del 85 % de la hoja útil se permite repartirla entre hojas.
+   · Dentro de cada categoría: cuadrícula de 2 columnas; la mitad exacta (Math.ceil(n/2)) va a la izquierda y el resto a la derecha.
+     Con un solo producto se centra a ancho destacado.
+   · Categorías compactas consecutivas (≤ 3 productos) se emparejan lado a lado; la que quede sin pareja ocupa el ancho completo.
+   · fitPages() mide, reparte los bloques en hojas y luego ajusta espaciado/letra de cada hoja para que se vea llena y simétrica. */
 const PRINT_TITLES = { jugos: 'Jugos, Micheladas & Snacks', postres: 'Copas de Helado' };   // título en papel por sección (si no, el mismo del menú)
+const PRINT_SOLDOUT = 'etiqueta';      // productos agotados en papel: 'etiqueta' (salen con «Agotado») · 'normal' (salen como disponibles) · 'ocultar' (no salen)
+const PRINT_FILL = .85;                // una categoría mayor a este % de la hoja útil puede partirse entre hojas
 function printSections(cats){
   const out = [];
   cats.forEach(c => {
-    let items = c.items.filter(i => !i.hidden).map(i => Object.assign({}, i, { soldOut: false }));   // en papel no se marca «Agotado»
-    if (!items.length) return;
+    let items = c.items.filter(i => !i.hidden && !(PRINT_SOLDOUT === 'ocultar' && i.soldOut))
+      .map(i => PRINT_SOLDOUT === 'etiqueta' ? i : Object.assign({}, i, { soldOut: false }));
+    if (!items.length) return;                                                                         // categoría vacía: no sale ni gasta número
     if (items.every(i => i.group)) items = items.map(i => Object.assign({}, i, { group: '' }));      // subgrupos del menú → una sola lista en papel
     out.push({ title: c.printTitle || PRINT_TITLES[c.id] || c.title, sub: c.sub, items });
   });
   return out;
 }
 const pWeight = i => 1 + String(i.desc || '').length / 62 + (i.variants && i.variants.length > 1 ? i.variants.length * .75 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0) + (i.note ? .4 : 0) + (i.flavors && i.flavors.length ? .5 + i.flavors.join('').length / 30 : 0);
-function pColumns(items){                                           // reparte los productos en 2 columnas lo más parejas posible
-  if (items.length < 2) return [items, []];
-  let best = 1, diff = 1e9, tot = items.reduce((a, i) => a + pWeight(i), 0), acc = 0;
-  for (let k = 1; k < items.length; k++) { acc += pWeight(items[k - 1]); const d = Math.abs(tot - 2 * acc); if (d < diff) { diff = d; best = k; } }
-  return [items.slice(0, best), items.slice(best)];
+const pCompact = s => s.items.length <= 3 && s.items.reduce((a, i) => a + pWeight(i), 0) <= 8;
+/* Una categoría en papel. cols: 2 (mitad izquierda / mitad derecha) o 1 (columna única, para los pares); cont: continuación sin título */
+function pSecHTML(s, n, items, cols, cont){
+  const col = l => `<div class="pcol">${itemsHTML(l)}</div>`;
+  const k = Math.ceil(items.length / 2);
+  const body = cols === 1 ? `<div class="pbody one">${col(items)}</div>`
+    : items.length === 1 ? `<div class="pbody solo">${col(items)}</div>`
+    : `<div class="pbody">${col(items.slice(0, k))}${col(items.slice(k))}</div>`;
+  const head = cont ? '' : `<div class="cat-head"><div class="cat-num">— ${String(n).padStart(2, '0')} —</div><h2 class="cat-title">${esc(s.title)}</h2>${s.sub ? `<div class="cat-sub">${esc(s.sub)}</div>` : ''}</div>`;
+  return `<section class="psec${cont ? ' cont' : ''}">${head}${body}</section>`;
 }
+/* Bloques: pares de compactas consecutivas, o una categoría a ancho completo (incluida la compacta que queda impar) */
+function pBlocks(secs){
+  const bl = []; let i = 0;
+  while (i < secs.length) {
+    if (pCompact(secs[i]) && i + 1 < secs.length && pCompact(secs[i + 1])) {
+      bl.push({ pair: true, html: `<div class="prow">${pSecHTML(secs[i], i + 1, secs[i].items, 1)}${pSecHTML(secs[i + 1], i + 2, secs[i + 1].items, 1)}</div>` }); i += 2;
+    } else { bl.push({ s: secs[i], n: i + 1, html: pSecHTML(secs[i], i + 1, secs[i].items, 2) }); i += 1; }
+  }
+  return bl;
+}
+let PSTATE = null;
 function buildPrintDoc(cats, X){
   const pd = $('pd'); if (!pd) return;
-  if (window.EDIT) { pd.innerHTML = ''; return; }
-  const secs = printSections(cats);
-  const sec = (s, n) => { const [a, b] = pColumns(s.items);
-    return `<section class="psec"><div class="cat-head"><div class="cat-num">— ${String(n).padStart(2, '0')} —</div><h2 class="cat-title">${esc(s.title)}</h2>${s.sub ? `<div class="cat-sub">${esc(s.sub)}</div>` : ''}</div>
-      <div class="pbody"><div class="pcol">${itemsHTML(a)}</div>${b.length ? `<div class="pcol">${itemsHTML(b)}</div>` : ''}</div></section>`; };
+  if (window.EDIT) { pd.innerHTML = ''; PSTATE = null; return; }
   const hero = document.querySelector('.wrap > .hero').cloneNode(true);
   hero.querySelectorAll('.wm').forEach(e => e.remove()); hero.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
   const ig = $('igPrint').textContent, info = $('info').innerHTML, close = X.footerPrint || X.footerScreen || '';
-  const foot = `<div class="p-foot">${ig ? `<div class="p-ig">${esc(ig)}</div>` : ''}<div class="info">${info}</div></div>`;
-  const p1 = secs.slice(0, 2), p2 = secs.slice(2);
-  pd.innerHTML = `<div class="pg"><div class="pg-in">${hero.outerHTML}${p1.map((s, k) => sec(s, k + 1)).join('')}</div>${foot}</div>` +
-    (p2.length ? `<div class="pg"><div class="pg-in">${p2.map((s, k) => sec(s, k + 3)).join('')}${close ? `<p class="p-close">${esc(close)}</p>` : ''}</div>${foot}</div>` : '');
+  PSTATE = {
+    blocks: pBlocks(printSections(cats)), hero: hero.outerHTML,
+    close: close ? `<p class="p-close">${esc(close)}</p>` : '',
+    foot: `<div class="p-foot">${ig ? `<div class="p-ig">${esc(ig)}</div>` : ''}<div class="info">${info}</div></div>`
+  };
+  pd.innerHTML = `<div class="pg"><div class="pg-in">${PSTATE.hero}${PSTATE.blocks.map(b => b.html).join('')}</div>${PSTATE.foot}</div>`;   // provisional; fitPages() lo reparte midiendo
 }
-/* Ajuste automático: mide cada hoja con los estilos de impresión y reduce (o amplía sutilmente) espaciado y letra hasta que quepa */
+/* Paginación determinista: mide en el DOM (con estilos de impresión activos) y reparte los bloques en hojas */
+function paginate(){
+  const pd = $('pd'), P = PSTATE; if (!pd || !P) return;
+  const m = document.createElement('div');
+  m.className = 'pg'; m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none';
+  m.innerHTML = '<div class="pg-in"></div>'; pd.appendChild(m);
+  try {
+    const inn = m.firstChild, usable = inn.clientHeight;
+    inn.style.height = 'auto'; inn.style.justifyContent = 'flex-start';
+    const gap = parseFloat(getComputedStyle(inn).rowGap) || 0;
+    const H = html => { inn.innerHTML = html; return inn.firstElementChild ? inn.firstElementChild.getBoundingClientRect().height : 0; };
+    const pages = []; let cur = { parts: [], used: H(P.hero), hero: true };
+    const room = () => usable - cur.used - gap;
+    const add = (html, h) => { cur.parts.push({ html, h }); cur.used += gap + h; };
+    const next = () => { pages.push(cur); cur = { parts: [], used: -gap, hero: false }; };
+    P.blocks.forEach(b => {
+      const h = H(b.html);
+      if (h <= room() || !cur.parts.length && !cur.hero) { add(b.html, h); return; }
+      if (b.pair || h <= PRINT_FILL * usable) { if (cur.parts.length) next(); add(b.html, h); return; }   // cabe entera en una hoja: pasa completa a la siguiente
+      /* categoría gigante (> 85 % de la hoja): se reparte por productos */
+      let items = b.s.items.slice(), first = true;
+      while (items.length) {
+        if (first && room() < .35 * usable && cur.parts.length) { next(); continue; }
+        let k = items.length;
+        while (k > 1 && H(pSecHTML(b.s, b.n, items.slice(0, k), 2, !first)) > room()) k--;
+        const html = pSecHTML(b.s, b.n, items.slice(0, k), 2, !first), hh = H(html);
+        if (hh > room() && cur.parts.length) { next(); continue; }
+        add(html, hh); items = items.slice(k); first = false;
+        if (items.length) next();
+      }
+    });
+    if (P.close) {                                                          // frase de cierre: nunca sola en una hoja
+      const h = H(P.close);
+      if (h > room() && cur.parts.length > 1) { const last = cur.parts.pop(); cur.used -= gap + last.h; next(); cur.parts.push(last); cur.used += gap + last.h; }
+      add(P.close, h);
+    }
+    pages.push(cur);
+    pd.innerHTML = pages.map((p, ix) => `<div class="pg"><div class="pg-in">${ix === 0 ? P.hero : ''}${p.parts.map(x => x.html).join('')}</div>${P.foot}</div>`).join('');
+  } finally { if (m.parentNode) m.remove(); }
+}
+/* Ajuste automático: reparte en hojas y luego mide cada hoja con los estilos de impresión y ajusta espaciado (y letra si hace falta) hasta que quepa */
 function fitPages(){
-  const pd = $('pd'), st = $('pcss'); if (!pd || !st || window.EDIT || !pd.firstChild) return;
+  const pd = $('pd'), st = $('pcss'); if (!pd || !st || window.EDIT || !PSTATE) return;
   const prev = st.media, root = document.documentElement; st.media = 'all'; root.classList.add('simprint');
   try {
+    paginate();
     pd.querySelectorAll('.pg').forEach(pg => {
       const inn = pg.querySelector('.pg-in'), fits = () => inn.scrollHeight <= inn.clientHeight + 1;
       const set = (sp, fs) => { pg.style.setProperty('--sp', sp.toFixed(3)); pg.style.setProperty('--fs', fs.toFixed(3)); };
@@ -781,10 +853,12 @@ function render(raw){
       <div class="combos-grid">${combos.map(comboHTML).join('')}</div>
       ${window.EDIT ? '<button class="ed-add" type="button" data-e="add.combo">＋ Nuevo combo</button>' : ''}
     </section>` : '';
+  const numOf = {}; let nn = 0;                                   // 01, 02, 03… según el orden real (solo categorías visibles)
+  cats.forEach(c => { if (!c.hidden && c.items.some(i => !i.hidden)) numOf[c.id] = String(++nn).padStart(2, '0'); });
   $('menu').innerHTML = comboSec + cats.map((c, ix) => `
     <section class="cat${ix === 0 ? ' first' : ''}${c.hidden?' ed-hidden':''}" id="${esc(c.id)}">
       <div class="cat-head">
-        ${c.num ? `<div class="cat-num">— ${esc(c.num)} —</div>` : ''}
+        ${numOf[c.id] ? `<div class="cat-num">— ${numOf[c.id]} —</div>` : ''}
         <h2 class="cat-title"${E('cat.' + c.id + '.title')}>${ph(c.title,'Título de la sección')}</h2>
         ${c.sub || window.EDIT ? `<div class="cat-sub"${E('cat.' + c.id + '.sub')}>${ph(c.sub,'Subtítulo')}</div>` : ''}
       </div>
@@ -802,7 +876,8 @@ function render(raw){
   $('fCta').innerHTML = `<span class="only-screen">${esc(X.footerScreen || '')}</span><span class="only-print">${esc(X.footerPrint || X.footerScreen || '')}</span>`;
   setE($('fCta'),'texts.footerScreen');
 
-  const ig = String(C.instagram || '').replace(/^@/,'').trim();
+  let ig = String(C.instagram || '').replace(/^@/,'').trim();
+  if (/^TU_USUARIO_AQUI$/i.test(ig)) ig = '';   /* valor de ejemplo: se trata como vacío */
   $('igRow').hidden = !ig && !window.EDIT;
   $('igRow').innerHTML = ig ? `
     <a class="igbtn pri" href="https://instagram.com/${encodeURIComponent(ig)}" target="_blank" rel="noopener"${E('contact.instagram')}>${IG_SVG}<span>Abrir Instagram</span></a>
@@ -824,12 +899,22 @@ function render(raw){
   if (ids.length) { if (!activeId) activeId = ids[0]; setActive(activeId, false); }
   onScroll();
   if (keepY != null) scrollTo({ top: keepY, behavior: 'instant' });
-  if (!window.__splashInit) { window.__splashInit = 1; if (window.top === window && !window.EDIT && !window.FROZEN) showSplash(false); }
+  if (!window.__splashInit) { window.__splashInit = 1; if (window.top === window && !window.EDIT && !window.FROZEN && !AUTOPRINT) showSplash(false); }
   if (typeof window.onRendered === 'function') { try { window.onRendered(); } catch (e) {} }
 }
 
 /* Si el panel del dueño tiene el menú abierto en la vista previa, él manda lo que se ve (evita que un dato guardado pise el borrador) */
-DC.watch(d => { if (!window.FROZEN) render(d); });
+/* Impresión directa: espera a que lleguen los datos actualizados (o 3 s como máximo) y las fuentes, y abre el diálogo de imprimir */
+let apDone = false, apN = 0;
+function autoPrint(){
+  if (apDone) return; apDone = true;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => { try { printNow(); } catch (e) { console.error(e); } }, 350));
+}
+if (AUTOPRINT) {
+  setTimeout(autoPrint, 3000);
+  window.addEventListener('afterprint', () => { if (window.opener) try { window.close(); } catch (e) {} });   // vuelve al panel al terminar o cancelar
+}
+DC.watch(d => { if (!window.FROZEN) render(d); if (AUTOPRINT && ++apN >= 2) autoPrint(); });
 </script>
 </body>
 </html>

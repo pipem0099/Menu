@@ -35,7 +35,7 @@ window.DC = (function () {
       const out = Object.assign({}, base, d);
       ['brand', 'contact', 'texts', 'theme', 'combos'].forEach(k => out[k] = Object.assign({}, base[k], d[k]));
       const wp = d.welcome && Array.isArray(d.welcome.phrases) ? d.welcome.phrases.map(x => String(x)).filter(x => x.trim()) : null;
-      out.welcome = { on: !(d.welcome && d.welcome.on === false), secs: Math.min(12, Math.max(2, Number(d.welcome && d.welcome.secs) || 5)), phrases: wp && wp.length ? wp : base.welcome.phrases.slice() };
+      out.welcome = { on: !(d.welcome && d.welcome.on === false), secs: Math.min(20, Math.max(3, Number(d.welcome && d.welcome.secs) || 8)), phrases: wp && wp.length ? wp : base.welcome.phrases.slice() };
       out.categories = (d.categories || base.categories).map(c => Object.assign(
         { id: uid(), icon: '', nav: '', num: '', title: '', sub: '', hidden: false, items: [] }, c,
         { items: (c.items || []).map(i => Object.assign(
