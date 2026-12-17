@@ -78,6 +78,7 @@ body.svc .sheet .dh{display:grid}body.svc .sheet .row{padding:12px 14px}body.svc
 /* sheet y modal: el botón Listo y la X siempre a la vista, aunque salga el teclado */
 .ov{position:fixed;inset:0;z-index:60;background:rgba(20,12,8,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .35s}.ov.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;z-index:61;left:0;right:0;bottom:var(--kb,0px);max-height:min(90vh,calc(var(--vvh,100vh) - 12px));display:flex;flex-direction:column;background:var(--bg);border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .5s var(--sp)}
+.sim .wb{display:flex;gap:8px;justify-content:center;padding:0 12px 8px}.sim .wb[hidden]{display:none}.wb button{font:600 12.5px system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border:0;border-radius:999px;padding:7px 13px;cursor:pointer}.wb button:active{opacity:.6}.wp{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px}.wp textarea{flex:1;min-height:64px;resize:vertical;font:15px/1.4 Georgia,serif;padding:10px 12px}.wp button{flex:none;width:34px;height:34px;border:0;border-radius:10px;background:rgba(255,59,48,.1);color:#D93A2F;font-size:17px;cursor:pointer}.wp small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
 .sheet.on{transform:none}.sheet .gr{width:38px;height:5px;border-radius:9px;background:var(--ln);margin:8px auto 0;flex:none}.sheet .sh{flex:none;display:flex;align-items:center;padding:10px 16px}.sheet .sh h3{font:700 1.15rem Georgia,serif;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sheet .sb{overflow:auto;padding:4px 16px 20px;overscroll-behavior:contain;flex:1;min-height:0}
 .sheet .sf{flex:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);background:var(--bg)}.sheet .sf .btn{width:100%;padding:13px}
 body.simon .sheet{z-index:83}
@@ -171,6 +172,7 @@ h3.ct{font:700 1.1rem Georgia,serif;margin-bottom:10px}
 <div class="sim" id="sim"><div>
   <div class="lb"><b>Vista previa</b><button class="sg" id="simSave" hidden>Guardar</button><button class="x" id="simX" aria-label="Cerrar"></button></div>
   <div class="md2"><button id="mEd" class="on">Editar</button><button id="mVw">Ver como cliente</button></div>
+  <div class="wb" id="simW"><button data-act="wel">Frases de bienvenida</button><button data-act="welTest">Probar bienvenida</button></div>
   <div class="hn" id="simH">Toca cualquier texto, precio o descripción para editarlo.</div>
   <div class="ph"><iframe data-pv src="" id="simF"></iframe></div></div></div>
 <div class="toast" id="toast"><span id="tt"></span><button id="tu" hidden>Deshacer</button></div>
@@ -221,11 +223,15 @@ html.ed .ph{opacity:.6;font-style:italic;font-weight:400}
 html.ed .ed-hidden{opacity:.42}
 html.ed .ed-badge{display:inline-block;margin-top:8px;font:700 .62rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#B3401F;border:1px solid #B3401F;border-radius:999px;padding:2px 9px}
 html.ed .ed-add{display:block;margin:16px auto 0;padding:11px 20px;border:1.5px dashed #D97724;border-radius:999px;background:rgba(217,119,36,.08);color:#D97724;font:700 .85rem system-ui,sans-serif;cursor:pointer}
-html.ed .reveal{opacity:1!important;transform:none!important}
+html.ed .ed-del{position:absolute;top:1px;right:0;z-index:3;display:grid;place-items:center;width:28px;height:24px;padding:0;border:1px solid rgba(255,59,48,.28);border-radius:8px;background:rgba(255,59,48,.08);color:#D93A2F;cursor:pointer;-webkit-tap-highlight-color:transparent}html.ed .ed-del:active{background:rgba(255,59,48,.2)}\nhtml.ed .reveal{opacity:1!important;transform:none!important}
 html.ed .totop{display:none!important}
 html.ed .name,html.ed .price{position:relative}`;
 function setupEd(w){const d=w.document;w.__ed=1;const st=d.createElement('style');st.textContent=EDCSS;d.head.appendChild(st);
-  d.addEventListener('click',ev=>{if(!w.EDIT)return;const t=ev.target.closest&&ev.target.closest('[data-e]');if(!t)return;ev.preventDefault();ev.stopPropagation();pvTap(t.getAttribute('data-e'),w)},true)}
+  d.addEventListener('click',ev=>{if(!w.EDIT)return;const dl=ev.target.closest&&ev.target.closest('[data-del]');if(dl){ev.preventDefault();ev.stopPropagation();delItem(dl.getAttribute('data-del'));return}const t=ev.target.closest&&ev.target.closest('[data-e]');if(!t)return;ev.preventDefault();ev.stopPropagation();pvTap(t.getAttribute('data-e'),w)},true)}
+async function delItem(id){const r=findItem(id);if(!r)return;
+  if(!await ask('Eliminar producto','¿Eliminar este producto definitivamente?','Eliminar'))return;
+  const {c,i,k}=r;c.items.splice(k,1);if(QE.on)closeQE(true);if(S.o===i)closeSheet();touch();render();
+  toast('Producto eliminado',()=>{c.items.splice(k,0,i);touch();render()})}
 function pvTap(key,w){
   if(key.startsWith('add.item.'))return addItem(key.slice(9));
   if(key==='add.combo')return addCombo();
@@ -416,6 +422,7 @@ function vTextos(){
 function vAspecto(){const T=D.theme,sel=(l,p,a)=>`<label class="f">${l}<select data-p="${p}">${a.map(f=>`<option ${getP(p)===f?'selected':''}>${f}</option>`).join('')}</select></label>`,sty=(l,p,a)=>`<label class="f">${l}<select data-p="${p}">${a.map(([v,t])=>`<option value="${v}" ${getP(p)===v?'selected':''}>${t}</option>`).join('')}</select></label>`,rg=(l,p,a,b)=>`<label class="f">${l} <b id="r_${p.split('.')[1]}">${getP(p)}%</b><input type="range" data-p="${p}" min="${a}" max="${b}" value="${getP(p)}"></label>`;
   return `<div class="card pad"><h3 class="ct">Colores</h3>${vColor('Fondo','theme.paper')}${vColor('Texto y bordes','theme.ink')}${vColor('Madera miel','theme.honey')}${vColor('Ámbar de precios','theme.amber')}<button class="btn" style="margin-top:12px" data-act="resetColors">Restaurar originales</button></div>
   <div class="card pad"><h3 class="ct">Estilo y animación</h3>${sty('Diseño de la carta','theme.look',[['clasico','Clásico (líneas con puntos)'],['tarjetas','Tarjetas suaves'],['lineas','Elegante (sin puntos)']])}${sty('Tarjeta de combos','theme.comboStyle',[['carta','Elegante centrada (sin ahorro)'],['banda','Franja + banda de precio'],['clasico','Clásica simple'],['boleto','Boleto oscuro']])}${sty('Animación al desplazarse','theme.anim',[['suave','Suave (subir)'],['deslizar','Deslizar de lado'],['zoom','Zoom'],['rebote','Rebote'],['ninguna','Sin animación']])}<div class="cfield" style="border:0"><b>Mostrar «Antes» (tachado) y «Ahora» en los combos</b><label class="sw"><input type="checkbox" data-p="theme.showBefore" ${T.showBefore?'checked':''}><i></i></label></div><p class="hint" style="margin:0">Se ve al instante en la vista previa. El PDF impreso no cambia.</p></div>
+  <div class="card pad"><h3 class="ct">Pantalla de bienvenida</h3><p class="hint" style="margin-top:0">Saludo + frase de vida al abrir el menú. ${D.welcome.on?'Está activada.':'Está desactivada.'}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="wel">Frases de bienvenida</button><button class="btn" data-act="welPrev">Probar bienvenida</button></div></div>
   <div class="card pad"><h3 class="ct">Precios</h3><div class="cfield" style="border:0"><b>Mostrar la «k» en los precios</b><label class="sw"><input type="checkbox" data-p="theme.showK" ${T.showK?'checked':''}><i></i></label></div><p class="hint" style="margin:0">Apagado: 12 · Encendido: 12k. Aplica a toda la carta, incluidos los números como «3k» dentro de los textos.</p></div>
   <div class="card pad"><h3 class="ct">Tipografía</h3>${sel('Títulos','theme.serif',['Playfair Display','Cormorant Garamond','Lora','Libre Baskerville','Cinzel'])}${sel('Textos y precios','theme.sans',['Plus Jakarta Sans','DM Sans','Inter','Nunito','Poppins'])}</div>
   <div class="card pad"><h3 class="ct">Emblema y marca de agua</h3><div class="cfield" style="border:0"><b>Mostrar emblema en la cabecera</b><label class="sw"><input type="checkbox" data-p="theme.showEmblem" ${T.showEmblem?'checked':''}><i></i></label></div>
@@ -505,6 +512,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   const a=b.dataset.act,c=D.categories.find(x=>x.id===b.dataset.c)||S.c||curCat();
   switch(a){
   case 'close':closeSheet();break;
+  case 'wel':welSheet();break;
+  case 'welTest':testWel();break;
+  case 'welPrev':{openSim();setSimMode(false);const f=$('#simF');f.addEventListener('load',()=>setTimeout(testWel,500),{once:true});break}
+  case 'welAdd':{D.welcome.phrases.push('');window.__welRows();touch();const ta=$$('#welL textarea');ta.length&&ta[ta.length-1].focus();break}
+  case 'welDel':{D.welcome.phrases.splice(+b.dataset.k,1);window.__welRows();touch();break}
+  case 'welReset':{if(!await ask('Restaurar frases','Se reemplazarán por las 25 frases originales.','Restaurar'))break;D.welcome.phrases=clone(window.DEFAULT_MENU.welcome.phrases);window.__welRows();touch();break}
   case 'qe':openQE(b.dataset.t,{list:(b.closest('.row')||{dataset:{}}).dataset.rid||true});break;
   case 'qDone':closeQE();break;
   case 'qGrp':{QE.g=b.dataset.g;qeDraw();const fe=$('#qe [data-qk]');QE.sel=fe&&QM[fe.dataset.qk]?(QM[fe.dataset.qk].e||null):(QE.m.kind==='item'&&QE.g==='tag'?'item.'+QE.m.o.id+'.tag':null);hlAll();setTimeout(qeReveal,200);break}
@@ -527,7 +540,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'sortCat':{const mx=i=>Math.max(...(i.variants.length?i.variants.map(v=>num(v.p)||0):[num(i.price)||0]));c.items.sort((x,y)=>mx(y)-mx(x));touch();closeSheet();toast('Ordenado de mayor a menor');break}
   case 'catUp':case 'catDn':{const k=D.categories.indexOf(c),j=k+(a==='catUp'?-1:1);if(j>=0&&j<D.categories.length){[D.categories[k],D.categories[j]]=[D.categories[j],D.categories[k]];touch();closeSheet()}break}
   case 'delCat':{if(!await ask('Eliminar categoría','Se eliminarán «'+esc(c.title)+'» y sus productos.','Eliminar'))break;const k=D.categories.indexOf(c);D.categories.splice(k,1);cat=null;touch();closeSheet();toast('Categoría eliminada',()=>{D.categories.splice(k,0,c);touch();render()});break}
-  case 'del':{const it=S.o,cc=S.c,k=cc.items.indexOf(it);cc.items.splice(k,1);touch();closeSheet();toast('Producto eliminado',()=>{cc.items.splice(k,0,it);touch();render()});break}
+  case 'del':{if(!await ask('Eliminar producto','¿Eliminar este producto definitivamente?','Eliminar'))break;const it=S.o,cc=S.c,k=cc.items.indexOf(it);cc.items.splice(k,1);touch();closeSheet();toast('Producto eliminado',()=>{cc.items.splice(k,0,it);touch();render()});break}
   case 'delCombo':{const x=S.o,k=D.combos.items.indexOf(x);D.combos.items.splice(k,1);touch();closeSheet();toast('Combo eliminado',()=>{D.combos.items.splice(k,0,x);touch();render()});break}
   case 'dup':{const cp=clone(S.o);cp.id=uid();S.c.items.splice(S.c.items.indexOf(S.o)+1,0,cp);touch();closeSheet();toast('Producto duplicado');break}
   case 'dupCombo':{const cp=clone(S.o);cp.id=uid();D.combos.items.splice(D.combos.items.indexOf(S.o)+1,0,cp);touch();closeSheet();break}
@@ -552,8 +565,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'react':D.categories.forEach(c=>c.items.forEach(i=>{if(i.id===b.dataset.id){i.soldOut=false;i.soldOutAt=0}}));touch();render();break}});
 
 /* ---------- barra superior, atajos, vista previa ---------- */
-function setSimMode(ed){simEdit=ed;$('#mEd').classList.toggle('on',ed);$('#mVw').classList.toggle('on',!ed);$('#simH').textContent=ed?'Toca cualquier texto, precio o descripción para editarlo.':'Así lo ven tus clientes.';if(!ed)closeQE(true);prepFrame($('#simF'))}
-function openSim(){const f=$('#simF');f.src='index.html';simEdit=true;$('#mEd').classList.add('on');$('#mVw').classList.remove('on');$('#simH').textContent='Toca cualquier texto, precio o descripción para editarlo.';
+function setSimMode(ed){simEdit=ed;$('#mEd').classList.toggle('on',ed);$('#mVw').classList.toggle('on',!ed);$('#simH').textContent=ed?'Toca cualquier texto, precio o descripción para editarlo.':'Así lo ven tus clientes.';if(!ed)closeQE(true);$('#simW').hidden=!ed;prepFrame($('#simF'));if(!ed)setTimeout(testWel,60)}
+function testWel(){try{const w=$('#simF').contentWindow;w.showSplash&&w.showSplash(true)}catch(e){}}
+function welSheet(){const W=D.welcome;
+  const rows=()=>W.phrases.map((p,k)=>`<div class="wp"><textarea data-wph="${k}" aria-label="Frase ${k+1}">${esc(p)}</textarea><button data-act="welDel" data-k="${k}" aria-label="Eliminar frase">${ic('x')}</button></div>`).join('')||'<p class="hint">No hay frases: se usarán las 25 originales.</p>';
+  sheet('Frases de bienvenida',`<div class="card pad" style="display:flex;align-items:center;gap:12px;margin-top:8px"><div style="flex:1"><b>Mostrar pantalla de bienvenida</b><div style="font-size:13px;color:var(--mut)">Un saludo con una frase al abrir el menú</div></div><label class="sw"><input type="checkbox" id="welOn" ${W.on?'checked':''}><i></i></label></div><p class="hint">Cada cliente ve una frase distinta hasta haberlas visto todas. Se guarda con el botón Guardar.</p><div id="welL">${rows()}</div><button class="btn" style="width:100%;margin:4px 0 8px" data-act="welAdd">＋ Agregar frase</button><button class="btn" style="width:100%" data-act="welReset">Restaurar las 25 originales</button>`,null,true);
+  const L=$('#welL');$('#welOn').onchange=e=>{W.on=e.target.checked;vib();touch()};
+  L.oninput=e=>{const t=e.target;if(t.dataset.wph!=null){W.phrases[+t.dataset.wph]=t.value;touch()}};window.__welRows=()=>{L.innerHTML=rows()}}
+function openSim(){const f=$('#simF');f.src='index.html';simEdit=true;$('#mEd').classList.add('on');$('#mVw').classList.remove('on');$('#simH').textContent='Toca cualquier texto, precio o descripción para editarlo.';$('#simW').hidden=false;
   $('#sim').classList.add('on');$('#ov').classList.add('on');document.body.classList.add('simon');$('#ov').onclick=closeSim}
 function closeSim(){if(!$('#sim').classList.contains('on'))return;closeQE();$('#sim').classList.remove('on');$('#ov').classList.remove('on');document.body.classList.remove('simon');$('#ov').onclick=closeSheet}
 $('#bPrev').innerHTML=ic('eye')+'Vista previa';$('#simX').innerHTML=ic('x');$('#bPrev').onclick=openSim;$('#simX').onclick=closeSim;$('#mEd').onclick=()=>setSimMode(true);$('#mVw').onclick=()=>setSimMode(false);$('#simSave').onclick=()=>save();

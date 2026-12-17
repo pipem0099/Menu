@@ -75,3 +75,10 @@ Panel → **🖨️ Imprimir / PDF** → `Ctrl + P` → *Guardar como PDF*, tama
 - Se arma sola con los productos visibles (los ocultos no salen; los «agotados» salen sin la etiqueta). Cada categoría se reparte en 2 columnas parejas y se ajusta espaciado/letra para que cada hoja siempre quepa (`fitPages()` en index.html).
 - El pie (Instagram, dirección, horario, WiFi) y la frase de cierre se copian de lo que editas en el panel; nada va fijo en el código.
 - Los títulos de papel salen del menú; para cambiar uno, ajusta `PRINT_TITLES al inicio del bloque «Versión impresa» de index.html.
+
+
+## Bienvenida con frases y eliminar productos
+
+- **Pantalla de bienvenida:** al abrir el menú (o «Ver como cliente») aparece un saludo según la hora, «Dulce & Café» y una frase; dura 2,8 s y se cierra tocando. Cada cliente ve frases distintas hasta haber visto las 25 (se recuerda en su teléfono).
+- **Editar:** en el panel → Vista previa → *Editar* están los botones **Frases de bienvenida** (activar/desactivar, editar, agregar, borrar, restaurar las 25) y **Probar bienvenida**. También en Apariencia. Se guarda con **Guardar**.
+- **Eliminar productos:** en *Editar* cada producto tiene un botón rojo con papelera; pide confirmación y se borra de verdad al guardar (en el formulario del producto el botón Eliminar también confirma). «Descartar» o «Deshacer» lo recuperan si te equivocas.
