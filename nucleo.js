@@ -26,7 +26,7 @@ window.DC = (function () {
   const ref    = () => fb.fs.doc(fb.db, 'site', 'menu');
 
   return {
-    demo, clone,
+    demo, clone, cached,
     /* Completa cualquier dato que falte (por ejemplo de versiones anteriores) con los valores de fábrica */
     normalize(d) {
       d = d || {};

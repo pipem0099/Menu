@@ -342,6 +342,13 @@ body{font-size:.75rem;line-height:1.38}
 .tagline{font-size:.8rem;max-width:none}
 /* Categoría: nunca se parte entre hojas */
 .psec{break-inside:avoid;page-break-inside:avoid;margin:0}
+/* Sin líneas largas: la última fila de cada columna no lleva raya, y las categorías cortas (Nevera, Micheladas, Snacks…) cambian la raya del título por un filete corto centrado */
+#pd .pcol > .item:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+#pd .psec.compact .cat-title{border-bottom:0;padding-bottom:0}
+#pd .psec.compact .cat-head::after{content:"";display:block;width:2.4rem;height:.0667rem;background:var(--ink);margin:.35rem auto 0}
+#pd .psec.compact .item,#pd .psec.compact .item.has-tag{border-bottom:0}
+/* Entre nombre y precio: solo una línea punteada sutil; la descripción va limpia debajo */
+#pd .leader{display:block;flex:1;min-width:.8rem;border-bottom:.05rem dotted var(--line-strong);opacity:.75;transform:translateY(-.22rem)}
 .psec .cat-head{margin:0 0 calc(.45rem*var(--sp));break-after:avoid;page-break-after:avoid;break-inside:avoid}
 .psec .cat-num{font-size:.5rem}
 .psec .cat-title{font-size:calc(1.15rem*var(--fs));margin:.15rem 0;border-bottom:.0667rem solid var(--ink);padding-bottom:.25rem}
@@ -673,22 +680,20 @@ function setupObservers(){
 /* ---------- Versión impresa: hojas carta armadas por medición real del DOM ----------
    Se parte de los productos visibles, en el orden y con la numeración (01, 02, 03…) que dejes en el panel.
    · Cada categoría es un bloque indivisible (título + subtítulo + productos): si no cabe en lo que queda de la hoja, pasa completa a la siguiente.
-     Solo si una categoría mide más del 85 % de la hoja útil se permite repartirla entre hojas.
+     Solo si una categoría es tan larga que no cabría ni apretando el espaciado (más de 112 % de la hoja útil) se reparte entre hojas.
    · Dentro de cada categoría: cuadrícula de 2 columnas; la mitad exacta (Math.ceil(n/2)) va a la izquierda y el resto a la derecha.
      Con un solo producto se centra a ancho destacado.
    · Categorías compactas consecutivas (≤ 3 productos) se emparejan lado a lado; la que quede sin pareja ocupa el ancho completo.
    · fitPages() mide, reparte los bloques en hojas y luego ajusta espaciado/letra de cada hoja para que se vea llena y simétrica. */
-const PRINT_TITLES = { jugos: 'Jugos, Micheladas & Snacks', postres: 'Copas de Helado' };   // título en papel por sección (si no, el mismo del menú)
 const PRINT_SOLDOUT = 'etiqueta';      // productos agotados en papel: 'etiqueta' (salen con «Agotado») · 'normal' (salen como disponibles) · 'ocultar' (no salen)
-const PRINT_FILL = .85;                // una categoría mayor a este % de la hoja útil puede partirse entre hojas
+const PRINT_FILL = 1.12;               // una categoría NUNCA se parte, salvo que mida más de 112 % de la hoja útil (ni apretando el espaciado cabría en una hoja)
 function printSections(cats){
   const out = [];
   cats.forEach(c => {
     let items = c.items.filter(i => !i.hidden && !(PRINT_SOLDOUT === 'ocultar' && i.soldOut))
       .map(i => PRINT_SOLDOUT === 'etiqueta' ? i : Object.assign({}, i, { soldOut: false }));
     if (!items.length) return;                                                                         // categoría vacía: no sale ni gasta número
-    if (items.every(i => i.group)) items = items.map(i => Object.assign({}, i, { group: '' }));      // subgrupos del menú → una sola lista en papel
-    out.push({ title: c.printTitle || PRINT_TITLES[c.id] || c.title, sub: c.sub, items });
+    out.push({ title: c.title, sub: c.sub, items });                                                   // título, subtítulo y subgrupos: exactamente los del editor
   });
   return out;
 }
@@ -702,7 +707,7 @@ function pSecHTML(s, n, items, cols, cont){
     : items.length === 1 ? `<div class="pbody solo">${col(items)}</div>`
     : `<div class="pbody">${col(items.slice(0, k))}${col(items.slice(k))}</div>`;
   const head = cont ? '' : `<div class="cat-head"><div class="cat-num">— ${String(n).padStart(2, '0')} —</div><h2 class="cat-title">${esc(s.title)}</h2>${s.sub ? `<div class="cat-sub">${esc(s.sub)}</div>` : ''}</div>`;
-  return `<section class="psec${cont ? ' cont' : ''}">${head}${body}</section>`;
+  return `<section class="psec${cont ? ' cont' : ''}${pCompact(s) ? ' compact' : ''}">${head}${body}</section>`;
 }
 /* Bloques: pares de compactas consecutivas, o una categoría a ancho completo (incluida la compacta que queda impar) */
 function pBlocks(secs){
@@ -715,9 +720,11 @@ function pBlocks(secs){
   return bl;
 }
 let PSTATE = null;
+let LAST = null;   // lo último que pintó el menú digital (categorías visibles + textos): de aquí sale también el papel
 function buildPrintDoc(cats, X){
   const pd = $('pd'); if (!pd) return;
-  if (window.EDIT) { pd.innerHTML = ''; PSTATE = null; return; }
+  pd.innerHTML = '';                                                   // siempre se arma desde cero
+  if (window.EDIT) { PSTATE = null; return; }
   const hero = document.querySelector('.wrap > .hero').cloneNode(true);
   hero.querySelectorAll('.wm').forEach(e => e.remove()); hero.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
   const ig = $('igPrint').textContent, info = $('info').innerHTML, close = X.footerPrint || X.footerScreen || '';
@@ -746,8 +753,9 @@ function paginate(){
     P.blocks.forEach(b => {
       const h = H(b.html);
       if (h <= room() || !cur.parts.length && !cur.hero) { add(b.html, h); return; }
-      if (b.pair || h <= PRINT_FILL * usable) { if (cur.parts.length) next(); add(b.html, h); return; }   // cabe entera en una hoja: pasa completa a la siguiente
-      /* categoría gigante (> 85 % de la hoja): se reparte por productos */
+      if (!cur.parts.length && h * .8 <= room()) { add(b.html, h); return; }                    // hoja 1: cabe al apretar un poco el aire; así el encabezado no queda solo
+      if (b.pair || h <= PRINT_FILL * usable) { if (cur.parts.length) next(); add(b.html, h); return; }   // cabe entera en una hoja: pasa completa al inicio de la siguiente
+      /* categoría gigante (más que una hoja entera): se reparte por productos */
       let items = b.s.items.slice(), first = true;
       while (items.length) {
         if (first && room() < .35 * usable && cur.parts.length) { next(); continue; }
@@ -773,7 +781,7 @@ function fitPages(){
   const pd = $('pd'), st = $('pcss'); if (!pd || !st || window.EDIT || !PSTATE) return;
   const prev = st.media, root = document.documentElement; st.media = 'all'; root.classList.add('simprint');
   try {
-    paginate();
+    try { paginate(); } catch (e) { console.error('paginate', e); }
     pd.querySelectorAll('.pg').forEach(pg => {
       const inn = pg.querySelector('.pg-in'), fits = () => inn.scrollHeight <= inn.clientHeight + 1;
       const set = (sp, fs) => { pg.style.setProperty('--sp', sp.toFixed(3)); pg.style.setProperty('--fs', fs.toFixed(3)); };
@@ -791,8 +799,18 @@ function fitPages(){
   } finally { root.classList.remove('simprint'); st.media = prev; }
 }
 let fitT; const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitPages, 120); };
-function printNow(){ fitPages(); window.print(); }
-window.addEventListener('beforeprint', fitPages);
+/* Antes de imprimir: se vuelve a leer la carta guardada (si hay una más nueva que lo pintado) y se arma el papel otra vez desde cero */
+function printRefresh(){
+  if (window.EDIT) return;
+  try {
+    const c = !window.FROZEN && DC.cached && DC.cached();
+    if (c && (c.updated || 0) > ((LAST && LAST.updated) || 0)) { render(c); return fitPages(); }
+    if (LAST) buildPrintDoc(LAST.cats, LAST.X);
+  } catch (e) { console.error(e); }
+  fitPages();
+}
+function printNow(){ printRefresh(); window.print(); }
+window.addEventListener('beforeprint', printRefresh);
 if (document.fonts) { document.fonts.ready.then(fitSoon); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fitSoon); }
 
 function render(raw){
@@ -891,6 +909,7 @@ function render(raw){
   if (C.wifiNet || ed) info.push([C.wifiNet ? 'WiFi: <b>' + esc(C.wifiNet) + '</b>' + (C.wifiPass ? ' · Clave: <b>' + esc(C.wifiPass) + '</b>' : '') : '<span class="ph">WiFi y clave</span>', 'contact.wifiNet']);
   $('info').innerHTML = info.map(t => `<span${E(t[1])}>${t[0]}</span>`).join('');
 
+  LAST = { updated: D.updated || 0, cats, X };
   buildPrintDoc(cats, X); fitSoon();
 
   /* Navegación y animaciones */

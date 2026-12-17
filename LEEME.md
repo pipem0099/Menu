@@ -76,12 +76,12 @@ Se guarda dentro de la carta (máx. ≈ 250 KB, se comprime sola). Si la carta p
 
 ## Carta impresa (hojas carta, armado automático)
 - Las hojas se arman solas **midiendo el contenido real**: tantas hojas como hagan falta. Antes de imprimir, `fitPages()` mide el encabezado y cada categoría, las reparte por hojas y ajusta espaciado/letra de cada hoja para que se vea llena y simétrica.
-- **Categoría completa o nada:** el título, el subtítulo y todos los productos de una categoría van juntos. Si no cabe en lo que queda de la hoja, pasa entera a la siguiente. Solo si una categoría ocupa más del 85 % de la hoja se permite partirla (`PRINT_FILL`).
+- **Categoría completa o nada:** el título, el subtítulo y todos los productos de una categoría van juntos. Si no cabe en lo que queda de la hoja, pasa entera a la siguiente. Una categoría nunca se parte, salvo que sea más larga que una hoja entera (`PRINT_FILL`).
 - **Dos columnas por categoría:** la mitad exacta (`Math.ceil(n/2)`) a la izquierda y el resto a la derecha. Con un solo producto, se centra a ancho destacado.
 - **Categorías compactas** (hasta 3 productos) consecutivas se ponen de a dos, lado a lado. Si una queda sin pareja (por ejemplo, si borras una), ocupa el ancho completo en 2 columnas.
 - **Numeración dinámica** (01, 02, 03…) según el orden que dejes en el panel, igual en el menú digital y en el impreso. Las categorías ocultas o vacías no gastan número.
 - Se arma con los productos visibles (los ocultos no salen). Los «agotados» salen con la etiqueta «Agotado»; para cambiarlo, ajusta `PRINT_SOLDOUT` en index.html: `'etiqueta'`, `'normal'` (salen como disponibles) u `'ocultar'` (no salen).
-- Los títulos de papel salen del menú; para cambiar uno, ajusta `PRINT_TITLES` al inicio del bloque «Versión impresa» de index.html.
+- El papel lee **exactamente lo mismo que el menú digital** (títulos, subtítulos, subgrupos, productos, precios, etiquetas, agotados y orden): no hay títulos fijos en el código. Cada vez que imprimes se vuelve a leer la carta guardada y el papel se arma desde cero. Si quieres un título distinto solo en papel, ponle `printTitle` a la categoría.
 
 
 ## Bienvenida con frases y eliminar productos
