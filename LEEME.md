@@ -82,3 +82,12 @@ Panel → **🖨️ Imprimir / PDF** → `Ctrl + P` → *Guardar como PDF*, tama
 - **Pantalla de bienvenida:** al abrir el menú (o «Ver como cliente») aparece un saludo según la hora, «Dulce & Café» y una frase; dura 2,8 s y se cierra tocando. Cada cliente ve frases distintas hasta haber visto las 25 (se recuerda en su teléfono).
 - **Editar:** en el panel → Vista previa → *Editar* están los botones **Frases de bienvenida** (activar/desactivar, editar, agregar, borrar, restaurar las 25) y **Probar bienvenida**. También en Apariencia. Se guarda con **Guardar**.
 - **Eliminar productos:** en *Editar* cada producto tiene un botón rojo con papelera; pide confirmación y se borra de verdad al guardar (en el formulario del producto el botón Eliminar también confirma). «Descartar» o «Deshacer» lo recuperan si te equivocas.
+
+## Mover productos de sección y ordenar secciones con el dedo
+
+- **Mover un producto a otra sección:** mantén presionado el producto en la lista (o abre su editor y toca «Sección: … · Cambiar»). Elige la sección; queda al final de esa sección y puedes tocar «Deshacer».
+- **Ordenar las secciones:** mantén presionado «Calientes», «Frías», etc. en la barra de arriba y arrástralo a izquierda o derecha. Un toque normal sigue seleccionándola. Se guarda con Guardar.
+
+## Sabores u opciones por producto
+
+En Editar, toca «＋ Agregar sabores u opciones» bajo cualquier producto (o abre su editor → pestaña **Sabores**). Escribe un sabor por línea y, si quieres, cambia el título («Sabores», «Rellenos», «Salsas»…). Se ven como etiquetas ordenadas bajo la descripción, también en la carta impresa. El botón Eliminar ahora está al final de cada producto.

@@ -272,6 +272,15 @@ html:not(.simprint)[data-anim="ninguna"].js .reveal{opacity:1;transform:none;tra
 html:not(.simprint)[data-anim].js .reveal.in{opacity:1;transform:none}
 }
 
+
+/* ---------- Sabores / opciones del producto ---------- */
+.flv{margin-top:11px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px}
+.flv-l{font:700 .6rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-right:2px}
+.flv ul{list-style:none;margin:0;padding:0;display:contents}
+.flv li{font:500 .76rem/1.2 var(--sans);color:var(--ink);padding:4px 11px;border-radius:999px;border:1px solid var(--line-strong);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+#pd .flv{margin-top:.15rem;gap:.12rem .25rem}
+#pd .flv-l{font-size:calc(.46rem*var(--fs));letter-spacing:.12em}
+#pd .flv li{font-size:calc(.54rem*var(--fs));padding:.06rem .38rem;border-width:.04rem;background:none}
 /* ---------- Bienvenida (splash) ---------- */
 #splash{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:9999;background:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)}
 #splash[hidden]{display:none}
@@ -457,14 +466,15 @@ function itemHTML(i){
   /* Comentario HTML junto al precio (solo para el dueño, no se ve): <!-- REVISAR ... --> */
   if (i.comment && !window.EDIT) rows = rows.replace(/<\/div>$/, '<!-- ' + String(i.comment).replace(/-{2,}|>/g, ' ') + ' --></div>');
   return `<article class="item reveal${i.tag?' has-tag':''}${hv && i.variants.length > 1 ? ' has-vars' : ''}${i.soldOut?' soldout':''}${i.hidden?' ed-hidden':''}">
-    ${window.EDIT ? `<button class="ed-del" type="button" data-del="${esc(id)}" aria-label="Eliminar producto"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg></button>` : ''}
     ${i.tag ? `<span class="tag"${t('tag')}>★ ${esc(i.tag)}</span>` : ''}
     ${rows}
     ${i.desc ? `<p class="desc"${t('desc')}>${txt(i.desc)}</p>` : (window.EDIT ? `<p class="desc"${t('desc')}><span class="ph">Agregar descripción</span></p>` : '')}
+    ${(i.flavors && i.flavors.length) ? `<div class="flv"${t('flv')}><span class="flv-l">${esc(i.flvLabel || 'Sabores')}</span><ul>${i.flavors.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : (window.EDIT ? `<div class="flv"${t('flv')}><span class="ph">＋ Agregar sabores u opciones</span></div>` : '')}
     ${i.micro ? `<span class="micro"${t('micro')}>${esc(i.micro)}</span>` : ''}
     ${i.note ? `<p class="note"${t('note')}>${txt(i.note)}</p>` : ''}
     ${i.pair ? `<p class="pair${window.EDIT ? '' : ' pair-p'}"${t('pair')}>${txt(i.pair)}</p>` : ''}
     ${i.hidden ? '<span class="ed-badge">Oculto para clientes</span>' : ''}
+    ${window.EDIT ? `<button class="ed-del" type="button" data-del="${esc(id)}" aria-label="Eliminar producto"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>Eliminar</button>` : ''}
   </article>`;
 }
 
@@ -482,7 +492,7 @@ function itemsHTML(items){
 /* 1.ª sección: se reparte en dos columnas equilibradas (solo se separan al imprimir; en pantalla es una lista normal) */
 function splitHTML(list){
   if (list.length < 4) return itemsHTML(list);
-  const wt = i => 1 + (String(i.desc || '').length / 70) + (i.variants && i.variants.length > 1 ? i.variants.length * .7 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0);
+  const wt = i => 1 + (String(i.desc || '').length / 70) + (i.variants && i.variants.length > 1 ? i.variants.length * .7 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0) + (i.flavors && i.flavors.length ? .5 + i.flavors.join('').length / 38 : 0);
   const total = list.reduce((a, i) => a + wt(i), 0); let acc = 0, k = 0;
   for (; k < list.length - 1; k++) { acc += wt(list[k]); if (acc >= total / 2) { k++; break; } }
   return `<div class="cb-split"><div class="cb-col">${itemsHTML(list.slice(0, k))}</div><div class="cb-col">${itemsHTML(list.slice(k))}</div></div>`;
@@ -539,7 +549,7 @@ function showSplash(force){
   s.classList.remove('out', 'go'); s.hidden = false; void s.offsetWidth;
   document.documentElement.classList.add('splash-on');
   s.classList.add('go');
-  splashT1 = setTimeout(() => hideSplash(), SPLASH_MS);
+  splashT1 = setTimeout(() => hideSplash(), (W.secs || 5) * 1000);
 }
 document.addEventListener('click', e => { const s = $('splash'); if (s && !s.hidden && s.contains(e.target)) { e.stopPropagation(); hideSplash(true); } }, true);
 
@@ -665,7 +675,7 @@ function printSections(cats){
   });
   return out;
 }
-const pWeight = i => 1 + String(i.desc || '').length / 62 + (i.variants && i.variants.length > 1 ? i.variants.length * .75 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0) + (i.note ? .4 : 0);
+const pWeight = i => 1 + String(i.desc || '').length / 62 + (i.variants && i.variants.length > 1 ? i.variants.length * .75 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0) + (i.note ? .4 : 0) + (i.flavors && i.flavors.length ? .5 + i.flavors.join('').length / 30 : 0);
 function pColumns(items){                                           // reparte los productos en 2 columnas lo más parejas posible
   if (items.length < 2) return [items, []];
   let best = 1, diff = 1e9, tot = items.reduce((a, i) => a + pWeight(i), 0), acc = 0;

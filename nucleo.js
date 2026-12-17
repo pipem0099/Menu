@@ -35,11 +35,11 @@ window.DC = (function () {
       const out = Object.assign({}, base, d);
       ['brand', 'contact', 'texts', 'theme', 'combos'].forEach(k => out[k] = Object.assign({}, base[k], d[k]));
       const wp = d.welcome && Array.isArray(d.welcome.phrases) ? d.welcome.phrases.map(x => String(x)).filter(x => x.trim()) : null;
-      out.welcome = { on: !(d.welcome && d.welcome.on === false), phrases: wp && wp.length ? wp : base.welcome.phrases.slice() };
+      out.welcome = { on: !(d.welcome && d.welcome.on === false), secs: Math.min(12, Math.max(2, Number(d.welcome && d.welcome.secs) || 5)), phrases: wp && wp.length ? wp : base.welcome.phrases.slice() };
       out.categories = (d.categories || base.categories).map(c => Object.assign(
         { id: uid(), icon: '', nav: '', num: '', title: '', sub: '', hidden: false, items: [] }, c,
         { items: (c.items || []).map(i => Object.assign(
-          { id: uid(), name: '', price: '', variants: [], desc: '', note: '', micro: '', pair: '', tag: '', group: '', soldOut: false, hidden: false }, i,
+          { id: uid(), name: '', price: '', variants: [], desc: '', note: '', micro: '', pair: '', flavors: [], flvLabel: '', tag: '', group: '', soldOut: false, hidden: false }, i,
           { variants: i.variants || [] })) }));
       out.combos.items = (out.combos.items || []).map(x => Object.assign({ id: uid(), pill: '', title: '', desc: '', was: '', now: '', save: '', hidden: false }, x));
       return out;

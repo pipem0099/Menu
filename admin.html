@@ -48,6 +48,7 @@ body.kb .side{transform:translateY(110%)}body.kb #app{padding-bottom:20px}
 /* categorías carrusel */
 .car{position:relative;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:2px 16px}.car::-webkit-scrollbar{display:none}
 .car .tr{position:relative;display:flex;gap:4px;width:max-content}.car i{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:999px;background:var(--ink);transition:transform .55s var(--sp),width .45s var(--sp)}
+.mvb{width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px}.mvb svg{width:16px;height:16px}.car .tr>button.lift{z-index:4;transform-origin:center;box-shadow:0 8px 22px rgba(0,0,0,.28);background:var(--card);color:var(--ink);transition:none}.car .tr>button.shf{transition:transform .25s var(--sp)}body.holding{user-select:none;-webkit-user-select:none}.row.lp{background:rgba(217,119,36,.1)}.mvl{display:flex;flex-direction:column;gap:8px;margin-top:6px}.mvl button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--ln);font-weight:600;font-size:15px}.mvl button small{color:var(--mut);font-weight:500}.mvl button.cur{opacity:.5}
 .car button{position:relative;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;transition:color .3s}.car button.on{color:var(--bg)}
 /* lista de productos: asa para arrastrar · nombre y precio · descripción tocable · interruptor */
 .card{background:var(--card);border:1px solid var(--ln);border-radius:16px;margin-bottom:14px;overflow:hidden}.pad{padding:16px}
@@ -223,7 +224,7 @@ html.ed .ph{opacity:.6;font-style:italic;font-weight:400}
 html.ed .ed-hidden{opacity:.42}
 html.ed .ed-badge{display:inline-block;margin-top:8px;font:700 .62rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#B3401F;border:1px solid #B3401F;border-radius:999px;padding:2px 9px}
 html.ed .ed-add{display:block;margin:16px auto 0;padding:11px 20px;border:1.5px dashed #D97724;border-radius:999px;background:rgba(217,119,36,.08);color:#D97724;font:700 .85rem system-ui,sans-serif;cursor:pointer}
-html.ed .ed-del{position:absolute;top:1px;right:0;z-index:3;display:grid;place-items:center;width:28px;height:24px;padding:0;border:1px solid rgba(255,59,48,.28);border-radius:8px;background:rgba(255,59,48,.08);color:#D93A2F;cursor:pointer;-webkit-tap-highlight-color:transparent}html.ed .ed-del:active{background:rgba(255,59,48,.2)}\nhtml.ed .reveal{opacity:1!important;transform:none!important}
+html.ed .ed-del{display:flex;align-items:center;gap:5px;margin:10px 0 0 auto;padding:5px 12px 5px 10px;border:0;border-radius:999px;background:rgba(215,58,45,.09);color:#C4372D;font:600 .7rem system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}html.ed .ed-del:active{background:rgba(215,58,45,.22)}html.ed .flv{outline-offset:3px}\nhtml.ed .reveal{opacity:1!important;transform:none!important}
 html.ed .totop{display:none!important}
 html.ed .name,html.ed .price{position:relative}`;
 function setupEd(w){const d=w.document;w.__ed=1;const st=d.createElement('style');st.textContent=EDCSS;d.head.appendChild(st);
@@ -287,8 +288,8 @@ const TAGS=['','Estrella de la casa','Imperdible','Nuevo'];
 const savTxt=x=>{const w=num(x.was),n=num(x.now);return w!=null&&n!=null&&w>n?'Ahorras '+fm(w-n)+'k':'Sin ahorro (el precio normal debe ser mayor)'};
 
 const G={
- item:{groups:[['main','Nombre y precio'],['desc','Descripción'],['tag','Insignia'],['extra','Extras']],
-  of:f=>/^(name|price|v\d+\.[np])$/.test(f)?'main':f==='desc'?'desc':f==='tag'?'tag':'extra',
+ item:{groups:[['main','Nombre y precio'],['desc','Descripción'],['tag','Insignia'],['flv','Sabores'],['extra','Extras']],
+  of:f=>/^(name|price|v\d+\.[np])$/.test(f)?'main':f==='desc'?'desc':f==='flv'?'flv':f==='tag'?'tag':'extra',
   title:m=>m.o.name||m.o.variants.map(v=>v.n).filter(Boolean).join(' / ')||'Producto nuevo',
   sub:m=>m.c.title||'Producto',
   move:m=>{const k=m.c.items.indexOf(m.o);return{up:k>0,dn:k<m.c.items.length-1}},
@@ -296,6 +297,7 @@ const G={
    if(g==='main')return hv?fIn({key:'name',l:'Título del producto (opcional)',get:()=>i.name,set:v=>i.name=v,e:pre+'.name',after:qeTitle,ph:'Ej: Jugo Natural'})+i.variants.map((v,k)=>`<div class="vr">${ctl({key:`v${k}.n`,get:()=>v.n,set:x=>v.n=x,ph:'Presentación',e:`${pre}.v${k}.n`,after:qeTitle})}${ctl({key:`v${k}.p`,t:'price',get:()=>v.p,set:x=>v.p=x,e:`${pre}.v${k}.p`})}<button class="btn dg" data-act="vDel" data-v="${k}" aria-label="Quitar">${ic('x')}</button></div>`).join('')+`<div class="btns"><button class="btn" data-act="vAdd">Otra presentación</button><button class="btn" data-act="vOff">Precio único</button></div>`
      :`<div class="two2">${fIn({key:'name',l:'Nombre',get:()=>i.name,set:v=>i.name=v,e:pre+'.name',after:qeTitle})}${fIn({key:'price',l:'Precio',t:'price',get:()=>i.price,set:v=>i.price=v,e:pre+'.price'})}</div><div class="btns"><button class="btn" data-act="vOn">Varias presentaciones</button></div>`;
    if(g==='desc')return fIn({key:'desc',l:'Descripción',t:'area',rows:3,get:()=>i.desc,set:v=>i.desc=v,e:pre+'.desc',mic:1,cnt:140,ph:'Cuenta qué lo hace especial'});
+   if(g==='flv')return fIn({key:'flvL',l:'Título de la lista',get:()=>i.flvLabel||'',set:v=>i.flvLabel=v,e:pre+'.flv',ph:'Sabores'})+fIn({key:'flv',l:'Sabores u opciones (uno por línea)',t:'area',rows:6,get:()=>(i.flavors||[]).join('\n'),set:v=>i.flavors=v.split('\n').map(x=>x.trim()).filter(Boolean),e:pre+'.flv',ph:'Fresa\nMora\nMaracuyá'})+`<p class="hint" style="margin:0">Se muestran como etiquetas ordenadas debajo de la descripción. Déjalo vacío para quitarlas.</p>`;
    if(g==='tag'){const cu=(i.tag&&!TAGS.includes(i.tag))||S.cust;return `<div class="pills" id="tg">${TAGS.map(t=>`<button class="${!cu&&(i.tag||'')===t?'on':''}" data-act="tag" data-t="${t}">${t||'Ninguna'}</button>`).join('')}<button class="${cu?'on':''}" data-act="tagC">Personalizada</button></div>${cu?fIn({key:'tag',l:'Insignia propia',get:()=>i.tag,set:v=>i.tag=v,e:pre+'.tag',ph:'Ej: Nuevo sabor'}):''}`}
    return fo(i,'group','Subtítulo del grupo (opcional)',pre,{ph:'Ej: Copas con brownie'})+fo(i,'micro','Micro-etiqueta',pre,{ph:'Ej: Con alcohol'})+fo(i,'note','Nota pequeña',pre)+fo(i,'pair','Sugerencia de maridaje',pre,{ph:'Ej: Combínalo con maní +4k'})
      +tg('Agotado',{key:'sold',get:()=>i.soldOut,set:v=>{i.soldOut=v;i.soldOutAt=v?Date.now():0}})+tg('Ocultar del menú',{key:'hid',get:()=>i.hidden,set:v=>i.hidden=v})}},
@@ -344,7 +346,7 @@ function qeDraw(fk){const m=QE.m,def=G[m.kind];QM={};
   const mv=def.move?def.move(m):null;
   $('#qe').innerHTML=`<div class="qh"><div class="qt"><small>${esc(def.sub(m))}</small><b>${esc(def.title(m))}</b></div>${mv?`<button class="ibtn s" data-act="qMv" data-d="-1" aria-label="Subir" ${mv.up?'':'disabled'}>${ic('up')}</button><button class="ibtn s" data-act="qMv" data-d="1" aria-label="Bajar" ${mv.dn?'':'disabled'}>${ic('dn')}</button>`:''}<button class="ibtn s" data-act="qMore" aria-label="Más opciones">${ic('dots')}</button><button class="btn pri qd" data-act="qDone">Listo</button></div>`
    +(def.groups.length>1?`<div class="qc">${def.groups.map(g=>`<button class="${g[0]===QE.g?'on':''}" data-act="qGrp" data-g="${g[0]}">${g[1]}</button>`).join('')}</div>`:'')
-   +`<div class="qb">${def.html(m,QE.g)}</div>`;
+   +`<div class="qb">${def.html(m,QE.g)}${m.kind==='item'&&QE.g==='main'?`<button class="btn mvb" data-act="mvItem" data-id="${m.o.id}">${ic('grip')}<span>Sección: <b>${esc(m.c.title)}</b> · Cambiar</span></button>`:''}</div>`;
   if(fk===false)return;const el=(fk&&$('#qe [data-fk="'+fk+'"]'))||$('#qe .qb input:not([type=checkbox]),#qe .qb textarea');
   if(el){el.focus({preventScroll:true});if(el.closest('.pin')&&el.select)el.select();else if(el.setSelectionRange&&el.type!=='number'){const n=el.value.length;try{el.setSelectionRange(n,n)}catch(e){}}}}
 function qeArrows(){const m=QE.m,mv=G[m.kind].move&&G[m.kind].move(m);if(!mv)return;const b=$$('#qe [data-act="qMv"]');b[0]&&(b[0].disabled=!mv.up);b[1]&&(b[1].disabled=!mv.dn)}
@@ -434,7 +436,7 @@ function vAjustes(){const f=(l,p,ph)=>`<label class="f">${l}<input data-p="${p}"
   <div class="card pad"><h3 class="ct">Carta mejorada</h3><div class="act"><div><b>Aplicar carta mejorada</b><p>Orden 01→04, jugos unidos, postres por subgrupos y tildes. Conserva lo agotado, tu contacto y tu apariencia.</p></div><button class="btn pri" data-act="applyCarta">Aplicar</button></div></div>
   <div class="card pad"><h3 class="ct">Respaldo</h3><div class="act"><div><b>Exportar</b><p>Descarga una copia de tu carta (.json).</p></div><button class="btn" data-act="export">Exportar</button></div><div class="act"><div><b>Importar</b><p>Carga una copia guardada antes.</p></div><button class="btn" data-act="import">Importar</button></div><input type="file" id="impF" accept=".json" hidden>
   ${h.length?`<p style="margin:14px 0 2px;font-weight:600">Últimos guardados</p>${h.map((x,k)=>`<div class="act"><div><b style="font-weight:500">${new Date(x.t).toLocaleString('es')}</b></div><button class="btn" data-act="restore" data-k="${k}">Restaurar</button></div>`).join('')}`:''}</div>
-  <div class="card pad"><h3 class="ct" style="margin-bottom:4px">Guía rápida</h3><details><summary>Editar tocando</summary><p>Abre <b>Vista previa</b> y toca cualquier nombre, precio, descripción o texto. Se abre un editor pegado al teclado; lo ves cambiar arriba mientras escribes. Toca <b>Listo</b> al terminar.</p></details><details><summary>Cambiar el orden</summary><p>En la lista de productos, mantén presionado ⠿ y arrastra. También puedes usar las flechas ▲ ▼ del editor rápido. Para ordenar las secciones, toca <b>Ordenar</b> junto a las categorías.</p></details><details><summary>Guardar cambios</summary><p>Nada cambia para los clientes hasta que pulses Guardar cambios (también está en la Vista previa).</p></details><details><summary>Producto agotado</summary><p>Usa el interruptor de cada producto. Se muestra como Agotado y no se borra.</p></details><details><summary>Precios con k</summary><p>Escribe solo el número: 12 se ve como 12k. Si escribes «3k» dentro de un texto, también se ve como precio.</p></details></div>
+  <div class="card pad"><h3 class="ct" style="margin-bottom:4px">Guía rápida</h3><details><summary>Editar tocando</summary><p><b>Mantén presionado</b> un producto para pasarlo a otra sección, o una sección (Calientes, Frías…) para arrastrarla y cambiarla de lugar.</p><p>Abre <b>Vista previa</b> y toca cualquier nombre, precio, descripción o texto. Se abre un editor pegado al teclado; lo ves cambiar arriba mientras escribes. Toca <b>Listo</b> al terminar.</p></details><details><summary>Cambiar el orden</summary><p>En la lista de productos, mantén presionado ⠿ y arrastra. También puedes usar las flechas ▲ ▼ del editor rápido. Para ordenar las secciones, toca <b>Ordenar</b> junto a las categorías.</p></details><details><summary>Guardar cambios</summary><p>Nada cambia para los clientes hasta que pulses Guardar cambios (también está en la Vista previa).</p></details><details><summary>Producto agotado</summary><p>Usa el interruptor de cada producto. Se muestra como Agotado y no se borra.</p></details><details><summary>Precios con k</summary><p>Escribe solo el número: 12 se ve como 12k. Si escribes «3k» dentro de un texto, también se ve como precio.</p></details></div>
 
   <div class="card pad"><h3 class="ct">Sesión y reinicio</h3><div class="act"><div><b>Cerrar sesión</b><p>Sales del panel en este dispositivo.</p></div><button class="btn" id="bOut">Cerrar sesión</button></div><div class="act"><div><b>Restaurar la carta inicial</b><p>Reemplaza toda la carta por la de fábrica. Pide confirmación.</p></div><button class="btn dg" data-act="resetAll">Restaurar</button></div></div>`}
 function render(jump){$('#hT').textContent=(TABS.find(t=>t[0]===tab)||TABS[0])[3];const f={carta:vCarta,textos:vTextos,aspecto:vAspecto,imprimir:vImprimir,ajustes:vAjustes}[tab];$('#main').innerHTML=f();renderNav();
@@ -477,7 +479,7 @@ function compress(f){const r=new FileReader();r.onload=()=>{const im=new Image()
 
 /* hojas completas ("Más opciones") */
 function editItem(c,i){const m={kind:'item',o:i,c};S.o=i;S.c=c;S.cust=false;
-  const body=()=>{QM={};return G.item.html(m,'main')+G.item.html(m,'desc')+`<div style="font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:6px">Insignia</div>`+G.item.html(m,'tag')+G.item.html(m,'extra')
+  const body=()=>{QM={};return G.item.html(m,'main')+G.item.html(m,'desc')+`<div style="font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:6px">Insignia</div>`+G.item.html(m,'tag')+`<div style="font-size:12.5px;font-weight:600;color:var(--mut);margin:12px 0 6px">Sabores u opciones</div>`+G.item.html(m,'flv')+G.item.html(m,'extra')
     +`<label class="f" style="margin-top:12px">Sección<select data-mvcat>${D.categories.map(x=>`<option value="${x.id}" ${x===S.c?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label><div class="btns" style="margin-top:14px"><button class="btn" data-act="dup">Duplicar</button><button class="btn dg" data-act="del">Eliminar</button></div>`};
   S.re=()=>{$('#sheet .sb').innerHTML=body()};sheet(esc(G.item.title(m)),body())}
 function editCombo(k){const x=D.combos.items[k];if(!x)return;const m={kind:'combo',o:x};S.o=x;
@@ -491,6 +493,43 @@ function catMenu(c){S.o=c;let dl=null;const m={kind:'cat',o:c},pv=()=>{const d=d
   $('#adjGo').onclick=()=>{c.items.forEach(i=>{if(!i.variants.length&&num(i.price)!=null)i.price=fm(Math.max(0,num(i.price)+dl))});vib();touch();toast('Precios actualizados');closeSheet()}}
 function catOrder(){S.o=null;sheet('Ordenar secciones',`<p class="hint">Mantén presionado ⠿ y arrastra. El menú cambia en el mismo orden.</p><div class="card srt2" id="co">${D.categories.map(c=>`<div class="row" data-rid="${c.id}"><button class="dh" aria-label="Arrastra">${ic('grip')}</button><div class="rm"><div class="rt"><b>${esc(c.title)}</b></div><small>${c.items.length} productos</small></div></div>`).join('')}</div>`);
   sortable($('#co'),ids=>{applyOrder(D.categories,ids);touch();$('#co').innerHTML=D.categories.map(c=>`<div class="row" data-rid="${c.id}"><button class="dh" aria-label="Arrastra">${ic('grip')}</button><div class="rm"><div class="rt"><b>${esc(c.title)}</b></div><small>${c.items.length} productos</small></div></div>`).join('');vib()})}
+function moveItem(id){const r=findItem(id);if(!r)return;if(QE.on)closeQE(true);S.mv=id;
+  sheet('Mover «'+esc(G.item.title({o:r.i}))+'»',`<p class="hint">Elige la sección a la que debe pasar. Queda al final de esa sección.</p><div class="mvl">${D.categories.map(x=>`<button class="${x===r.c?'cur':''}" data-act="mvTo" data-to="${x.id}" ${x===r.c?'disabled':''}><span>${esc(x.title)}</span><small>${x===r.c?'Aquí está':x.items.length+' productos'}</small></button>`).join('')}</div>`,()=>{S.mv=null},false)}
+let NOCLK=0;document.addEventListener('click',e=>{if(Date.now()<NOCLK){e.stopPropagation();e.preventDefault()}},true);
+/* Mantener presionado: producto -> mover de sección · categoría -> arrastrar para ordenar */
+(function(){const HOLD=480;
+  document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.row[data-rid],.car [data-cat]'))e.preventDefault()});
+  document.addEventListener('pointerdown',e=>{if(e.button>0)return;
+    const chip=e.target.closest&&e.target.closest('.car .tr>[data-cat]');
+    if(chip)return holdChip(e,chip);
+    const row=e.target.closest&&e.target.closest('#main .row[data-rid]');
+    if(!row||e.target.closest('.dh,.sw,input,textarea,select,[data-act="catMenu"]'))return;
+    if(!findItem(row.dataset.rid))return;
+    const x0=e.clientX,y0=e.clientY;let t=setTimeout(()=>{off();vib();row.classList.add('lp');NOCLK=Date.now()+700;moveItem(row.dataset.rid);setTimeout(()=>row.classList.remove('lp'),500)},HOLD);
+    const mv=ev=>{if(Math.abs(ev.clientX-x0)+Math.abs(ev.clientY-y0)>9)off()};
+    function off(){clearTimeout(t);document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',off);document.removeEventListener('pointercancel',off)}
+    document.addEventListener('pointermove',mv);document.addEventListener('pointerup',off);document.addEventListener('pointercancel',off)});
+  function holdChip(e,chip){const car=chip.closest('.car'),tr=chip.parentNode,chips=[...tr.querySelectorAll(':scope>[data-cat]')],from=chips.indexOf(chip);
+    const x0=e.clientX,y0=e.clientY;let live=false,cx=x0,to=from,raf=0,sl0=0,mids=[],W=0;
+    const tm=setTimeout(start,HOLD);
+    const blockScroll=ev=>{if(live)ev.preventDefault()};
+    function start(){live=true;vib();document.body.classList.add('holding');sl0=car.scrollLeft;
+      const rs=chips.map(c=>c.getBoundingClientRect());mids=rs.map(r=>r.left+car.scrollLeft+r.width/2);
+      const gap=chips.length>1?Math.max(0,rs[1].left-rs[0].right):4;W=rs[from].width+gap;
+      chip.classList.add('lift');chips.forEach(c=>c!==chip&&c.classList.add('shf'));const ind=tr.querySelector(':scope>i');ind&&(ind.style.visibility='hidden');
+      loop()}
+    function upd(){const dx=cx-x0+(car.scrollLeft-sl0);chip.style.transform='translateX('+dx+'px)';const c=mids[from]+dx;to=from;
+      for(let j=0;j<chips.length;j++){if(j>from&&c>mids[j])to=j;if(j<from&&c<mids[j]){to=j;break}}
+      chips.forEach((c2,j)=>{if(j===from)return;c2.style.transform=(from<to&&j>from&&j<=to)?'translateX('+(-W)+'px)':(to<from&&j>=to&&j<from)?'translateX('+W+'px)':''})}
+    function loop(){if(!live)return;const r=car.getBoundingClientRect();let d=0;if(cx<r.left+50)d=-9;else if(cx>r.right-50)d=9;if(d){car.scrollLeft+=d}upd();raf=requestAnimationFrame(loop)}
+    function mv(ev){cx=ev.clientX;if(!live&&Math.abs(ev.clientX-x0)+Math.abs(ev.clientY-y0)>9){end(true)}}
+    function end(cancel){clearTimeout(tm);cancelAnimationFrame(raf);document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',cn);car.removeEventListener('touchmove',blockScroll);
+      document.body.classList.remove('holding');
+      if(live){NOCLK=Date.now()+500;live=false;if(!cancel&&to!==from){const ids=chips.map(c=>c.dataset.cat);ids.splice(to,0,ids.splice(from,1)[0]);applyOrder(D.categories,ids);touch();vib();render(true);toast('Sección movida');return}
+        chip.classList.remove('lift');chip.style.transform='';chips.forEach(c=>{c.classList.remove('shf');c.style.transform=''});const ind=tr.querySelector(':scope>i');ind&&(ind.style.visibility='')}}
+    function up(){end(false)}function cn(){end(true)}
+    document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',cn);car.addEventListener('touchmove',blockScroll,{passive:false})}
+})();
 /* selector de color propio */
 function colorPick(path){const cur=getP(path);let h=0,s=1,v=1;const hx2=x=>{x=x.replace('#','');const r=parseInt(x.slice(0,2),16)/255,g=parseInt(x.slice(2,4),16)/255,b=parseInt(x.slice(4,6),16)/255,m=Math.max(r,g,b),d=m-Math.min(r,g,b);v=m;s=m?d/m:0;h=d?(m===r?((g-b)/d+6)%6:m===g?(b-r)/d+2:(r-g)/d+4)*60:0};
   const to=()=>{const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return '#'+[f(5),f(3),f(1)].map(z=>Math.round(z*255).toString(16).padStart(2,'0')).join('')};
@@ -512,6 +551,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   const a=b.dataset.act,c=D.categories.find(x=>x.id===b.dataset.c)||S.c||curCat();
   switch(a){
   case 'close':closeSheet();break;
+  case 'mvItem':moveItem(b.dataset.id);break;
+  case 'mvTo':{const r=findItem(S.mv);if(!r)break;const to=D.categories.find(x=>x.id===b.dataset.to);if(!to||to===r.c){closeSheet();break}
+    const {c,i,k}=r;c.items.splice(k,1);to.items.push(i);S.mv=null;touch();closeSheet();
+    toast('Movido a «'+to.title+'»',()=>{to.items.splice(to.items.indexOf(i),1);c.items.splice(k,0,i);touch();render()});break}
   case 'wel':welSheet();break;
   case 'welTest':testWel();break;
   case 'welPrev':{openSim();setSimMode(false);const f=$('#simF');f.addEventListener('load',()=>setTimeout(testWel,500),{once:true});break}
@@ -569,9 +612,9 @@ function setSimMode(ed){simEdit=ed;$('#mEd').classList.toggle('on',ed);$('#mVw')
 function testWel(){try{const w=$('#simF').contentWindow;w.showSplash&&w.showSplash(true)}catch(e){}}
 function welSheet(){const W=D.welcome;
   const rows=()=>W.phrases.map((p,k)=>`<div class="wp"><textarea data-wph="${k}" aria-label="Frase ${k+1}">${esc(p)}</textarea><button data-act="welDel" data-k="${k}" aria-label="Eliminar frase">${ic('x')}</button></div>`).join('')||'<p class="hint">No hay frases: se usarán las 25 originales.</p>';
-  sheet('Frases de bienvenida',`<div class="card pad" style="display:flex;align-items:center;gap:12px;margin-top:8px"><div style="flex:1"><b>Mostrar pantalla de bienvenida</b><div style="font-size:13px;color:var(--mut)">Un saludo con una frase al abrir el menú</div></div><label class="sw"><input type="checkbox" id="welOn" ${W.on?'checked':''}><i></i></label></div><p class="hint">Cada cliente ve una frase distinta hasta haberlas visto todas. Se guarda con el botón Guardar.</p><div id="welL">${rows()}</div><button class="btn" style="width:100%;margin:4px 0 8px" data-act="welAdd">＋ Agregar frase</button><button class="btn" style="width:100%" data-act="welReset">Restaurar las 25 originales</button>`,null,true);
+  sheet('Frases de bienvenida',`<div class="card pad" style="display:flex;align-items:center;gap:12px;margin-top:8px"><div style="flex:1"><b>Mostrar pantalla de bienvenida</b><div style="font-size:13px;color:var(--mut)">Un saludo con una frase al abrir el menú</div></div><label class="sw"><input type="checkbox" id="welOn" ${W.on?'checked':''}><i></i></label></div><label class="f" style="margin-top:10px">Duración en pantalla <b id="welS">${W.secs} s</b><input type="range" id="welSec" min="2" max="12" step="1" value="${W.secs}"></label><p class="hint">Cada cliente ve una frase distinta hasta haberlas visto todas. Se guarda con el botón Guardar.</p><div id="welL">${rows()}</div><button class="btn" style="width:100%;margin:4px 0 8px" data-act="welAdd">＋ Agregar frase</button><button class="btn" style="width:100%" data-act="welReset">Restaurar las 25 originales</button>`,null,true);
   const L=$('#welL');$('#welOn').onchange=e=>{W.on=e.target.checked;vib();touch()};
-  L.oninput=e=>{const t=e.target;if(t.dataset.wph!=null){W.phrases[+t.dataset.wph]=t.value;touch()}};window.__welRows=()=>{L.innerHTML=rows()}}
+  $('#welSec').oninput=e=>{W.secs=+e.target.value;$('#welS').textContent=W.secs+' s';touch()};L.oninput=e=>{const t=e.target;if(t.dataset.wph!=null){W.phrases[+t.dataset.wph]=t.value;touch()}};window.__welRows=()=>{L.innerHTML=rows()}}
 function openSim(){const f=$('#simF');f.src='index.html';simEdit=true;$('#mEd').classList.add('on');$('#mVw').classList.remove('on');$('#simH').textContent='Toca cualquier texto, precio o descripción para editarlo.';$('#simW').hidden=false;
   $('#sim').classList.add('on');$('#ov').classList.add('on');document.body.classList.add('simon');$('#ov').onclick=closeSim}
 function closeSim(){if(!$('#sim').classList.contains('on'))return;closeQE();$('#sim').classList.remove('on');$('#ov').classList.remove('on');document.body.classList.remove('simon');$('#ov').onclick=closeSheet}
