@@ -13,4 +13,4 @@ window.FIREBASE_CONFIG = {
 /* Correo(s) de Google que pueden EDITAR el menú.
    Para varios: ["uno@gmail.com", "otro@gmail.com"]
    Deben ser los mismos que estén en las reglas de Firestore. */
-window.OWNER_EMAIL = ["arangojuan385@gmail.com"];
+window.OWNER_EMAIL = ["arangojuan385@gmail.com", "dulceycafe6@gmail.com"];
