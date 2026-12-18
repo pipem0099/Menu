@@ -348,14 +348,14 @@ body{font-size:.75rem;line-height:1.38}
 #pd .psec.compact .cat-head::after{content:"";display:block;width:2.4rem;height:.0667rem;background:var(--ink);margin:.35rem auto 0}
 #pd .psec.compact .item,#pd .psec.compact .item.has-tag{border-bottom:0}
 /* Entre nombre y precio: solo una línea punteada sutil; la descripción va limpia debajo */
-#pd .leader{display:block;flex:1;min-width:.8rem;border-bottom:.05rem dotted var(--line-strong);opacity:.75;transform:translateY(-.22rem)}
+#pd .leader{display:block;flex:0 1 3.4rem;margin-left:auto;min-width:.6rem;border-bottom:.05rem dotted var(--line-strong);opacity:.6;transform:translateY(-.22rem)}   /* corta y pegada al precio: el ojo sigue el espacio hasta los puntos y de ahí al valor */
 .psec .cat-head{margin:0 0 calc(.45rem*var(--sp));break-after:avoid;page-break-after:avoid;break-inside:avoid}
 .psec .cat-num{font-size:.5rem}
 .psec .cat-title{font-size:calc(1.15rem*var(--fs));margin:.15rem 0;border-bottom:.0667rem solid var(--ink);padding-bottom:.25rem}
 .psec .cat-sub{font-size:calc(.66rem*var(--fs))}
 .pbody{display:grid;grid-template-columns:1fr 1fr;column-gap:1.75rem;align-items:start}
 .pbody.one{grid-template-columns:minmax(0,1fr)}
-.pbody.solo{grid-template-columns:minmax(0,27rem);justify-content:center}   /* un solo producto: centrado y a ancho destacado */
+.pbody.solo{grid-template-columns:minmax(0,21rem);justify-content:center}   /* un solo producto: centrado y a ancho destacado */
 .prow{display:grid;grid-template-columns:1fr 1fr;column-gap:1.75rem;align-items:start;break-inside:avoid;page-break-inside:avoid}   /* dos categorías compactas en paralelo */
 .prow > .psec + .psec{border-left:.05rem solid var(--line-strong);margin-left:-.875rem;padding-left:.875rem}
 .pcol{min-width:0}
@@ -683,7 +683,7 @@ function setupObservers(){
      Solo si una categoría es tan larga que no cabría ni apretando el espaciado (más de 112 % de la hoja útil) se reparte entre hojas.
    · Dentro de cada categoría: cuadrícula de 2 columnas; la mitad exacta (Math.ceil(n/2)) va a la izquierda y el resto a la derecha.
      Con un solo producto se centra a ancho destacado.
-   · Categorías compactas consecutivas (≤ 3 productos) se emparejan lado a lado; la que quede sin pareja ocupa el ancho completo.
+   · Categorías cortas consecutivas (≤ 5 productos y poco texto) se emparejan lado a lado; la que quede sin pareja ocupa el ancho completo.
    · fitPages() mide, reparte los bloques en hojas y luego ajusta espaciado/letra de cada hoja para que se vea llena y simétrica. */
 const PRINT_SOLDOUT = 'etiqueta';      // productos agotados en papel: 'etiqueta' (salen con «Agotado») · 'normal' (salen como disponibles) · 'ocultar' (no salen)
 const PRINT_FILL = 1.12;               // una categoría NUNCA se parte, salvo que mida más de 112 % de la hoja útil (ni apretando el espaciado cabría en una hoja)
@@ -698,7 +698,7 @@ function printSections(cats){
   return out;
 }
 const pWeight = i => 1 + String(i.desc || '').length / 62 + (i.variants && i.variants.length > 1 ? i.variants.length * .75 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0) + (i.note ? .4 : 0) + (i.flavors && i.flavors.length ? .5 + i.flavors.join('').length / 30 : 0);
-const pCompact = s => s.items.length <= 3 && s.items.reduce((a, i) => a + pWeight(i), 0) <= 8;
+const pCompact = s => s.items.length <= 5 && s.items.reduce((a, i) => a + pWeight(i), 0) <= 9;   // categoría corta: hasta 5 productos y poco texto (Micheladas, Nevera, Snacks…)
 /* Una categoría en papel. cols: 2 (mitad izquierda / mitad derecha) o 1 (columna única, para los pares); cont: continuación sin título */
 function pSecHTML(s, n, items, cols, cont){
   const col = l => `<div class="pcol">${itemsHTML(l)}</div>`;
@@ -736,13 +736,14 @@ function buildPrintDoc(cats, X){
   pd.innerHTML = `<div class="pg"><div class="pg-in">${PSTATE.hero}${PSTATE.blocks.map(b => b.html).join('')}</div>${PSTATE.foot}</div>`;   // provisional; fitPages() lo reparte midiendo
 }
 /* Paginación determinista: mide en el DOM (con estilos de impresión activos) y reparte los bloques en hojas */
+const pSlack = () => (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) * .7;   // aire mínimo contra el pie de página
 function paginate(){
   const pd = $('pd'), P = PSTATE; if (!pd || !P) return;
   const m = document.createElement('div');
   m.className = 'pg'; m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none';
   m.innerHTML = '<div class="pg-in"></div>'; pd.appendChild(m);
   try {
-    const inn = m.firstChild, usable = inn.clientHeight;
+    const inn = m.firstChild, usable = inn.clientHeight - pSlack();
     inn.style.height = 'auto'; inn.style.justifyContent = 'flex-start';
     const gap = parseFloat(getComputedStyle(inn).rowGap) || 0;
     const H = html => { inn.innerHTML = html; return inn.firstElementChild ? inn.firstElementChild.getBoundingClientRect().height : 0; };
@@ -783,18 +784,27 @@ function fitPages(){
   try {
     try { paginate(); } catch (e) { console.error('paginate', e); }
     pd.querySelectorAll('.pg').forEach(pg => {
-      const inn = pg.querySelector('.pg-in'), fits = () => inn.scrollHeight <= inn.clientHeight + 1;
+      const inn = pg.querySelector('.pg-in'), slack = pSlack(), fits = () => inn.scrollHeight <= inn.clientHeight - slack;
+      inn.style.justifyContent = '';
       const set = (sp, fs) => { pg.style.setProperty('--sp', sp.toFixed(3)); pg.style.setProperty('--fs', fs.toFixed(3)); };
       set(1, 1);
       if (fits()) {                                                  // sobra lugar: se amplía el aire hasta un máximo
         let lo = 1, hi = 1.6; set(hi, 1);
         if (fits()) lo = hi; else for (let k = 0; k < 8; k++) { const m = (lo + hi) / 2; set(m, 1); if (fits()) lo = m; else hi = m; }
         set(lo, 1);
+        if (lo >= 1.6) {                                             // aún sobra: se agranda un poco la letra (máx. 30 %) para que la hoja luzca llena
+          let a = 1, b = 1.3; set(1.6, b);
+          if (fits()) a = b; else for (let k = 0; k < 8; k++) { const m = (a + b) / 2; set(1.6, m); if (fits()) a = m; else b = m; }
+          set(1.6, a);
+        }
       } else {                                                       // no cabe: primero se compacta el espaciado y luego la letra
         let lo = .3, hi = 1; set(lo, 1);
         if (fits()) { for (let k = 0; k < 8; k++) { const m = (lo + hi) / 2; set(m, 1); if (fits()) lo = m; else hi = m; } set(lo, 1); }
         else { let f = 1; while (f > .7) { f -= .03; set(.3, f); if (fits()) break; } set(.3, Math.max(f, .7)); }
       }
+      /* Hoja sin encabezado y todavía holgada (menos de 80 % llena): el contenido se centra con aire parejo arriba, en medio y abajo */
+      const used = [...inn.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0);
+      if (!inn.querySelector('.hero') && used < .8 * inn.clientHeight) inn.style.justifyContent = 'space-evenly';
     });
   } finally { root.classList.remove('simprint'); st.media = prev; }
 }
