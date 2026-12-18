@@ -307,7 +307,7 @@ html.splash-on,html.splash-on body{overflow:hidden}
 <style id="pcss" media="print">
 /* ============ CARTA IMPRESA · 2 hojas carta, borde a borde ============
    Todo se mide en «rem» (1rem = 1/51 del ancho de la hoja): se ve igual en PC y en el celular.
-   Las hojas se arman solas midiendo el contenido (paginate() en el JS): tantas hojas como hagan falta.
+   Las hojas las reparte el navegador al imprimir: tantas como hagan falta; ninguna categoría se parte.
    El JS (fitPages) ajusta --sp (espaciado) y --fs (letra) de cada hoja para que siempre quepa. */
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
   html[data-theme="night"]{
@@ -318,7 +318,6 @@ html.splash-on,html.splash-on body{overflow:hidden}
   }
 
 html{font-size:calc(100vw / 51)}
-html.simprint{font-size:16px!important}   /* al medir, la hoja tiene su tamaño real (51 rem = 816 px) aunque la pantalla sea un teléfono */
 html,body{margin:0!important;padding:0!important;width:100%;background:var(--paper)!important;overflow-x:hidden}
 body{font-size:.75rem;line-height:1.38}
 .wrap,.print-btn,nav.cats,.tbtn,.totop,.toast,.ig,.no-print,#upsell,#combos{display:none!important}
@@ -333,6 +332,18 @@ body{font-size:.75rem;line-height:1.38}
 /* Hoja */
 .pg{--sp:1;--fs:1;position:relative;width:51rem;height:65.9rem;padding:2.4rem 3.3rem 5.3rem;break-after:page;page-break-after:always;overflow:visible}
 .pg:last-child{break-after:auto;page-break-after:auto}
+/* Flujo: el navegador reparte las hojas. thead/tfoot vacíos = margen superior/inferior repetido en cada hoja */
+.pflow{width:51rem;border-collapse:collapse;border-spacing:0;table-layout:fixed}
+.pflow td{padding:0;vertical-align:top}
+.pflow tbody td{padding:0 3.3rem}
+.pf-top{height:2.4rem}
+.pf-bot{height:5.3rem}
+#pd .pg.flow{width:auto;height:auto;padding:0;break-after:auto;page-break-after:auto}
+#pd .pg.flow .pg-in{display:block;height:auto}
+#pd .pg.flow .hero{margin-bottom:1.3rem}
+.pblk{break-inside:avoid;page-break-inside:avoid}
+.pblk + .pblk{margin-top:1.5rem}
+.pblk + .p-close{margin-top:1.5rem}
 .pg-in{display:flex;flex-direction:column;justify-content:space-between;gap:calc(.6rem*var(--sp));height:100%}
 .pg-in > *{flex:none}
 .pg .hero{padding:.15rem 0 calc(.7rem*var(--sp));margin:0;border-bottom:.0667rem solid var(--ink);overflow:visible}
@@ -380,6 +391,7 @@ html:not([data-printk="1"]) .k{display:none}   /* con «k» o sin «k»: se camb
 /* Cierre + pie editable (se copian de los textos que editas en el panel) */
 .p-close{margin:0;text-align:center;font-size:.72rem;break-inside:avoid}
 .p-foot{position:absolute;left:0;right:0;bottom:2rem;text-align:center}
+#pd > .p-foot{position:fixed;z-index:2}
 .p-ig{font:600 .7rem var(--sans);margin:0 0 .2rem}
 .p-foot .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.15rem 1.4rem;font-size:.64rem}
 </style>
@@ -685,9 +697,8 @@ function setupObservers(){
    · Dentro de cada categoría: cuadrícula de 2 columnas; la mitad exacta (Math.ceil(n/2)) va a la izquierda y el resto a la derecha.
      Con un solo producto se centra a ancho destacado.
    · Categorías cortas consecutivas (≤ 5 productos y poco texto) se emparejan lado a lado; la que quede sin pareja ocupa el ancho completo.
-   · fitPages() mide, reparte los bloques en hojas y luego ajusta espaciado/letra de cada hoja para que se vea llena y simétrica. */
+   · Las hojas las reparte el navegador (paginate() solo arma el flujo): cada bloque tiene break-inside: avoid y el aire superior/inferior se repite en cada hoja. */
 const PRINT_SOLDOUT = 'etiqueta';      // productos agotados en papel: 'etiqueta' (salen con «Agotado») · 'normal' (salen como disponibles) · 'ocultar' (no salen)
-const PRINT_FILL = 1.12;               // una categoría NUNCA se parte, salvo que mida más de 112 % de la hoja útil (ni apretando el espaciado cabría en una hoja)
 function printSections(cats){
   const out = [];
   cats.forEach(c => {
@@ -742,81 +753,18 @@ function buildPrintDoc(cats, X){
     close: close ? `<p class="p-close">${esc(close)}</p>` : '',
     foot: `<div class="p-foot">${ig ? `<div class="p-ig">${esc(ig)}</div>` : ''}<div class="info">${info}</div></div>`
   };
-  pd.innerHTML = `<div class="pg"><div class="pg-in">${PSTATE.hero}${PSTATE.blocks.map(b => b.html).join('')}</div>${PSTATE.foot}</div>`;   // provisional; fitPages() lo reparte midiendo
+  paginate();
 }
-/* Paginación determinista: mide en el DOM (con estilos de impresión activos) y reparte los bloques en hojas */
-const pSlack = () => (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) * .7;   // aire mínimo contra el pie de página
+/* Las hojas las reparte el propio navegador al imprimir (no se mide nada con JavaScript, porque en el teléfono la medición no coincide con la hoja real):
+   - Cada categoría (o par de categorías cortas) es un bloque con break-inside: avoid: si no cabe en lo que queda de la hoja, pasa entera a la siguiente.
+   - El aire de arriba y de abajo de cada hoja lo dan un <thead> y un <tfoot> vacíos, que el navegador repite en cada hoja.
+   - El pie (Instagram, dirección…) es un elemento fixed: se repite en cada hoja. */
 function paginate(){
   const pd = $('pd'), P = PSTATE; if (!pd || !P) return;
-  const m = document.createElement('div');
-  m.className = 'pg'; m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none';
-  m.innerHTML = '<div class="pg-in"></div>'; pd.appendChild(m);
-  try {
-    const inn = m.firstChild, usable = inn.clientHeight - pSlack();
-    inn.style.height = 'auto'; inn.style.justifyContent = 'flex-start';
-    const gap = parseFloat(getComputedStyle(inn).rowGap) || 0;
-    const H = html => { inn.innerHTML = html; return inn.firstElementChild ? inn.firstElementChild.getBoundingClientRect().height : 0; };
-    const pages = []; let cur = { parts: [], used: H(P.hero), hero: true };
-    const room = () => usable - cur.used - gap;
-    const add = (html, h) => { cur.parts.push({ html, h }); cur.used += gap + h; };
-    const next = () => { pages.push(cur); cur = { parts: [], used: -gap, hero: false }; };
-    P.blocks.forEach(b => {
-      const h = H(b.html);
-      if (h <= room() || !cur.parts.length && !cur.hero) { add(b.html, h); return; }
-      if (!cur.parts.length && h * .8 <= room()) { add(b.html, h); return; }                    // hoja 1: cabe al apretar un poco el aire; así el encabezado no queda solo
-      if (b.pair || h <= PRINT_FILL * usable) { if (cur.parts.length) next(); add(b.html, h); return; }   // cabe entera en una hoja: pasa completa al inicio de la siguiente
-      /* categoría gigante (más que una hoja entera): se reparte por productos */
-      let items = b.s.items.slice(), first = true;
-      while (items.length) {
-        if (first && room() < .35 * usable && cur.parts.length) { next(); continue; }
-        let k = items.length;
-        while (k > 1 && H(pSecHTML(b.s, b.n, items.slice(0, k), 2, !first)) > room()) k--;
-        const html = pSecHTML(b.s, b.n, items.slice(0, k), 2, !first), hh = H(html);
-        if (hh > room() && cur.parts.length) { next(); continue; }
-        add(html, hh); items = items.slice(k); first = false;
-        if (items.length) next();
-      }
-    });
-    if (P.close) {                                                          // frase de cierre: nunca sola en una hoja
-      const h = H(P.close);
-      if (h > room() && cur.parts.length > 1) { const last = cur.parts.pop(); cur.used -= gap + last.h; next(); cur.parts.push(last); cur.used += gap + last.h; }
-      add(P.close, h);
-    }
-    pages.push(cur);
-    pd.innerHTML = pages.map((p, ix) => `<div class="pg"><div class="pg-in">${ix === 0 ? P.hero : ''}${p.parts.map(x => x.html).join('')}</div>${P.foot}</div>`).join('');
-  } finally { if (m.parentNode) m.remove(); }
+  pd.innerHTML = `<table class="pflow"><thead><tr><td><div class="pf-top"></div></td></tr></thead><tfoot><tr><td><div class="pf-bot"></div></td></tr></tfoot>`
+    + `<tbody><tr><td><div class="pg flow"><div class="pg-in">${P.hero}${P.blocks.map(b => `<div class="pblk">${b.html}</div>`).join('')}${P.close}</div></div></td></tr></tbody></table>${P.foot}`;
 }
-/* Ajuste automático: reparte en hojas y luego mide cada hoja con los estilos de impresión y ajusta espaciado (y letra si hace falta) hasta que quepa */
-function fitPages(){
-  const pd = $('pd'), st = $('pcss'); if (!pd || !st || window.EDIT || !PSTATE) return;
-  const prev = st.media, root = document.documentElement, y = window.scrollY; st.media = 'all'; root.classList.add('simprint');
-  try {
-    try { paginate(); } catch (e) { console.error('paginate', e); }
-    pd.querySelectorAll('.pg').forEach(pg => {
-      const inn = pg.querySelector('.pg-in'), slack = pSlack(), fits = () => inn.scrollHeight <= inn.clientHeight - slack;
-      inn.style.justifyContent = '';
-      const set = (sp, fs) => { pg.style.setProperty('--sp', sp.toFixed(3)); pg.style.setProperty('--fs', fs.toFixed(3)); };
-      set(1, 1);
-      if (fits()) {                                                  // sobra lugar: se amplía el aire hasta un máximo
-        let lo = 1, hi = 1.6; set(hi, 1);
-        if (fits()) lo = hi; else for (let k = 0; k < 8; k++) { const m = (lo + hi) / 2; set(m, 1); if (fits()) lo = m; else hi = m; }
-        set(lo, 1);
-        if (lo >= 1.6) {                                             // aún sobra: se agranda un poco la letra (máx. 30 %) para que la hoja luzca llena
-          let a = 1, b = 1.3; set(1.6, b);
-          if (fits()) a = b; else for (let k = 0; k < 8; k++) { const m = (a + b) / 2; set(1.6, m); if (fits()) a = m; else b = m; }
-          set(1.6, a);
-        }
-      } else {                                                       // no cabe: primero se compacta el espaciado y luego la letra
-        let lo = .3, hi = 1; set(lo, 1);
-        if (fits()) { for (let k = 0; k < 8; k++) { const m = (lo + hi) / 2; set(m, 1); if (fits()) lo = m; else hi = m; } set(lo, 1); }
-        else { let f = 1; while (f > .7) { f -= .03; set(.3, f); if (fits()) break; } set(.3, Math.max(f, .7)); }
-      }
-      /* Hoja sin encabezado y todavía holgada (menos de 80 % llena): el contenido se centra con aire parejo arriba, en medio y abajo */
-      const used = [...inn.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0);
-      if (!inn.querySelector('.hero') && used < .8 * inn.clientHeight) inn.style.justifyContent = 'space-evenly';
-    });
-  } finally { root.classList.remove('simprint'); st.media = prev; if (window.scrollY !== y) window.scrollTo(0, y); }
-}
+function fitPages(){ if (!window.EDIT && PSTATE) paginate(); }
 let fitT; const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitPages, 120); };
 /* Antes de imprimir: se vuelve a leer la carta guardada (si hay una más nueva que lo pintado) y se arma el papel otra vez desde cero */
 function printRefresh(){
