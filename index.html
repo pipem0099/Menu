@@ -318,6 +318,7 @@ html.splash-on,html.splash-on body{overflow:hidden}
   }
 
 html{font-size:calc(100vw / 51)}
+html.simprint{font-size:16px!important}   /* al medir, la hoja tiene su tamaño real (51 rem = 816 px) aunque la pantalla sea un teléfono */
 html,body{margin:0!important;padding:0!important;width:100%;background:var(--paper)!important;overflow-x:hidden}
 body{font-size:.75rem;line-height:1.38}
 .wrap,.print-btn,nav.cats,.tbtn,.totop,.toast,.ig,.no-print,#upsell,#combos{display:none!important}
@@ -466,7 +467,7 @@ function money(p){
 }
 
 /* ---------- Piezas del menú ---------- */
-const row = (n,p,sold,en,ep) => `<div class="row"><span class="name"${E(en)}>${ph(n,'Sin nombre')}</span><span class="leader"></span>${
+const row = (n,p,sold,en,ep) => `<div class="row"><span class="name"${E(en)}>${ph(n,'Sin nombre')}</span>${(!window.EDIT && !sold && !money(p)) ? '' : '<span class="leader"></span>'}${
   sold ? `<span class="sold"${E(ep)}>Agotado</span>` : `<span class="price"${E(ep)}>${money(p) || ph('','Precio')}</span>`}</div>`;
 
 function itemHTML(i){
@@ -700,9 +701,17 @@ function printSections(cats){
 const pWeight = i => 1 + String(i.desc || '').length / 62 + (i.variants && i.variants.length > 1 ? i.variants.length * .75 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0) + (i.note ? .4 : 0) + (i.flavors && i.flavors.length ? .5 + i.flavors.join('').length / 30 : 0);
 const pCompact = s => s.items.length <= 5 && s.items.reduce((a, i) => a + pWeight(i), 0) <= 9;   // categoría corta: hasta 5 productos y poco texto (Micheladas, Nevera, Snacks…)
 /* Una categoría en papel. cols: 2 (mitad izquierda / mitad derecha) o 1 (columna única, para los pares); cont: continuación sin título */
+/* Dónde se corta la lista en 2 columnas: la mitad exacta (Math.ceil(n/2)); si hay subgrupos, el cambio de grupo más cercano a la mitad, para no repetir un encabezado en las dos columnas */
+function pSplit(items){
+  const n = items.length, k0 = Math.ceil(n / 2);
+  if (!items.some(i => i.group)) return k0;
+  let best = k0, bd = Infinity;
+  for (let k = 1; k < n; k++) if ((items[k].group || '') !== (items[k - 1].group || '')) { const d = Math.abs(k - n / 2); if (d < bd) { bd = d; best = k; } }
+  return bd <= 2 ? best : k0;
+}
 function pSecHTML(s, n, items, cols, cont){
   const col = l => `<div class="pcol">${itemsHTML(l)}</div>`;
-  const k = Math.ceil(items.length / 2);
+  const k = pSplit(items);
   const body = cols === 1 ? `<div class="pbody one">${col(items)}</div>`
     : items.length === 1 ? `<div class="pbody solo">${col(items)}</div>`
     : `<div class="pbody">${col(items.slice(0, k))}${col(items.slice(k))}</div>`;
@@ -780,7 +789,7 @@ function paginate(){
 /* Ajuste automático: reparte en hojas y luego mide cada hoja con los estilos de impresión y ajusta espaciado (y letra si hace falta) hasta que quepa */
 function fitPages(){
   const pd = $('pd'), st = $('pcss'); if (!pd || !st || window.EDIT || !PSTATE) return;
-  const prev = st.media, root = document.documentElement; st.media = 'all'; root.classList.add('simprint');
+  const prev = st.media, root = document.documentElement, y = window.scrollY; st.media = 'all'; root.classList.add('simprint');
   try {
     try { paginate(); } catch (e) { console.error('paginate', e); }
     pd.querySelectorAll('.pg').forEach(pg => {
@@ -806,7 +815,7 @@ function fitPages(){
       const used = [...inn.children].reduce((a, c) => a + c.getBoundingClientRect().height, 0);
       if (!inn.querySelector('.hero') && used < .8 * inn.clientHeight) inn.style.justifyContent = 'space-evenly';
     });
-  } finally { root.classList.remove('simprint'); st.media = prev; }
+  } finally { root.classList.remove('simprint'); st.media = prev; if (window.scrollY !== y) window.scrollTo(0, y); }
 }
 let fitT; const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitPages, 120); };
 /* Antes de imprimir: se vuelve a leer la carta guardada (si hay una más nueva que lo pintado) y se arma el papel otra vez desde cero */
