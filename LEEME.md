@@ -74,6 +74,45 @@ Se guarda dentro de la carta (máx. ≈ 250 KB, se comprime sola). Si la carta p
 - Subtítulos de grupo (ej. «Copas con brownie»): en el editor de cada producto → *Extras* → *Subtítulo del grupo*.
 - Impresión: `@page { margin: 0 }`, fondo y marco de borde a borde. Imprime con «Gráficos de fondo» activado y márgenes en *Ninguno*.
 
+## Carta impresa (2 hojas Carta: frente y respaldo)
+Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendiente y abre **directo el diálogo de imprimir** (elige *Guardar como PDF*, tamaño **Carta**, y activa **Gráficos de fondo**). Al terminar o cancelar, esa pestaña se cierra sola.
+
+- **Hoja 1 (Cafetería & Dulce):** encabezado completo + Calientes & Tradición + Postres & Copas de Helado. Al pie: «Continúa al respaldo…» (editable en Textos del menú) y la dirección.
+- **Hoja 2 (Refrescantes, Tardeo & Antojos):** encabezado de una línea (DULCE & CAFÉ) + Bebidas Frías + Jugos | Micheladas lado a lado + franja Nevera | Snacks al pie + mensaje final en cursiva con ✦.
+- **Qué categoría va en qué hoja:** campo **«Hoja de la carta impresa»** de cada categoría (1 = frente, 2 = respaldo). Si lo dejas vacío, se decide por el nombre (Calientes, Postres, Copas, Helado, Tortas → hoja 1; el resto → hoja 2). Nevera y Snacks van siempre en la franja del final.
+- **Ninguna categoría se parte.** Dentro de cada una, 2 columnas con la mitad exacta (`Math.ceil(n/2)`) a la izquierda y el resto a la derecha; con un solo producto se centra. Las categorías cortas (hasta 5 productos y poco texto) consecutivas van de a dos, y la que quede sola ocupa el ancho completo.
+- **Siempre 2 hojas:** cada hoja es de tamaño fijo y los bloques se reparten con `space-between`. Como el navegador del teléfono no mide bien la hoja, el tamaño se **calcula** a partir del contenido: si una hoja trae demasiado, se reducen un poco la letra y el espaciado (hasta un 22 %) para que no pase a una 3.ª hoja. Si aun así no cabe, mueve una categoría a la otra hoja o acorta descripciones.
+- Sin números de sección, sin cajas en las notas (cursiva con ✦), líneas punteadas cortas entre nombre y precio, precios con cifras tabulares.
+- **Copas condensadas:** «Copa de Helado con Brownie» y «Copa de Helado Artesanal» son 2 productos con 3 tamaños (1, 2 y 3 bolas) en una sola línea. Cualquier producto con variantes «1 Bola / 2 Bolas / 3 Bolas» se muestra así automáticamente.
+- El papel lee exactamente lo mismo que el menú digital: no hay títulos fijos en el código. Cada vez que imprimes se vuelve a leer la carta guardada y el papel se arma desde cero. Los «agotados» salen con la etiqueta «Agotado» (`PRINT_SOLDOUT` en index.html: `'etiqueta'`, `'normal'` u `'ocultar'`).
+- El pie (Instagram, dirección, horario, WiFi) y la frase de cierre se copian de lo que editas en el panel.
+- Un producto sin precio sale sin línea punteada.
+
+## Aplicar la nueva organización
+Panel → Ajustes → **Nueva organización de la carta → Aplicar**. Reemplaza tus categorías por las de la carta de 2 hojas (Migote a 14k, productos nuevos: Fresas con Crema, Aromática y Michelada de Bretaña, Nevera con precios). **Tus categorías actuales no se borran: quedan ocultas al final** (con el prefijo «Anterior ·»). Nada se publica hasta que guardes, y puedes descartar antes. Revisa Aromática y Fresas con Crema: sus descripciones las escribí yo.
+
+## Foto de fondo
+Se guarda dentro de la carta (máx. ≈ 250 KB, se comprime sola). Si la carta pesara demasiado para Firebase (1 MB), el panel avisa y no guarda hasta que cambies o quites la foto. El historial local no guarda la foto.
+
+## Seguridad en pocas palabras
+- La clave `apiKey` de Firebase **no es secreta** (es normal que esté visible); lo que protege tu carta es `firestore.rules`.
+- Sin tu cuenta de Google, nadie puede modificar el menú.
+
+---
+
+## Novedades del panel (editar tocando)
+- **Vista previa → toca cualquier texto, precio o descripción** y se abre un editor pegado al teclado. Lo ves cambiar arriba mientras escribes. Botón **Listo** siempre visible; **Guardar** también está en la vista previa.
+- **Ordenar:** en la lista, mantén presionado ⠿ y arrastra. También ▲ ▼ en el editor rápido. Secciones: botón **Ordenar** junto a las categorías.
+- **Pestaña Textos:** nombre, frase de bienvenida, saludo, recuadro «¿Antojo extra?» y pie del menú.
+- **Precios:** escribe solo el número (12 → 12k). Si escribes «3k» dentro de un texto, se ve igual que un precio. Para resaltar palabras usa el botón **B**.
+- **Actualizar tu sitio ya publicado:** vuelve a arrastrar esta carpeta a https://app.netlify.com/drop (o `firebase deploy --only hosting`). Tus datos en Firebase no se tocan.
+
+## Carta mejorada (7 puntos)
+- Panel → pestaña **Carta** → aviso «Carta mejorada lista» → **Aplicar** (o Ajustes → *Aplicar carta mejorada*). Conserva lo agotado, contacto y apariencia. Revisa y pulsa **Guardar**; antes de guardar puedes **Descartar**.
+- Los precios se ven sin «k» (también en textos: «3k» se muestra «3»). Si quieres la «k» otra vez: Apariencia → *Mostrar la «k» en los precios*.
+- Subtítulos de grupo (ej. «Copas con brownie»): en el editor de cada producto → *Extras* → *Subtítulo del grupo*.
+- Impresión: `@page { margin: 0 }`, fondo y marco de borde a borde. Imprime con «Gráficos de fondo» activado y márgenes en *Ninguno*.
+
 ## Carta impresa (hojas carta, armado automático)
 - Las hojas las **reparte el navegador al imprimir**: tantas como hagan falta. (Antes se medían con JavaScript, pero en el teléfono esa medición no coincidía con la hoja real y dejaba las hojas a medio llenar.) Cada bloque no se parte, y el margen de arriba y de abajo se repite en cada hoja.
 - **Categoría completa o nada:** el título, el subtítulo y todos los productos de una categoría van juntos. Si no cabe en lo que queda de la hoja, pasa entera a la siguiente. Una categoría no se parte entre hojas (salvo que sea más larga que una hoja entera).

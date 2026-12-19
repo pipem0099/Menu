@@ -137,7 +137,11 @@ main{padding:0 24px}
   border:1px solid var(--honey-line);border-radius:999px;padding:2px 10px}
 .note{margin-top:8px;font:500 .8rem var(--sans);color:var(--faint)}
 .pair{margin-top:9px;font:italic 400 .86rem/1.45 var(--serif);color:var(--honey)}
-.pair-p{display:none}   /* nota «Combínalo con…»: solo en la carta impresa */
+.pair::before{content:"✦ ";font-style:normal;font-size:.85em}   /* notas secundarias: cursiva limpia con ✦, sin cajas */
+.price,.sold,.sizes .sp{font-variant-numeric:tabular-nums}
+.sizes{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;margin-top:7px;font:600 .82rem var(--sans);color:var(--ink)}
+.sizes .sp{color:#7A3E0B;font-weight:800}
+.sizes .sz-sep{color:var(--line-strong);font-weight:400}
 /* Subtítulos de grupo y productos con varias presentaciones apiladas (aire arriba y abajo) */
 .subgroup{margin:34px 0 2px;text-align:center;font:700 .68rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--honey);
   display:flex;align-items:center;gap:12px}
@@ -330,21 +334,9 @@ body{font-size:.75rem;line-height:1.38}
 .wm-page{position:fixed;top:0;left:0;width:100vw;height:calc(100vw * 11 / 8.5);opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center;z-index:0}
 #pd,html.simprint #pd{display:block!important;position:relative;z-index:1}
 /* Hoja */
-.pg{--sp:1;--fs:1;position:relative;width:51rem;height:65.9rem;padding:2.4rem 3.3rem 5.3rem;break-after:page;page-break-after:always;overflow:visible}
+.pg{--sp:1;--fs:1;position:relative;display:flex;flex-direction:column;width:51rem;min-height:65.9rem;padding:2.4rem 3.3rem 5.3rem;break-after:page;page-break-after:always;overflow:visible}
 .pg:last-child{break-after:auto;page-break-after:auto}
-/* Flujo: el navegador reparte las hojas. thead/tfoot vacíos = margen superior/inferior repetido en cada hoja */
-.pflow{width:51rem;border-collapse:collapse;border-spacing:0;table-layout:fixed}
-.pflow td{padding:0;vertical-align:top}
-.pflow tbody td{padding:0 3.3rem}
-.pf-top{height:2.4rem}
-.pf-bot{height:5.3rem}
-#pd .pg.flow{width:auto;height:auto;padding:0;break-after:auto;page-break-after:auto}
-#pd .pg.flow .pg-in{display:block;height:auto}
-#pd .pg.flow .hero{margin-bottom:1.3rem}
-.pblk{break-inside:avoid;page-break-inside:avoid}
-.pblk + .pblk{margin-top:1.5rem}
-.pblk + .p-close{margin-top:1.5rem}
-.pg-in{display:flex;flex-direction:column;justify-content:space-between;gap:calc(.6rem*var(--sp));height:100%}
+.pg-in{display:flex;flex-direction:column;justify-content:space-between;gap:calc(.6rem*var(--sp));flex:1 1 auto}
 .pg-in > *{flex:none}
 .pg .hero{padding:.15rem 0 calc(.7rem*var(--sp));margin:0;border-bottom:.0667rem solid var(--ink);overflow:visible}
 .emblem{width:7.2rem;max-width:none;margin:.3rem auto .7rem;border-width:.1333rem;outline-offset:.25rem}
@@ -356,8 +348,8 @@ body{font-size:.75rem;line-height:1.38}
 .psec{break-inside:avoid;page-break-inside:avoid;margin:0}
 /* Sin líneas largas: la última fila de cada columna no lleva raya, y las categorías cortas (Nevera, Micheladas, Snacks…) cambian la raya del título por un filete corto centrado */
 #pd .pcol > .item:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-#pd .psec.compact .cat-title{border-bottom:0;padding-bottom:0}
-#pd .psec.compact .cat-head::after{content:"";display:block;width:2.4rem;height:.0667rem;background:var(--ink);margin:.35rem auto 0}
+#pd .psec .cat-title{border-bottom:0;padding-bottom:0}   /* sin rayas largas bajo el título: solo un filete corto */
+#pd .psec .cat-head::after{content:"";display:block;width:2.4rem;height:.0667rem;background:var(--ink);margin:.35rem auto 0}
 #pd .psec.compact .item,#pd .psec.compact .item.has-tag{border-bottom:0}
 /* Entre nombre y precio: solo una línea punteada sutil; la descripción va limpia debajo */
 #pd .leader{display:block;flex:0 1 3.4rem;margin-left:auto;min-width:.6rem;border-bottom:.05rem dotted var(--line-strong);opacity:.6;transform:translateY(-.22rem)}   /* corta y pegada al precio: el ojo sigue el espacio hasta los puntos y de ahí al valor */
@@ -387,12 +379,17 @@ html:not([data-printk="1"]) .k{display:none}   /* con «k» o sin «k»: se camb
 #pd .tag{position:static;display:inline-block;margin-bottom:.15rem;box-shadow:none;font-size:.48rem;padding:.12rem .5rem}
 #pd .tag::after{display:none}
 #pd .subgroup{margin:calc(.15rem*var(--sp)) 0 calc(.35rem*var(--sp));font-size:.5rem;gap:.5rem;break-after:avoid}
-#pd .pair-p{display:inline-block;font:600 .6rem/1.4 var(--sans);font-style:normal;color:var(--ink);background:#F6EAD0;border:.05rem solid rgba(139,94,52,.3);margin-top:.25rem;padding:.2rem .6rem;border-radius:.5rem}
+#pd .pair{display:block;font:italic 500 calc(.62rem*var(--fs))/1.4 var(--serif);color:var(--honey);margin-top:.2rem;background:none;border:0;padding:0}
+#pd .sizes{font-size:calc(.64rem*var(--fs));gap:.1rem .55rem;margin-top:.2rem}
 /* Cierre + pie editable (se copian de los textos que editas en el panel) */
-.p-close{margin:0;text-align:center;font-size:.72rem;break-inside:avoid}
+.p-close{margin:0;text-align:center;font:italic 400 .72rem var(--serif);color:var(--soft);break-inside:avoid}
 .p-foot{position:absolute;left:0;right:0;bottom:2rem;text-align:center}
-#pd > .p-foot{position:fixed;z-index:2}
-.p-ig{font:600 .7rem var(--sans);margin:0 0 .2rem}
+.p-next{font:italic 500 .62rem var(--serif);color:var(--honey);margin:0 0 .25rem}
+.hero-mini{text-align:center;font:700 1.05rem var(--serif);letter-spacing:.34em;color:var(--ink);padding:.15rem 0 calc(.65rem*var(--sp));border-bottom:.0667rem solid var(--ink)}
+#pd .prow.strip .cat-title{font-size:calc(.95rem*var(--fs))}
+#pd .prow.strip .name{font-size:calc(.76rem*var(--fs))}
+#pd .prow.strip .price{font-size:calc(.88rem*var(--fs))}
+#pd .prow.strip .item{margin-bottom:0}.p-ig{font:600 .7rem var(--sans);margin:0 0 .2rem}
 .p-foot .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.15rem 1.4rem;font-size:.64rem}
 </style>
 <style>
@@ -485,7 +482,11 @@ const row = (n,p,sold,en,ep) => `<div class="row"><span class="name"${E(en)}>${p
 function itemHTML(i){
   const id = i.id, t = k => E('item.' + id + '.' + k);
   const hv = i.variants && i.variants.length;
-  let rows = hv
+  const inl = hv && pInline(i);   // tamaños en una sola línea: 1 Bola · 5k | 2 Bolas · 8k | 3 Bolas · 10k
+  const sizesHtml = inl ? `<div class="sizes">${i.variants.map((v,k) => `<span class="sz"><span${E(`item.${id}.v${k}.n`)}>${esc(v.n)}</span> · <span class="sp"${E(`item.${id}.v${k}.p`)}>${i.soldOut ? 'Agotado' : (money(v.p) || ph('','Precio'))}</span></span>`).join('<span class="sz-sep">|</span>')}</div>` : '';
+  let rows = inl
+    ? `<div class="row row-title"><span class="name"${E(`item.${id}.name`)}>${ph(i.name,'Sin nombre')}</span></div>`
+    : hv
     ? (i.name ? `<div class="row row-title"><span class="name"${E(`item.${id}.name`)}>${esc(i.name)}</span></div>` : '') + i.variants.map((v,k) => row(v.n, v.p, i.soldOut, `item.${id}.v${k}.n`, `item.${id}.v${k}.p`)).join('')
     : row(i.name, i.price, i.soldOut, `item.${id}.name`, `item.${id}.price`);
   /* Comentario HTML junto al precio (solo para el dueño, no se ve): <!-- REVISAR ... --> */
@@ -494,6 +495,7 @@ function itemHTML(i){
     ${i.tag ? `<span class="tag"${t('tag')}>★ ${esc(i.tag)}</span>` : ''}
     ${rows}
     ${i.desc ? `<p class="desc"${t('desc')}>${txt(i.desc)}</p>` : (window.EDIT ? `<p class="desc"${t('desc')}><span class="ph">Agregar descripción</span></p>` : '')}
+    ${sizesHtml}
     ${(i.flavors && i.flavors.length) ? `<div class="flv"${t('flv')}><span class="flv-l">${esc(i.flvLabel || 'Sabores')}</span><ul>${i.flavors.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : (window.EDIT ? `<div class="flv"${t('flv')}><span class="ph">＋ Agregar sabores u opciones</span></div>` : '')}
     ${i.micro ? `<span class="micro"${t('micro')}>${esc(i.micro)}</span>` : ''}
     ${i.note ? `<p class="note"${t('note')}>${txt(i.note)}</p>` : ''}
@@ -690,29 +692,52 @@ function setupObservers(){
 
 /* ---------- Pintar todo ---------- */
 
-/* ---------- Versión impresa: hojas carta armadas por medición real del DOM ----------
-   Se parte de los productos visibles, en el orden y con la numeración (01, 02, 03…) que dejes en el panel.
-   · Cada categoría es un bloque indivisible (título + subtítulo + productos): si no cabe en lo que queda de la hoja, pasa completa a la siguiente.
-     Solo si una categoría es tan larga que no cabría ni apretando el espaciado (más de 112 % de la hoja útil) se reparte entre hojas.
-   · Dentro de cada categoría: cuadrícula de 2 columnas; la mitad exacta (Math.ceil(n/2)) va a la izquierda y el resto a la derecha.
-     Con un solo producto se centra a ancho destacado.
-   · Categorías cortas consecutivas (≤ 5 productos y poco texto) se emparejan lado a lado; la que quede sin pareja ocupa el ancho completo.
-   · Las hojas las reparte el navegador (paginate() solo arma el flujo): cada bloque tiene break-inside: avoid y el aire superior/inferior se repite en cada hoja. */
-const PRINT_SOLDOUT = 'etiqueta';      // productos agotados en papel: 'etiqueta' (salen con «Agotado») · 'normal' (salen como disponibles) · 'ocultar' (no salen)
+/* ---------- Versión impresa: 2 hojas Carta (frente y respaldo) ----------
+   · Hoja 1 (Cafetería & Dulce): encabezado + Calientes + Postres & Copas. Hoja 2 (Refrescantes, Tardeo & Antojos): encabezado de una línea
+     + Bebidas Frías + Jugos | Micheladas + franja Nevera | Snacks. Cada categoría trae su hoja en el campo «Hoja impresa» (1 o 2) del panel;
+     si está vacío se decide por el nombre (PRINT_SHEET1).
+   · Ninguna categoría se parte. Dentro de cada una: 2 columnas, la mitad exacta (Math.ceil(n/2)) a la izquierda y el resto a la derecha;
+     con un solo producto se centra. Las categorías cortas consecutivas van lado a lado; la que quede impar ocupa el ancho completo.
+   · Cada hoja es de tamaño fijo con los bloques repartidos con space-between. Se calcula (sin medir el DOM) cuánto ocupa cada hoja y,
+     si hay demasiado contenido, se reduce un poco la letra y el espaciado de esa hoja para que nunca pase a una 3.ª hoja. */
+const PRINT_SOLDOUT = 'etiqueta';      // agotados en papel: 'etiqueta' (con «Agotado») · 'normal' (como disponibles) · 'ocultar'
+const PRINT_SHEET1 = /caliente|postre|copa|helado|torta|dulce/i;   // por nombre: van en la Hoja 1 (lo demás, en la 2)
+const PRINT_STRIP = /nevera|snack/i;                               // franja discreta al pie de la Hoja 2
+const PRINT_CAP = 58.2;                // rem útiles por hoja (66 − márgenes − pie)
+const PRINT_HERO = 13.8, PRINT_MINI = 3.2, PRINT_CLOSE = 1.8;     // alto estimado del encabezado, del encabezado compacto y del mensaje final
+function pSheetOf(c){ const v = String(c.sheet || '').trim(); return v === '1' ? 1 : v === '2' ? 2 : PRINT_SHEET1.test(c.title || '') ? 1 : 2; }
 function printSections(cats){
   const out = [];
   cats.forEach(c => {
-    let items = c.items.filter(i => !i.hidden && !(PRINT_SOLDOUT === 'ocultar' && i.soldOut))
+    const items = c.items.filter(i => !i.hidden && !(PRINT_SOLDOUT === 'ocultar' && i.soldOut))
       .map(i => PRINT_SOLDOUT === 'etiqueta' ? i : Object.assign({}, i, { soldOut: false }));
-    if (!items.length) return;                                                                         // categoría vacía: no sale ni gasta número
-    out.push({ title: c.title, sub: c.sub, items });                                                   // título, subtítulo y subgrupos: exactamente los del editor
+    if (!items.length) return;                                                                         // categoría vacía: no sale
+    out.push({ title: c.title, sub: c.sub, items, sheet: pSheetOf(c), strip: PRINT_STRIP.test(c.title || '') });
   });
   return out;
 }
+const pInline = i => !!(i.variants && i.variants.length > 1 && (i.sizes || i.variants.every(v => /^\d+\s*bolas?$/i.test(String(v.n).trim()))));
 const pWeight = i => 1 + String(i.desc || '').length / 62 + (i.variants && i.variants.length > 1 ? i.variants.length * .75 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0) + (i.note ? .4 : 0) + (i.flavors && i.flavors.length ? .5 + i.flavors.join('').length / 30 : 0);
-const pCompact = s => s.items.length <= 5 && s.items.reduce((a, i) => a + pWeight(i), 0) <= 9;   // categoría corta: hasta 5 productos y poco texto (Micheladas, Nevera, Snacks…)
-/* Una categoría en papel. cols: 2 (mitad izquierda / mitad derecha) o 1 (columna única, para los pares); cont: continuación sin título */
-/* Dónde se corta la lista en 2 columnas: la mitad exacta (Math.ceil(n/2)); si hay subgrupos, el cambio de grupo más cercano a la mitad, para no repetir un encabezado en las dos columnas */
+const pCompact = s => s.items.length <= 5 && s.items.reduce((a, i) => a + pWeight(i), 0) <= 9;   // categoría corta: hasta 5 productos y poco texto
+/* Alto estimado (rem) de un producto / una columna / un bloque: sirve para ajustar la letra de la hoja sin medir el DOM */
+const pLines = (t, cpl) => t ? Math.ceil(String(t).length / cpl) : 0;
+function pItemH(i, cpl){
+  const nv = (i.variants && i.variants.length) || 0;
+  let h = 1.27;
+  if (nv && !pInline(i)) h += nv * 1.18; else if (nv) h += 1.22;
+  h += pLines(i.desc, cpl) * .92;
+  if (i.flavors && i.flavors.length) h += 1.5;
+  if (i.note) h += 1.1; if (i.pair) h += pLines(i.pair, cpl) * 1.1 + .2; if (i.micro) h += 1.1; if (i.tag) h += 1;
+  return h + .72;
+}
+const pColH = (l, cpl) => l.reduce((a, i) => a + pItemH(i, cpl), 0);
+function pSecH(s, cols){
+  const head = 2.4 + (s.sub ? 1.1 : 0) + .6;
+  if (cols === 1) return head + pColH(s.items, 58);
+  const k = pSplit(s.items);
+  return head + Math.max(pColH(s.items.slice(0, k), 58), pColH(s.items.slice(k), 58));
+}
+/* Dónde se corta la lista en 2 columnas: la mitad exacta (Math.ceil(n/2)); si hay subgrupos, el cambio de grupo más cercano a la mitad */
 function pSplit(items){
   const n = items.length, k0 = Math.ceil(n / 2);
   if (!items.some(i => i.group)) return k0;
@@ -720,51 +745,57 @@ function pSplit(items){
   for (let k = 1; k < n; k++) if ((items[k].group || '') !== (items[k - 1].group || '')) { const d = Math.abs(k - n / 2); if (d < bd) { bd = d; best = k; } }
   return bd <= 2 ? best : k0;
 }
-function pSecHTML(s, n, items, cols, cont){
+/* Una categoría en papel. cols: 2 (mitad izquierda / mitad derecha) o 1 (columna única, para los pares) */
+function pSecHTML(s, items, cols){
   const col = l => `<div class="pcol">${itemsHTML(l)}</div>`;
   const k = pSplit(items);
   const body = cols === 1 ? `<div class="pbody one">${col(items)}</div>`
     : items.length === 1 ? `<div class="pbody solo">${col(items)}</div>`
     : `<div class="pbody">${col(items.slice(0, k))}${col(items.slice(k))}</div>`;
-  const head = cont ? '' : `<div class="cat-head"><div class="cat-num">— ${String(n).padStart(2, '0')} —</div><h2 class="cat-title">${esc(s.title)}</h2>${s.sub ? `<div class="cat-sub">${esc(s.sub)}</div>` : ''}</div>`;
-  return `<section class="psec${cont ? ' cont' : ''}${pCompact(s) ? ' compact' : ''}">${head}${body}</section>`;
+  const head = `<div class="cat-head"><h2 class="cat-title">${esc(s.title)}</h2>${s.sub ? `<div class="cat-sub">${esc(s.sub)}</div>` : ''}</div>`;
+  return `<section class="psec${pCompact(s) ? ' compact' : ''}">${head}${body}</section>`;
 }
-/* Bloques: pares de compactas consecutivas, o una categoría a ancho completo (incluida la compacta que queda impar) */
+/* Bloques de una hoja: pares de categorías cortas lado a lado, o una categoría a ancho completo (también la corta que queda impar). La franja Nevera | Snacks va al final. */
 function pBlocks(secs){
+  secs = secs.filter(s => !s.strip).concat(secs.filter(s => s.strip));
   const bl = []; let i = 0;
   while (i < secs.length) {
-    if (pCompact(secs[i]) && i + 1 < secs.length && pCompact(secs[i + 1])) {
-      bl.push({ pair: true, html: `<div class="prow">${pSecHTML(secs[i], i + 1, secs[i].items, 1)}${pSecHTML(secs[i + 1], i + 2, secs[i + 1].items, 1)}</div>` }); i += 2;
-    } else { bl.push({ s: secs[i], n: i + 1, html: pSecHTML(secs[i], i + 1, secs[i].items, 2) }); i += 1; }
+    const a = secs[i], b = secs[i + 1];
+    if (b && pCompact(a) && pCompact(b) && !!a.strip === !!b.strip) {
+      bl.push({ html: `<div class="prow${a.strip ? ' strip' : ''}">${pSecHTML(a, a.items, 1)}${pSecHTML(b, b.items, 1)}</div>`, h: Math.max(pSecH(a, 1), pSecH(b, 1)) * (a.strip ? .92 : 1) }); i += 2;
+    } else { bl.push({ html: pSecHTML(a, a.items, 2), h: pSecH(a, 2) }); i += 1; }
   }
   return bl;
 }
-let PSTATE = null;
+/* Letra y espaciado de una hoja: 1 si cabe holgada; menor si el contenido estimado pasa de la hoja (nunca menos de .78) */
+function pScale(blocks, extra){
+  const est = extra + blocks.reduce((a, b) => a + b.h, 0) + Math.max(0, blocks.length - 1) * .6;
+  const cap = PRINT_CAP * .96;
+  return { est, k: est > cap ? Math.max(.78, cap / est) : 1 };
+}
 let LAST = null;   // lo último que pintó el menú digital (categorías visibles + textos): de aquí sale también el papel
 function buildPrintDoc(cats, X){
   const pd = $('pd'); if (!pd) return;
   pd.innerHTML = '';                                                   // siempre se arma desde cero
-  if (window.EDIT) { PSTATE = null; return; }
+  if (window.EDIT) return;
+  const secs = printSections(cats), s1 = pBlocks(secs.filter(s => s.sheet === 1)), s2 = pBlocks(secs.filter(s => s.sheet === 2));
   const hero = document.querySelector('.wrap > .hero').cloneNode(true);
   hero.querySelectorAll('.wm').forEach(e => e.remove()); hero.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-  const ig = $('igPrint').textContent, info = $('info').innerHTML, close = X.footerPrint || X.footerScreen || '';
-  PSTATE = {
-    blocks: pBlocks(printSections(cats)), hero: hero.outerHTML,
-    close: close ? `<p class="p-close">${esc(close)}</p>` : '',
-    foot: `<div class="p-foot">${ig ? `<div class="p-ig">${esc(ig)}</div>` : ''}<div class="info">${info}</div></div>`
+  const ig = $('igPrint').textContent, info = $('info').innerHTML, closeTxt = X.footerPrint || X.footerScreen || '';
+  const brand = ($('bName') || {}).textContent || 'Dulce & Café';
+  const next = String(X.printNext == null ? '' : X.printNext).trim();
+  const foot = hint => `<div class="p-foot">${hint ? `<div class="p-next">${esc(hint)}</div>` : ''}${ig ? `<div class="p-ig">${esc(ig)}</div>` : ''}<div class="info">${info}</div></div>`;
+  const close = closeTxt ? `<p class="p-close">✦ ${esc(closeTxt)}</p>` : '';
+  const sheet = (head, blocks, headH, closeHTML, hint) => {
+    const sc = pScale(blocks, headH + (closeHTML ? PRINT_CLOSE : 0));
+    return `<div class="pg" style="--sp:${sc.k.toFixed(3)};--fs:${sc.k.toFixed(3)}"><div class="pg-in">${head}${blocks.map(b => b.html).join('')}${closeHTML}</div>${foot(hint)}</div>`;
   };
-  paginate();
+  const mini = `<div class="hero-mini">${esc(String(brand).toUpperCase())}</div>`;
+  let h = sheet(hero.outerHTML, s1, PRINT_HERO, s2.length ? '' : close, s2.length ? next : '');
+  if (s2.length) h += sheet(mini, s2, PRINT_MINI, close, '');
+  pd.innerHTML = h;
 }
-/* Las hojas las reparte el propio navegador al imprimir (no se mide nada con JavaScript, porque en el teléfono la medición no coincide con la hoja real):
-   - Cada categoría (o par de categorías cortas) es un bloque con break-inside: avoid: si no cabe en lo que queda de la hoja, pasa entera a la siguiente.
-   - El aire de arriba y de abajo de cada hoja lo dan un <thead> y un <tfoot> vacíos, que el navegador repite en cada hoja.
-   - El pie (Instagram, dirección…) es un elemento fixed: se repite en cada hoja. */
-function paginate(){
-  const pd = $('pd'), P = PSTATE; if (!pd || !P) return;
-  pd.innerHTML = `<table class="pflow"><thead><tr><td><div class="pf-top"></div></td></tr></thead><tfoot><tr><td><div class="pf-bot"></div></td></tr></tfoot>`
-    + `<tbody><tr><td><div class="pg flow"><div class="pg-in">${P.hero}${P.blocks.map(b => `<div class="pblk">${b.html}</div>`).join('')}${P.close}</div></div></td></tr></tbody></table>${P.foot}`;
-}
-function fitPages(){ if (!window.EDIT && PSTATE) paginate(); }
+function fitPages(){}   // ya no se mide nada: el tamaño se calcula al armar las hojas (buildPrintDoc)
 let fitT; const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitPages, 120); };
 /* Antes de imprimir: se vuelve a leer la carta guardada (si hay una más nueva que lo pintado) y se arma el papel otra vez desde cero */
 function printRefresh(){
@@ -838,12 +869,10 @@ function render(raw){
       <div class="combos-grid">${combos.map(comboHTML).join('')}</div>
       ${window.EDIT ? '<button class="ed-add" type="button" data-e="add.combo">＋ Nuevo combo</button>' : ''}
     </section>` : '';
-  const numOf = {}; let nn = 0;                                   // 01, 02, 03… según el orden real (solo categorías visibles)
-  cats.forEach(c => { if (!c.hidden && c.items.some(i => !i.hidden)) numOf[c.id] = String(++nn).padStart(2, '0'); });
   $('menu').innerHTML = comboSec + cats.map((c, ix) => `
     <section class="cat${ix === 0 ? ' first' : ''}${c.hidden?' ed-hidden':''}" id="${esc(c.id)}">
       <div class="cat-head">
-        ${numOf[c.id] ? `<div class="cat-num">— ${numOf[c.id]} —</div>` : ''}
+        
         <h2 class="cat-title"${E('cat.' + c.id + '.title')}>${ph(c.title,'Título de la sección')}</h2>
         ${c.sub || window.EDIT ? `<div class="cat-sub"${E('cat.' + c.id + '.sub')}>${ph(c.sub,'Subtítulo')}</div>` : ''}
       </div>
