@@ -381,17 +381,24 @@ const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036
 const ALIAS={'jugo natural en agua':'jugo natural','jugo natural en leche':'jugo natural','jugo natural de lulo en agua':'jugo natural','copa de helado':'copa de helado personal','helado artesanal porcion':'helado artesanal','copa de helado con brownie 1 bola':'copa de helado con brownie sencilla'};
 const keyOf=i=>{const k=nrm(i.name||(i.variants[0]||{}).n);return ALIAS[k]||k};
 function cartaTip(){let d;try{d=localStorage.getItem('dc_tip_carta8')}catch(e){}return D.migr8||d?'':`<div class="tip"><span><b>Nueva organización lista:</b> carta de 2 hojas, copas condensadas, productos nuevos y Nevera con precios.</span><button class="btn" data-act="applyCarta">Aplicar</button><button class="ibtn" data-act="tipCarta" style="width:32px;height:32px" aria-label="Ocultar aviso">${ic('x')}</button></div>`}
-/* Recupera las descripciones que tenías: las toma de las categorías «Anterior ·» (ocultas) por nombre de producto */
+/* Recupera TEXTOS (descripciones y subtítulos) sin tocar precios, orden ni nada más. Fuentes: categorías «Anterior ·», historial de este dispositivo o un archivo de respaldo (.json) */
+const dKey=i=>{const vs=i.variants||[];return nrm(i.name||(vs.length?vs[vs.length-1].n:''))};   // sin nombre y con varias variantes: la descripción es de la última (p. ej. «Americano»)
+function gatherTexts(cats,old,oldSub){(cats||[]).forEach(c=>{const ck=nrm(String(c.title||'').replace(/^Anterior · /,''));if(String(c.sub||'').trim()&&!oldSub.has(ck))oldSub.set(ck,c.sub);(c.items||[]).forEach(i=>{const k=dKey(i);if(k&&String(i.desc||'').trim()&&!old.has(k))old.set(k,i.desc)})})}
+async function applyTexts(old,oldSub){
+  const items=[],subs=[];
+  D.categories.filter(c=>!c.hidden).forEach(c=>{const sb=oldSub.get(nrm(c.title));if(sb&&sb!==c.sub)subs.push([c,sb]);c.items.forEach(i=>{if(i.sizes)return;const d=old.get(dKey(i));if(d&&d!==i.desc)items.push([i,d])})});
+  if(!items.length&&!subs.length){toast('Tus textos ya coinciden con los anteriores.');return}
+  const lista=items.map(x=>x[0].name||x[0].variants.map(v=>v.n).join(' / ')).concat(subs.map(x=>'subtítulo de '+x[0].title));
+  if(!await ask('Recuperar mis textos','Se restauran '+lista.length+': '+lista.join(', ')+'. Solo cambia descripciones y subtítulos (no precios ni orden). Puedes descartar antes de guardar.','Recuperar'))return;
+  closeQE(true);items.forEach(([i,d])=>i.desc=d);subs.forEach(([c,sb])=>c.sub=sb);touch();render(true);toast(lista.length+' textos recuperados. Revisa y guarda.')}
 async function recoverDesc(){
-  const old=new Map();
-  D.categories.filter(c=>c.hidden&&/^Anterior · /.test(c.title)).forEach(c=>c.items.forEach(i=>{if(i.variants.length>1&&!i.name)return;const k=keyOf(i);if(String(i.desc||'').trim()&&!old.has(k))old.set(k,i.desc)}));
+  const old=new Map(),oldSub=new Map();
+  gatherTexts(D.categories.filter(c=>c.hidden&&/^Anterior · /.test(c.title)),old,oldSub);
   let hs=[];try{hs=JSON.parse(localStorage.getItem('dc_hist')||'[]')}catch(e){}
-  let fromHist=0;hs.filter(e=>e&&e.d&&!e.d.migr8).forEach(e=>(e.d.categories||[]).forEach(c=>(c.items||[]).forEach(i=>{const vs=i.variants||[];if(vs.length>1&&!i.name)return;const k=keyOf(Object.assign({variants:[]},i));if(String(i.desc||'').trim()&&!old.has(k)){old.set(k,i.desc);fromHist++}})));   // versiones guardadas antes de la nueva organización (la más reciente gana)
-  if(!old.size){toast('No encuentro tus textos anteriores: ni en categorías ocultas ni en el historial de este dispositivo.');return}
-  const todo=[];D.categories.filter(c=>!c.hidden).forEach(c=>c.items.forEach(i=>{if(i.sizes)return;const d=old.get(keyOf(i));if(d&&d!==i.desc)todo.push([i,d])}));
-  if(!todo.length){toast('Tus descripciones ya coinciden con las anteriores.');return}
-  if(!await ask('Recuperar mis descripciones','Se restaura el texto que tenías antes en '+todo.length+' productos: '+todo.map(x=>x[0].name).join(', ')+'. Las copas condensadas y los productos nuevos no se tocan. Puedes descartar antes de guardar.','Recuperar'))return;
-  closeQE(true);todo.forEach(([i,d])=>i.desc=d);touch();render(true);toast(todo.length+' descripciones recuperadas. Revisa y guarda.')}
+  hs.filter(e=>e&&e.d&&!e.d.migr8).forEach(e=>gatherTexts(e.d.categories,old,oldSub));   // versiones guardadas antes de la nueva organización (la más reciente gana)
+  if(!old.size&&!oldSub.size){toast('No encuentro tus textos anteriores en este dispositivo. Usa «Desde un respaldo (.json)».');return}
+  applyTexts(old,oldSub)}
+function recoverFile(f){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),cats=j.categories||(j.data&&j.data.categories);if(!cats)throw 0;const old=new Map(),oldSub=new Map();gatherTexts(cats,old,oldSub);applyTexts(old,oldSub)}catch(x){toast('Ese archivo no es un respaldo válido.')}};r.readAsText(f)}
 async function applyCarta(){
   if(!await ask('Aplicar nueva organización','Reemplaza las categorías por la carta de 2 hojas (copas condensadas, productos nuevos, Nevera con precios, Migote a 14k). Tus categorías actuales quedan ocultas al final. Se conservan lo agotado, el contacto y la apariencia. Puedes descartar antes de guardar.','Aplicar'))return;
   closeQE(true);const old={};
@@ -445,7 +452,7 @@ function vImprimir(){return `<div class="card pad"><h3 class="ct">Carta impresa<
   <div class="card pad"><h3 class="ct">Código QR del menú</h3><div id="qr" style="text-align:center;padding:10px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="qrDl">Descargar QR</button><button class="btn" data-act="copyLink">Copiar enlace del menú</button></div></div>`}
 function vAjustes(){const f=(l,p,ph)=>`<label class="f">${l}<input data-p="${p}" value="${esc(getP(p))}" placeholder="${ph||''}"></label>`,h=JSON.parse(localStorage.getItem('dc_hist')||'[]');
   return `<div class="card pad"><h3 class="ct">Negocio</h3>${f('Dirección','contact.address')}${f('Horario','contact.hours','Lun a Dom 8:00 a.m. a 9:00 p.m.')}${f('Instagram (sin @)','contact.instagram')}<div class="two">${f('Red WiFi','contact.wifiNet')}${f('Clave WiFi','contact.wifiPass')}</div></div>
-  <div class="card pad"><h3 class="ct">Nueva organización de la carta</h3><div class="act"><div><b>Aplicar nueva organización</b><p>Carta de 2 hojas (frente y respaldo), copas condensadas en 2 productos con tamaños, Migote a 14k, productos nuevos y Nevera con precios. Tus categorías actuales quedan <b>ocultas</b> al final por si quieres volver. Conserva lo agotado, tu contacto y tu apariencia.</p></div><button class="btn pri" data-act="applyCarta">Aplicar</button></div><div class="act"><div><b>Recuperar mis descripciones</b><p>Si la nueva organización cambió textos que habías escrito, los trae de vuelta desde tus categorías «Anterior ·».</p></div><button class="btn" data-act="recoverDesc">Recuperar</button></div></div>
+  <div class="card pad"><h3 class="ct">Nueva organización de la carta</h3><div class="act"><div><b>Aplicar nueva organización</b><p>Carta de 2 hojas (frente y respaldo), copas condensadas en 2 productos con tamaños, Migote a 14k, productos nuevos y Nevera con precios. Tus categorías actuales quedan <b>ocultas</b> al final por si quieres volver. Conserva lo agotado, tu contacto y tu apariencia.</p></div><button class="btn pri" data-act="applyCarta">Aplicar</button></div><div class="act"><div><b>Recuperar mis descripciones</b><p>Si la nueva organización cambió textos que habías escrito, los trae de vuelta desde tus categorías «Anterior ·».</p></div><button class="btn" data-act="recoverDesc">Recuperar</button></div><div class="act"><div><b>Desde un respaldo (.json)</b><p>Elige el archivo que exportaste (dulce-cafe-respaldo.json): solo trae descripciones y subtítulos; no cambia precios, orden ni productos.</p></div><button class="btn pri" data-act="recoverFile">Elegir archivo</button></div><input type="file" id="descF" accept=".json" hidden></div>
   <div class="card pad"><h3 class="ct">Respaldo</h3><div class="act"><div><b>Exportar</b><p>Descarga una copia de tu carta (.json).</p></div><button class="btn" data-act="export">Exportar</button></div><div class="act"><div><b>Importar</b><p>Carga una copia guardada antes.</p></div><button class="btn" data-act="import">Importar</button></div><input type="file" id="impF" accept=".json" hidden>
   ${h.length?`<p style="margin:14px 0 2px;font-weight:600">Últimos guardados</p>${h.map((x,k)=>`<div class="act"><div><b style="font-weight:500">${new Date(x.t).toLocaleString('es')}</b></div><button class="btn" data-act="restore" data-k="${k}">Restaurar</button></div>`).join('')}`:''}</div>
   <div class="card pad"><h3 class="ct" style="margin-bottom:4px">Guía rápida</h3><details><summary>Editar tocando</summary><p><b>Mantén presionado</b> un producto para pasarlo a otra sección, o una sección (Calientes, Frías…) para arrastrarla y cambiarla de lugar.</p><p>Abre <b>Vista previa</b> y toca cualquier nombre, precio, descripción o texto. Se abre un editor pegado al teclado; lo ves cambiar arriba mientras escribes. Toca <b>Listo</b> al terminar.</p></details><details><summary>Cambiar el orden</summary><p>En la lista de productos, mantén presionado ⠿ y arrastra. También puedes usar las flechas ▲ ▼ del editor rápido. Para ordenar las secciones, toca <b>Ordenar</b> junto a las categorías.</p></details><details><summary>Guardar cambios</summary><p>Nada cambia para los clientes hasta que pulses Guardar cambios (también está en la Vista previa).</p></details><details><summary>Producto agotado</summary><p>Usa el interruptor de cada producto. Se muestra como Agotado y no se borra.</p></details><details><summary>Precios con k</summary><p>Escribe solo el número: 12 se ve como 12k. Si escribes «3k» dentro de un texto, también se ve como precio.</p></details></div>
@@ -485,6 +492,7 @@ document.addEventListener('change',e=>{const t=e.target,a=t.dataset.act;
   if(t.dataset.p&&t.type==='checkbox')vib();
   if(t.dataset.p==='theme.serif'||t.dataset.p==='theme.sans')syncPv();
   if(t.id==='imgF'&&t.files[0])compress(t.files[0]);
+  if(t.id==='descF'&&t.files[0]){recoverFile(t.files[0]);t.value=''}
   if(t.id==='impF'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{D=DC.normalize(JSON.parse(r.result));touch();render();toast('Copia importada. Revisa y guarda.')}catch(x){toast('Archivo no válido')}};r.readAsText(t.files[0])}});
 function compress(f){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(1200,im.width),h=Math.round(im.height*w/im.width),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
   let k=.75,d=cv.toDataURL('image/jpeg',k);while(d.length>250000&&k>.3){k-=.1;d=cv.toDataURL('image/jpeg',k)}D.theme.image=d;$('#imgP').style.backgroundImage=`url('${d}')`;touch();toast('Foto optimizada')};im.src=r.result};r.readAsDataURL(f)}
@@ -585,6 +593,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'mic':{const ta=$('[data-qk="'+b.dataset.qk+'"]'),r=new SR();r.lang='es-CO';r.onresult=ev=>{const t=ev.results[0][0].transcript;ta.value=(ta.value+' '+t).trim();ta.dispatchEvent(new Event('input',{bubbles:true}))};r.start();break}
   case 'applyCarta':applyCarta();break;
   case 'recoverDesc':recoverDesc();break;
+  case 'recoverFile':$('#descF').click();break;
   case 'tipCarta':try{localStorage.setItem('dc_tip_carta8','1')}catch(x){}render();break;
   case 'openPv':try{localStorage.setItem('dc_tip_pv','1')}catch(x){}openSim();break;
   case 'tipPv':try{localStorage.setItem('dc_tip_pv','1')}catch(x){}render();break;

@@ -67,7 +67,7 @@
         it('Affogato',9,'El contraste perfecto: bola de helado bañada al momento con un shot intenso de espresso caliente.',{tag:'Estrella de la casa'}),
         it('Capuchino con Brownie',9,'Nuestro espresso de la casa con leche cremosa, acompañado de un brownie sabor a maní, arequipe o chocolate.'),
         it('Mocaccino',8,'Fusión irresistible de café espresso, cacao puro y leche texturizada.'),
-        it('Capuchino Clásico',7,'Equilibrio perfecto entre espresso intenso y capa de leche texturizada.',{pair:'Combínalo con maní sabor a avellana y café · 4'}),
+        it('Capuchino Clásico',7,'Equilibrio perfecto entre espresso intenso, y capa de leche texturizada.',{pair:'Combínalo con maní sabor a avellana y café · 4'}),
         it('Espresso Doble',6),
         it('Espresso Sencillo',4),
         it('Americano',4,'Extracción pura de café seleccionado en su punto exacto.'),
@@ -92,16 +92,16 @@
         it('Sodas Saborizadas',10,'Burbujas refrescantes, siropes con toques frutales ideales para compartir.'),
         it('Limonada de Cereza',10,'Cítrica, vibrante y con el dulzor justo de la cereza.'),
         it('Granizado Clásico',11,'Refrescante, y lleno de sabor para cualquier hora del día.'),
-        it('Limonada Natural',6,'Se exprime al instante y se da bien fría.'),
+        it('Limonada Natural',6,'Recién exprimida y bien fría.'),
         it('Milo Frío',9,'Batido frío y espumoso con todo el sabor clásico a milo.')
       ],2),
       cat('jugos','Jugos','','Jugos Naturales','Sabores para compartir',[
         vs([['En agua',7],['En leche',8.5]],'',{name:'Jugo Natural', flavors:['Lulo','Maracuyá','Mango','Mora','Maracumango'], flvLabel:'Sabores', note:'Pregunta por disponibilidad'})
       ],2),
-      cat('micheladas','Micheladas','','Micheladas','Escarchadas con sal y limón · Con alcohol',[
+      cat('micheladas','Micheladas','','Micheladas','Escarchadas con sal y limón',[
         it('Michelada de Club',8),
         it('Michelada de Poker',7),
-        it('Michelada de Águila Light',7.5),
+        it('Michelada de Águila Light',7.5,'Escarchadas con sal y limón.',{micro:'Con alcohol'}),
         it('Michelada de Bretaña',5),
         it('Michelada de Tamarindo',6)
       ],2),
@@ -112,9 +112,8 @@
         it('Tamarindo 350 ml',4),
         it('Agua 600 ml',2.5)
       ],2),
-      cat('snacks','Snacks','','Snacks','Los snacks crocantes ideales',[
-        it('Maní Sabor a Avellana y Café',4),
-        it('Maní Sabor a Café',4)
+      cat('snacks','Snacks','','Snacks','Para acompañarte',[
+        vs([['Maní Sabor a Avellana y Café',4],['Maní Sabor a Café',4]],'Los snacks crocantes ideales.')
       ],2)
     ]
   };
