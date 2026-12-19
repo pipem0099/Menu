@@ -67,7 +67,7 @@
         it('Affogato',9,'El contraste perfecto: bola de helado bañada al momento con un shot intenso de espresso caliente.',{tag:'Estrella de la casa'}),
         it('Capuchino con Brownie',9,'Nuestro espresso de la casa con leche cremosa, acompañado de un brownie sabor a maní, arequipe o chocolate.'),
         it('Mocaccino',8,'Fusión irresistible de café espresso, cacao puro y leche texturizada.'),
-        it('Capuchino Clásico',7,'Equilibrio perfecto entre espresso intenso, y capa de leche texturizada.',{pair:'Combínalo con maní sabor a avellana y café · 4'}),
+        it('Capuchino Clásico',7,'Equilibrio perfecto entre espresso intenso y capa de leche texturizada.',{pair:'Combínalo con maní sabor a avellana y café · 4'}),
         it('Espresso Doble',6),
         it('Espresso Sencillo',4),
         it('Americano',4,'Extracción pura de café seleccionado en su punto exacto.'),
@@ -76,13 +76,13 @@
         it('Milo con Masmelos',6,'Bebida caliente y reconfortante coronada con masmelos suaves que se derriten poco a poco.'),
         it('Chocolate Caliente',4,'Tradicional, espumoso y servido tibio para acompañar el día.'),
         it('Milo Caliente',5,'Clásico servido a la temperatura ideal.'),
-        it('Aromática',2.5,'Infusión caliente de panela con limón.')
+        it('Aromática',2.5)
       ],1),
       cat('postres','Postres','','Postres & Copas de Helado','Un dulce final, hecho en casa',[
         sz('Copa de Helado con Brownie',[['1 Bola',8],['2 Bolas',10],['3 Bolas',13]],'Nuestra receta artesanal acompañada de trozos de brownie húmedo, chantilly, salsas y toppings.',{tag:'Imperdible'}),
         sz('Copa de Helado Artesanal',[['1 Bola',5],['2 Bolas',8],['3 Bolas',10]],'Helado cremoso hecho en casa servido con crema chantilly, salsas de la casa y toppings.'),
         it('Helado Artesanal',3,'Cremoso y hecho en casa.'),
-        it('Fresas con Crema',15,'Fresas frescas con crema, chantilly y galleta Oreo.'),
+        it('Fresas con Crema',15),
         it('Tortas',7.5)
       ],1),
       /* HOJA 2 · Refrescantes, Tardeo & Antojos */
