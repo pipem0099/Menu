@@ -89,7 +89,7 @@ Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendie
 - Un producto sin precio sale sin línea punteada.
 
 ## Aplicar la nueva organización
-Panel → Ajustes → **Nueva organización de la carta → Aplicar**. Reemplaza tus categorías por las de la carta de 2 hojas (Migote a 14k, productos nuevos: Fresas con Crema, Aromática y Michelada de Bretaña, Nevera con precios). **Tus categorías actuales no se borran: quedan ocultas al final** (con el prefijo «Anterior ·»). Nada se publica hasta que guardes, y puedes descartar antes. Revisa Aromática y Fresas con Crema: sus descripciones las escribí yo.
+Panel → Ajustes → **Nueva organización de la carta → Aplicar**. Reemplaza tus categorías por las de la carta de 2 hojas (Migote a 14k, productos nuevos: Fresas con Crema, Aromática y Michelada de Bretaña, Nevera con precios). **Tus categorías actuales no se borran: todas quedan ocultas al final** (con el prefijo «Anterior ·»). Con el botón **Recuperar mis descripciones** puedes traer de vuelta tus textos desde ahí o desde el historial de ese dispositivo. Nada se publica hasta que guardes, y puedes descartar antes. Revisa Aromática y Fresas con Crema: sus descripciones las escribí yo.
 
 ## Foto de fondo
 Se guarda dentro de la carta (máx. ≈ 250 KB, se comprime sola). Si la carta pesara demasiado para Firebase (1 MB), el panel avisa y no guarda hasta que cambies o quites la foto. El historial local no guarda la foto.

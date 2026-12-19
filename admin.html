@@ -385,7 +385,9 @@ function cartaTip(){let d;try{d=localStorage.getItem('dc_tip_carta8')}catch(e){}
 async function recoverDesc(){
   const old=new Map();
   D.categories.filter(c=>c.hidden&&/^Anterior · /.test(c.title)).forEach(c=>c.items.forEach(i=>{if(i.variants.length>1&&!i.name)return;const k=keyOf(i);if(String(i.desc||'').trim()&&!old.has(k))old.set(k,i.desc)}));
-  if(!old.size){toast('No encuentro tus categorías anteriores (las que quedaron ocultas).');return}
+  let hs=[];try{hs=JSON.parse(localStorage.getItem('dc_hist')||'[]')}catch(e){}
+  let fromHist=0;hs.filter(e=>e&&e.d&&!e.d.migr8).forEach(e=>(e.d.categories||[]).forEach(c=>(c.items||[]).forEach(i=>{const vs=i.variants||[];if(vs.length>1&&!i.name)return;const k=keyOf(Object.assign({variants:[]},i));if(String(i.desc||'').trim()&&!old.has(k)){old.set(k,i.desc);fromHist++}})));   // versiones guardadas antes de la nueva organización (la más reciente gana)
+  if(!old.size){toast('No encuentro tus textos anteriores: ni en categorías ocultas ni en el historial de este dispositivo.');return}
   const todo=[];D.categories.filter(c=>!c.hidden).forEach(c=>c.items.forEach(i=>{if(i.sizes)return;const d=old.get(keyOf(i));if(d&&d!==i.desc)todo.push([i,d])}));
   if(!todo.length){toast('Tus descripciones ya coinciden con las anteriores.');return}
   if(!await ask('Recuperar mis descripciones','Se restaura el texto que tenías antes en '+todo.length+' productos: '+todo.map(x=>x[0].name).join(', ')+'. Las copas condensadas y los productos nuevos no se tocan. Puedes descartar antes de guardar.','Recuperar'))return;
@@ -396,7 +398,7 @@ async function applyCarta(){
   D.categories.forEach(c=>c.items.forEach(i=>{const k=keyOf(i),f=old[k];old[k]=f?{soldOut:f.soldOut&&i.soldOut,soldOutAt:Math.max(f.soldOutAt||0,i.soldOutAt||0),hidden:f.hidden&&i.hidden}:{soldOut:!!i.soldOut,soldOutAt:i.soldOutAt||0,hidden:!!i.hidden}}));
   const fresh=clone(window.DEFAULT_MENU.categories),ids=new Set(fresh.map(c=>c.id));
   fresh.forEach(c=>{const oc=D.categories.find(x=>x.id===c.id);if(oc)c.hidden=!!oc.hidden;c.items.forEach(i=>{i.id=uid();const f=old[keyOf(i)];if(f){i.soldOut=f.soldOut;i.soldOutAt=f.soldOut?f.soldOutAt:0;i.hidden=f.hidden}})});
-  const prev=D.categories.filter(c=>!ids.has(c.id)).map(c=>Object.assign(c,{hidden:true,title:/^Anterior · /.test(c.title)?c.title:'Anterior · '+c.title}));   // las de antes quedan ocultas (no salen en el menú ni en papel)
+  const prev=D.categories.map(c=>Object.assign(c,{id:ids.has(c.id)?'ant_'+c.id:c.id,hidden:true,title:/^Anterior · /.test(c.title)?c.title:'Anterior · '+c.title}));   // TODAS las de antes quedan guardadas y ocultas (no salen en el menú ni en papel)
   D.categories=fresh.concat(prev);D.migr7=true;D.migr8=true;cat=fresh[0].id;touch();render(true);toast('Nueva organización aplicada. Revisa y guarda.')}
 function rowH(i,drag){const hv=i.variants.length,t='item.'+i.id,nm=hv?(i.name||i.variants.map(v=>v.n).filter(Boolean).join(' / ')):i.name,
   pr=hv?`${hv>1?'desde ':''}${kh(Math.min(...i.variants.map(v=>num(v.p)||0)))}`:kh(i.price);
