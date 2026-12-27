@@ -283,8 +283,8 @@ html:not(.simprint)[data-anim].js .reveal.in{opacity:1;transform:none}
 .flv ul{list-style:none;margin:0;padding:0;display:contents}
 .flv li{font:500 .76rem/1.2 var(--sans);color:var(--ink);padding:4px 11px;border-radius:999px;border:1px solid var(--line-strong);background:color-mix(in srgb,var(--ink) 4%,transparent)}
 #pd .flv{margin-top:.15rem;gap:.12rem .25rem}
-#pd .flv-l{font-size:calc(.46rem*var(--fs));letter-spacing:.12em}
-#pd .flv li{font-size:calc(.54rem*var(--fs));padding:.06rem .38rem;border-width:.04rem;background:none}
+#pd .flv-l{font-size:calc(.52rem*var(--fs));letter-spacing:.12em}
+#pd .flv li{font-size:calc(.6rem*var(--fs));padding:.06rem .38rem;border-width:.04rem;background:none}
 /* ---------- Bienvenida (splash) ---------- */
 #splash{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;z-index:9999;background:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)}
 #splash[hidden]{display:none}
@@ -334,15 +334,15 @@ body{font-size:.75rem;line-height:1.38}
 .wm-page{position:fixed;top:0;left:0;width:100vw;height:calc(100vw * 11 / 8.5);opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center;z-index:0}
 #pd,html.simprint #pd{display:block!important;position:relative;z-index:1}
 /* Hoja */
-.pg{--sp:1;--fs:1;position:relative;display:flex;flex-direction:column;width:51rem;min-height:65.9rem;padding:2.4rem 3.3rem 5.3rem;break-after:page;page-break-after:always;overflow:visible}
+.pg{--sp:1;--fs:1;position:relative;display:flex;flex-direction:column;width:51rem;min-height:65.9rem;padding:2.2rem 3rem 4.9rem;break-after:page;page-break-after:always;overflow:visible}
 .pg:last-child{break-after:auto;page-break-after:auto}
 .pg-in{display:flex;flex-direction:column;justify-content:space-between;gap:calc(.6rem*var(--sp));flex:1 1 auto}
 .pg-in > *{flex:none}
 .pg .hero{padding:.15rem 0 calc(.7rem*var(--sp));margin:0;border-bottom:.0667rem solid var(--ink);overflow:visible}
-.emblem{width:7.2rem;max-width:none;margin:.3rem auto .7rem;border-width:.1333rem;outline-offset:.25rem}
-.brand-name{font-size:2rem;margin:0}
+.emblem{width:5.6rem;max-width:none;margin:.2rem auto .5rem;border-width:.1333rem;outline-offset:.25rem}
+.brand-name{font-size:1.85rem;margin:0}
 .brand-sub{font-size:.55rem;margin-bottom:.4rem;max-width:none}
-.orn{margin-bottom:.4rem;max-width:12rem}
+.orn{margin-bottom:.3rem;max-width:12rem}
 .tagline{font-size:.8rem;max-width:none}
 /* Categoría: nunca se parte entre hojas */
 .psec{break-inside:avoid;page-break-inside:avoid;margin:0}
@@ -356,7 +356,7 @@ body{font-size:.75rem;line-height:1.38}
 .psec .cat-head{margin:0 0 calc(.45rem*var(--sp));break-after:avoid;page-break-after:avoid;break-inside:avoid}
 .psec .cat-num{font-size:.5rem}
 .psec .cat-title{font-size:calc(1.15rem*var(--fs));margin:.15rem 0;border-bottom:.0667rem solid var(--ink);padding-bottom:.25rem}
-.psec .cat-sub{font-size:calc(.66rem*var(--fs))}
+.psec .cat-sub{font-size:calc(.72rem*var(--fs))}
 .pbody{display:grid;grid-template-columns:1fr 1fr;column-gap:1.75rem;align-items:start}
 .pbody.one{grid-template-columns:minmax(0,1fr)}
 .pbody.solo{grid-template-columns:minmax(0,21rem);justify-content:center}   /* un solo producto: centrado y a ancho destacado */
@@ -365,7 +365,7 @@ body{font-size:.75rem;line-height:1.38}
 .pcol{min-width:0}
 .pcol + .pcol{border-left:.05rem solid var(--line-strong);margin-left:-.875rem;padding-left:.875rem}
 /* Productos: nunca se parten */
-#pd .item,#pd .item.has-tag{background:none;border:0;border-bottom:.04rem dotted var(--line-strong);border-radius:0;box-shadow:none;opacity:1;padding:0 0 calc(.4rem*var(--sp));margin:0 0 calc(.4rem*var(--sp));break-inside:avoid;page-break-inside:avoid}
+#pd .item,#pd .item.has-tag{background:none;border:0;border-bottom:.04rem dotted var(--line-strong);border-radius:0;box-shadow:none;opacity:1;padding:0 0 calc(.3rem*var(--sp));margin:0 0 calc(.3rem*var(--sp));break-inside:avoid;page-break-inside:avoid}
 #pd .row + .row{margin-top:calc(.22rem*var(--sp))}
 #pd .item.has-vars{padding-top:calc(.2rem*var(--sp))}
 #pd .row-title + .row{margin-top:.2rem}
@@ -373,24 +373,24 @@ body{font-size:.75rem;line-height:1.38}
 #pd .price{font-size:calc(.98rem*var(--fs));color:#7A3E0B!important;font-weight:800}
 html:not([data-printk="1"]) .k{display:none}   /* con «k» o sin «k»: se cambia en el panel → Imprimir */
 #pd .price .k{font-weight:800;font-size:.72em;margin-left:.04em;color:inherit}
-#pd .desc{font-size:calc(.65rem*var(--fs));margin-top:.12rem;line-height:1.36}
-#pd .note{font-size:calc(.6rem*var(--fs));margin-top:.1rem}
-#pd .micro{font-size:.48rem;margin-top:.15rem;padding:.08rem .5rem}
-#pd .tag{position:static;display:inline-block;margin-bottom:.15rem;box-shadow:none;font-size:.48rem;padding:.12rem .5rem}
+#pd .desc{font-size:calc(.65rem*var(--fs));margin-top:.12rem;line-height:1.34}
+#pd .note{font-size:calc(.66rem*var(--fs));margin-top:.1rem}
+#pd .micro{font-size:.56rem;margin-top:.15rem;padding:.08rem .5rem}
+#pd .tag{position:static;display:inline-block;margin-bottom:.15rem;box-shadow:none;font-size:.56rem;padding:.12rem .5rem}
 #pd .tag::after{display:none}
-#pd .subgroup{margin:calc(.15rem*var(--sp)) 0 calc(.35rem*var(--sp));font-size:.5rem;gap:.5rem;break-after:avoid}
-#pd .pair{display:block;font:italic 500 calc(.62rem*var(--fs))/1.4 var(--serif);color:var(--honey);margin-top:.2rem;background:none;border:0;padding:0}
-#pd .sizes{font-size:calc(.64rem*var(--fs));gap:.1rem .55rem;margin-top:.2rem}
+#pd .subgroup{margin:calc(.15rem*var(--sp)) 0 calc(.35rem*var(--sp));font-size:.58rem;gap:.5rem;break-after:avoid}
+#pd .pair{display:block;font:italic 500 calc(.68rem*var(--fs))/1.4 var(--serif);color:var(--honey);margin-top:.2rem;background:none;border:0;padding:0}
+#pd .sizes{font-size:calc(.7rem*var(--fs));gap:.1rem .55rem;margin-top:.2rem}
 /* Cierre + pie editable (se copian de los textos que editas en el panel) */
-.p-close{margin:0;text-align:center;font:italic 400 .72rem var(--serif);color:var(--soft);break-inside:avoid}
-.p-foot{position:absolute;left:0;right:0;bottom:2rem;text-align:center}
-.p-next{font:italic 500 .62rem var(--serif);color:var(--honey);margin:0 0 .25rem}
+.p-close{margin:0;text-align:center;font:italic 400 .8rem var(--serif);color:var(--soft);break-inside:avoid}
+.p-foot{position:absolute;left:0;right:0;bottom:1.7rem;text-align:center}
+.p-next{font:italic 500 .72rem var(--serif);color:var(--honey);margin:0 0 .25rem}
 .hero-mini{text-align:center;font:700 1.05rem var(--serif);letter-spacing:.34em;color:var(--ink);padding:.15rem 0 calc(.65rem*var(--sp));border-bottom:.0667rem solid var(--ink)}
-#pd .prow.strip .cat-title{font-size:calc(.95rem*var(--fs))}
-#pd .prow.strip .name{font-size:calc(.76rem*var(--fs))}
-#pd .prow.strip .price{font-size:calc(.88rem*var(--fs))}
-#pd .prow.strip .item{margin-bottom:0}.p-ig{font:600 .7rem var(--sans);margin:0 0 .2rem}
-.p-foot .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.15rem 1.4rem;font-size:.64rem}
+#pd .prow.strip .cat-title{font-size:calc(1rem*var(--fs))}
+#pd .prow.strip .name{font-size:calc(.8rem*var(--fs))}
+#pd .prow.strip .price{font-size:calc(.92rem*var(--fs))}
+#pd .prow.strip .item{margin-bottom:0}.p-ig{font:600 .78rem var(--sans);margin:0 0 .2rem}
+.p-foot .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.15rem 1.4rem;font-size:.72rem}
 </style>
 <style>
 @media screen{#pd{display:none}}
@@ -703,8 +703,9 @@ function setupObservers(){
 const PRINT_SOLDOUT = 'etiqueta';      // agotados en papel: 'etiqueta' (con «Agotado») · 'normal' (como disponibles) · 'ocultar'
 const PRINT_SHEET1 = /caliente|postre|copa|helado|torta|dulce/i;   // por nombre: van en la Hoja 1 (lo demás, en la 2)
 const PRINT_STRIP = /nevera|snack/i;                               // franja discreta al pie de la Hoja 2
-const PRINT_CAP = 58.2;                // rem útiles por hoja (66 − márgenes − pie)
-const PRINT_HERO = 13.8, PRINT_MINI = 3.2, PRINT_CLOSE = 1.8;     // alto estimado del encabezado, del encabezado compacto y del mensaje final
+const PRINT_TYPE = 1.12;               // tamaño de letra al que se aspira (1 = el de antes). Baja solo si el contenido no cabe en la hoja
+const PRINT_CAP = 58.8;                // rem útiles por hoja (66 − márgenes − pie)
+const PRINT_HERO = 10.4, PRINT_MINI = 3.2, PRINT_CLOSE = 1.9;     // alto estimado del encabezado, del encabezado compacto y del mensaje final
 function pSheetOf(c){ const v = String(c.sheet || '').trim(); return v === '1' ? 1 : v === '2' ? 2 : PRINT_SHEET1.test(c.title || '') ? 1 : 2; }
 function printSections(cats){
   const out = [];
@@ -719,23 +720,23 @@ function printSections(cats){
 const pInline = i => !!(i.variants && i.variants.length > 1 && (i.sizes || i.variants.every(v => /^\d+\s*bolas?$/i.test(String(v.n).trim()))));
 const pWeight = i => 1 + String(i.desc || '').length / 62 + (i.variants && i.variants.length > 1 ? i.variants.length * .75 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0) + (i.note ? .4 : 0) + (i.flavors && i.flavors.length ? .5 + i.flavors.join('').length / 30 : 0);
 const pCompact = s => s.items.length <= 5 && s.items.reduce((a, i) => a + pWeight(i), 0) <= 9;   // categoría corta: hasta 5 productos y poco texto
-/* Alto estimado (rem) de un producto / una columna / un bloque: sirve para ajustar la letra de la hoja sin medir el DOM */
+/* Alto estimado (rem) de un producto / una columna / un bloque con letra F (1 = tamaño base): sirve para elegir la letra de la hoja sin medir el DOM */
 const pLines = (t, cpl) => t ? Math.ceil(String(t).length / cpl) : 0;
-function pItemH(i, cpl){
-  const nv = (i.variants && i.variants.length) || 0;
+function pItemH(i, F){
+  const cpl = 58 / F, nv = (i.variants && i.variants.length) || 0;
   let h = 1.27;
   if (nv && !pInline(i)) h += nv * 1.18; else if (nv) h += 1.22;
   h += pLines(i.desc, cpl) * .92;
   if (i.flavors && i.flavors.length) h += 1.5;
   if (i.note) h += 1.1; if (i.pair) h += pLines(i.pair, cpl) * 1.1 + .2; if (i.micro) h += 1.1; if (i.tag) h += 1;
-  return h + .72;
+  return h * F + .56;
 }
-const pColH = (l, cpl) => l.reduce((a, i) => a + pItemH(i, cpl), 0);
-function pSecH(s, cols){
-  const head = 2.4 + (s.sub ? 1.1 : 0) + .6;
-  if (cols === 1) return head + pColH(s.items, 58);
+const pColH = (l, F) => l.reduce((a, i) => a + pItemH(i, F), 0);
+function pSecH(s, cols, F){
+  const head = (2.4 + (s.sub ? 1.1 : 0)) * F + .6;
+  if (cols === 1) return head + pColH(s.items, F);
   const k = pSplit(s.items);
-  return head + Math.max(pColH(s.items.slice(0, k), 58), pColH(s.items.slice(k), 58));
+  return head + Math.max(pColH(s.items.slice(0, k), F), pColH(s.items.slice(k), F));
 }
 /* Dónde se corta la lista en 2 columnas: la mitad exacta (Math.ceil(n/2)); si hay subgrupos, el cambio de grupo más cercano a la mitad */
 function pSplit(items){
@@ -762,16 +763,19 @@ function pBlocks(secs){
   while (i < secs.length) {
     const a = secs[i], b = secs[i + 1];
     if (b && pCompact(a) && pCompact(b) && !!a.strip === !!b.strip) {
-      bl.push({ html: `<div class="prow${a.strip ? ' strip' : ''}">${pSecHTML(a, a.items, 1)}${pSecHTML(b, b.items, 1)}</div>`, h: Math.max(pSecH(a, 1), pSecH(b, 1)) * (a.strip ? .92 : 1) }); i += 2;
-    } else { bl.push({ html: pSecHTML(a, a.items, 2), h: pSecH(a, 2) }); i += 1; }
+      bl.push({ html: `<div class="prow${a.strip ? ' strip' : ''}">${pSecHTML(a, a.items, 1)}${pSecHTML(b, b.items, 1)}</div>`, h: F => Math.max(pSecH(a, 1, F), pSecH(b, 1, F)) * (a.strip ? .92 : 1) }); i += 2;
+    } else { bl.push({ html: pSecHTML(a, a.items, 2), h: F => pSecH(a, 2, F) }); i += 1; }
   }
   return bl;
 }
-/* Letra y espaciado de una hoja: 1 si cabe holgada; menor si el contenido estimado pasa de la hoja (nunca menos de .78) */
-function pScale(blocks, extra){
-  const est = extra + blocks.reduce((a, b) => a + b.h, 0) + Math.max(0, blocks.length - 1) * .6;
+/* Tamaño de letra de una hoja: el mayor (hasta PRINT_TYPE) con el que el contenido estimado cabe; nunca menos de .78 */
+function pFit(blocks, fixed){
   const cap = PRINT_CAP * .96;
-  return { est, k: est > cap ? Math.max(.78, cap / est) : 1 };
+  for (let F = PRINT_TYPE; F >= .78; F -= .01) {
+    const est = fixed + blocks.reduce((a, b) => a + b.h(F), 0) + Math.max(0, blocks.length - 1) * .6 * Math.min(1, F);
+    if (est <= cap) return { F, est };
+  }
+  return { F: .78, est: 0 };
 }
 let LAST = null;   // lo último que pintó el menú digital (categorías visibles + textos): de aquí sale también el papel
 function buildPrintDoc(cats, X){
@@ -787,8 +791,8 @@ function buildPrintDoc(cats, X){
   const foot = hint => `<div class="p-foot">${hint ? `<div class="p-next">${esc(hint)}</div>` : ''}${ig ? `<div class="p-ig">${esc(ig)}</div>` : ''}<div class="info">${info}</div></div>`;
   const close = closeTxt ? `<p class="p-close">✦ ${esc(closeTxt)}</p>` : '';
   const sheet = (head, blocks, headH, closeHTML, hint) => {
-    const sc = pScale(blocks, headH + (closeHTML ? PRINT_CLOSE : 0));
-    return `<div class="pg" style="--sp:${sc.k.toFixed(3)};--fs:${sc.k.toFixed(3)}"><div class="pg-in">${head}${blocks.map(b => b.html).join('')}${closeHTML}</div>${foot(hint)}</div>`;
+    const F = pFit(blocks, headH + (closeHTML ? PRINT_CLOSE : 0)).F;
+    return `<div class="pg" style="--sp:${Math.min(1, F).toFixed(3)};--fs:${F.toFixed(3)}"><div class="pg-in">${head}${blocks.map(b => b.html).join('')}${closeHTML}</div>${foot(hint)}</div>`;
   };
   const mini = `<div class="hero-mini">${esc(String(brand).toUpperCase())}</div>`;
   let h = sheet(hero.outerHTML, s1, PRINT_HERO, s2.length ? '' : close, s2.length ? next : '');
