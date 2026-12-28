@@ -88,6 +88,13 @@ Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendie
 - El pie (Instagram, dirección, horario, WiFi) y la frase de cierre se copian de lo que editas en el panel.
 - Un producto sin precio sale sin línea punteada.
 
+## Reglas de la carta impresa (producto por producto)
+- **Disponibilidad:** en papel **no salen** los productos ocultos o agotados, las **presentaciones** marcadas «Agotada» ni los **sabores** desactivados (se activan y desactivan tocándolos en el editor del producto → Sabores). El menú digital oculta presentaciones y sabores inactivos, y muestra «Agotado» en los productos agotados. `PRINT_SOLDOUT` en index.html cambia lo del papel.
+- **Precios:** siempre con «k» y sin ceros sobrantes (8000 → 8k, 7500 → 7.5k, 8.0 → 8k). Van alineados a la derecha, en negrita, con puntos guía; las presentaciones van en lista vertical, nunca dentro de un párrafo.
+- **Listas con títulos automáticos:** presentaciones + sabores → «1. ELIGE EL TAMAÑO:» y «2. ELIGE TUS SABORES:» (el título se cambia en el producto, p. ej. «Elige la base» / «Elige la fruta» en el Jugo Natural); precio único + sabores → «ELIGE 1 SABOR:».
+- **Alcohol:** en cada producto, «Alcohol» → Con alcohol / Sin alcohol, y se muestra una etiqueta junto al nombre (texto editable: «Con cerveza»).
+- **Impresión para imprenta:** el marco decorativo queda a 12 mm del borde (`PRINT_SAFE_MM`), el fondo llega a sangre, colores exactos, grises de descripciones y puntos guía más oscuros, y exactamente 2 hojas.
+
 ## Aplicar la nueva organización
 Panel → Ajustes → **Nueva organización de la carta → Aplicar**. Reemplaza tus categorías por las de la carta de 2 hojas (Migote a 14k, productos nuevos: Fresas con Crema, Aromática y Michelada de Bretaña, Nevera con precios). **Tus categorías actuales no se borran: todas quedan ocultas al final** (con el prefijo «Anterior ·»). Con el botón **Recuperar mis descripciones** puedes traer de vuelta tus textos desde ahí o desde el historial de ese dispositivo, y con **Desde un respaldo (.json)** desde el archivo que exportaste (solo cambia descripciones y subtítulos; no toca precios, orden ni productos). Nada se publica hasta que guardes, y puedes descartar antes. Revisa Aromática y Fresas con Crema: sus descripciones las escribí yo.
 

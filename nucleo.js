@@ -39,7 +39,7 @@ window.DC = (function () {
       out.categories = (d.categories || base.categories).map(c => Object.assign(
         { id: uid(), icon: '', nav: '', num: '', title: '', sub: '', hidden: false, items: [] }, c,
         { items: (c.items || []).map(i => Object.assign(
-          { id: uid(), name: '', price: '', variants: [], desc: '', note: '', micro: '', pair: '', flavors: [], flvLabel: '', tag: '', group: '', soldOut: false, hidden: false }, i,
+          { id: uid(), name: '', price: '', variants: [], desc: '', note: '', micro: '', pair: '', flavors: [], flvLabel: '', varLabel: '', flvOff: [], alcohol: '', alcoholTxt: '', tag: '', group: '', soldOut: false, hidden: false }, i,
           { variants: i.variants || [] })) }));
       out.combos.items = (out.combos.items || []).map(x => Object.assign({ id: uid(), pill: '', title: '', desc: '', was: '', now: '', save: '', hidden: false }, x));
       return out;

@@ -96,14 +96,14 @@
         it('Milo Frío',9,'Batido frío y espumoso con todo el sabor clásico a milo.')
       ],2),
       cat('jugos','Jugos','','Jugos Naturales','Sabores para compartir',[
-        vs([['En agua',7],['En leche',8.5]],'',{name:'Jugo Natural', flavors:['Lulo','Maracuyá','Mango','Mora','Maracumango'], flvLabel:'Sabores', note:'Pregunta por disponibilidad'})
+        vs([['En agua',7],['En leche',8.5]],'',{name:'Jugo Natural', varLabel:'Elige la base', flavors:['Lulo','Maracuyá','Mango','Mora','Maracumango'], flvLabel:'Elige la fruta', note:'Pregunta por disponibilidad'})
       ],2),
       cat('micheladas','Micheladas','','Micheladas','Escarchadas con sal y limón',[
-        it('Michelada de Club',8),
-        it('Michelada de Poker',7),
-        it('Michelada de Águila Light',7.5,'Escarchadas con sal y limón.',{micro:'Con alcohol'}),
-        it('Michelada de Bretaña',5),
-        it('Michelada de Tamarindo',6)
+        it('Michelada de Club',8,'',{alcohol:'con',alcoholTxt:'Con cerveza'}),
+        it('Michelada de Poker',7,'',{alcohol:'con',alcoholTxt:'Con cerveza'}),
+        it('Michelada de Águila Light',7.5,'Escarchadas con sal y limón.',{alcohol:'con',alcoholTxt:'Con cerveza'}),
+        it('Michelada de Bretaña',5,'',{alcohol:'sin',alcoholTxt:'Sin alcohol'}),
+        it('Michelada de Tamarindo',6,'',{alcohol:'sin',alcoholTxt:'Sin alcohol'})
       ],2),
       cat('nevera','Nevera','','Nevera','',[
         it('Coca-Cola 400 ml',4),

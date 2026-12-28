@@ -279,7 +279,11 @@ html:not(.simprint)[data-anim].js .reveal.in{opacity:1;transform:none}
 
 /* ---------- Sabores / opciones del producto ---------- */
 .flv{margin-top:11px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px}
-.flv-l{font:700 .6rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-right:2px}
+.flv-l{font:700 .6rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-right:2px;flex:0 0 100%}
+.vlab{display:block;margin:.5rem 0 .1rem}
+.flv li.off{opacity:.4;text-decoration:line-through}
+.alc{align-self:center;white-space:nowrap;font:700 .54rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8A4B16;border:1px solid currentColor;border-radius:999px;padding:.1rem .5rem;margin-left:.45rem}
+.alc.sin{color:#2F6A3A}
 .flv ul{list-style:none;margin:0;padding:0;display:contents}
 .flv li{font:500 .76rem/1.2 var(--sans);color:var(--ink);padding:4px 11px;border-radius:999px;border:1px solid var(--line-strong);background:color-mix(in srgb,var(--ink) 4%,transparent)}
 #pd .flv{margin-top:.15rem;gap:.12rem .25rem}
@@ -322,6 +326,7 @@ html.splash-on,html.splash-on body{overflow:hidden}
   }
 
 html{font-size:calc(100vw / 51)}
+:root{--safe:2.835rem}
 html,body{margin:0!important;padding:0!important;width:100%;background:var(--paper)!important;overflow-x:hidden}
 body{font-size:.75rem;line-height:1.38}
 .wrap,.print-btn,nav.cats,.tbtn,.totop,.toast,.ig,.no-print,#upsell,#combos{display:none!important}
@@ -329,12 +334,12 @@ body{font-size:.75rem;line-height:1.38}
 .only-print{display:inline!important}
 .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
 /* Un solo fondo y un solo marco por hoja (position:fixed se repite en cada página) */
-.print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:0;left:0;width:100vw;height:calc(100vw * 11 / 8.5);border:.2rem solid var(--ink);box-shadow:none;border-radius:0}
+.print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:var(--safe);left:var(--safe);width:calc(51rem - 2 * var(--safe));height:calc(66rem - 2 * var(--safe));border:.2rem solid var(--ink);box-shadow:none;border-radius:0}   /* marco a 12 mm del borde: la guillotina no lo toca; el fondo sí llega a sangre */
 .print-frame::after{content:"";position:absolute;inset:.375rem;border:.0667rem solid var(--ink)}
 .wm-page{position:fixed;top:0;left:0;width:100vw;height:calc(100vw * 11 / 8.5);opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center;z-index:0}
 #pd,html.simprint #pd{display:block!important;position:relative;z-index:1}
 /* Hoja */
-.pg{--sp:1;--fs:1;position:relative;display:flex;flex-direction:column;width:51rem;min-height:65.9rem;padding:2.2rem 3rem 4.9rem;break-after:page;page-break-after:always;overflow:visible}
+.pg{--sp:1;--fs:1;position:relative;display:flex;flex-direction:column;width:51rem;min-height:65.9rem;padding:calc(var(--safe) + 1.4rem) calc(var(--safe) + 1.3rem) calc(var(--safe) + 3.7rem);break-after:page;page-break-after:always;overflow:visible}
 .pg:last-child{break-after:auto;page-break-after:auto}
 .pg-in{display:flex;flex-direction:column;justify-content:space-between;gap:calc(.6rem*var(--sp));flex:1 1 auto}
 .pg-in > *{flex:none}
@@ -383,13 +388,25 @@ html:not([data-printk="1"]) .k{display:none}   /* con «k» o sin «k»: se camb
 #pd .sizes{font-size:calc(.7rem*var(--fs));gap:.1rem .55rem;margin-top:.2rem}
 /* Cierre + pie editable (se copian de los textos que editas en el panel) */
 .p-close{margin:0;text-align:center;font:italic 400 .8rem var(--serif);color:var(--soft);break-inside:avoid}
-.p-foot{position:absolute;left:0;right:0;bottom:1.7rem;text-align:center}
+.p-foot{position:absolute;left:0;right:0;bottom:calc(var(--safe) + 1.1rem);text-align:center}
+.p-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.1rem .5rem}
+.p-line .p-ig{margin:0}
+.p-line .p-ig::after{content:"·";margin-left:.5rem;color:var(--line-strong)}
 .p-next{font:italic 500 .72rem var(--serif);color:var(--honey);margin:0 0 .25rem}
 .hero-mini{text-align:center;font:700 1.05rem var(--serif);letter-spacing:.34em;color:var(--ink);padding:.15rem 0 calc(.65rem*var(--sp));border-bottom:.0667rem solid var(--ink)}
 #pd .prow.strip .cat-title{font-size:calc(1rem*var(--fs))}
 #pd .prow.strip .name{font-size:calc(.8rem*var(--fs))}
 #pd .prow.strip .price{font-size:calc(.92rem*var(--fs))}
-#pd .prow.strip .item{margin-bottom:0}.p-ig{font:600 .78rem var(--sans);margin:0 0 .2rem}
+#pd .prow.strip .item{margin-bottom:0}
+#pd .alc{font-size:calc(.5rem*var(--fs));border-width:.04rem;padding:.05rem .36rem;margin-left:.3rem}
+#pd .tag:empty,#pd .micro:empty{display:none}
+#pd .cat-head{text-align:center}
+#pd .cat-head::before{display:none}
+/* Contraste para lámina mate: grises de descripciones, puntos guía y cápsulas ≈ 15 % más oscuros */
+#pd{--soft:#524337;--faint:rgba(59,38,24,.66);--line-strong:rgba(59,38,24,.56)}
+#pd .desc,#pd .note,#pd .cat-sub{color:#524337}
+#pd .flv li{color:#2b1c10;border-color:rgba(59,38,24,.62)}
+#pd .flv-l{color:#8A4B16}.p-ig{font:600 .78rem var(--sans);margin:0 0 .2rem}
 .p-foot .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.15rem 1.4rem;font-size:.72rem}
 </style>
 <style>
@@ -472,36 +489,50 @@ const fmt = n => String(Math.round(n * 100) / 100);
 function money(p){
   const s = String(p == null ? '' : p).trim().replace(/\s*k$/i,'').replace(',','.');
   if (s === '') return '';
-  return /^\d+(\.\d+)?$/.test(s) ? esc(s) + KS() : esc(String(p));
+  if (!/^\d+(\.\d+)?$/.test(s)) return esc(String(p));
+  let n = parseFloat(s); if (n >= 1000) n = n / 1000;                   // 8000 → 8k · 7500 → 7.5k
+  return esc(String(Math.round(n * 100) / 100)) + KS();               // sin «.0» sobrantes
 }
 
 /* ---------- Piezas del menú ---------- */
-const row = (n,p,sold,en,ep) => `<div class="row"><span class="name"${E(en)}>${ph(n,'Sin nombre')}</span>${(!window.EDIT && !sold && !money(p)) ? '' : '<span class="leader"></span>'}${
+const row = (n,p,sold,en,ep,extra) => `<div class="row"><span class="name"${E(en)}>${ph(n,'Sin nombre')}</span>${extra || ''}${(!window.EDIT && !sold && !money(p)) ? '' : '<span class="leader"></span>'}${
   sold ? `<span class="sold"${E(ep)}>Agotado</span>` : `<span class="price"${E(ep)}>${money(p) || ph('','Precio')}</span>`}</div>`;
 
+const upperEs = x => String(x).toLocaleUpperCase('es');
 function itemHTML(i){
-  const id = i.id, t = k => E('item.' + id + '.' + k);
-  const hv = i.variants && i.variants.length;
-  const inl = hv && pInline(i);   // tamaños en una sola línea: 1 Bola · 5k | 2 Bolas · 8k | 3 Bolas · 10k
-  const sizesHtml = inl ? `<div class="sizes">${i.variants.map((v,k) => `<span class="sz"><span${E(`item.${id}.v${k}.n`)}>${esc(v.n)}</span> · <span class="sp"${E(`item.${id}.v${k}.p`)}>${i.soldOut ? 'Agotado' : (money(v.p) || ph('','Precio'))}</span></span>`).join('<span class="sz-sep">|</span>')}</div>` : '';
-  let rows = inl
-    ? `<div class="row row-title"><span class="name"${E(`item.${id}.name`)}>${ph(i.name,'Sin nombre')}</span></div>`
-    : hv
-    ? (i.name ? `<div class="row row-title"><span class="name"${E(`item.${id}.name`)}>${esc(i.name)}</span></div>` : '') + i.variants.map((v,k) => row(v.n, v.p, i.soldOut, `item.${id}.v${k}.n`, `item.${id}.v${k}.p`)).join('')
-    : row(i.name, i.price, i.soldOut, `item.${id}.name`, `item.${id}.price`);
+  const id = i.id, t = k => E('item.' + id + '.' + k), ED = window.EDIT;
+  const all = i.variants || [], sold = i.soldOut;
+  const hv = ED ? all.length : all.filter(v => !v.off).length;                 // presentaciones agotadas/inactivas no salen para el cliente
+  const offF = new Set((i.flvOff || []).map(String));
+  const fl = ED ? (i.flavors || []) : (i.flavors || []).filter(f => !offF.has(String(f)));   // sabores inactivos tampoco
+  /* Títulos de las listas: 1. ELIGE EL TAMAÑO: / 2. ELIGE TUS SABORES: · ELIGE 1 SABOR: (precio único + sabores) */
+  const own = (x, generic) => { x = String(x || '').trim().replace(/:$/, ''); return x && !(generic && generic.test(x)) ? x : ''; };
+  const vTit = own(i.varLabel) || 'Elige el tamaño', fTit = own(i.flvLabel, /^sabores?$/i);
+  let vLab = '', fLab = '';
+  if (hv > 1 && fl.length) { vLab = `1. ${upperEs(vTit)}:`; fLab = `2. ${upperEs(fTit || 'Elige tus sabores')}:`; }
+  else if (fl.length) fLab = `${upperEs(fTit || 'Elige 1 sabor')}:`;
+  else if (hv > 1 && own(i.varLabel)) vLab = `${upperEs(vTit)}:`;
+  /* Con / sin alcohol junto al nombre */
+  const alc = i.alcohol === 'con' ? (i.alcoholTxt || 'Con alcohol') : i.alcohol === 'sin' ? (i.alcoholTxt || 'Sin alcohol') : '';
+  const alcHTML = alc ? `<span class="alc ${i.alcohol}">${esc(alc)}</span>` : '';
+  const descHTML = i.desc ? `<p class="desc"${t('desc')}>${txt(i.desc)}</p>` : (ED ? `<p class="desc"${t('desc')}><span class="ph">Agregar descripción</span></p>` : '');
+  const vrows = hv ? all.map((v,k) => (!ED && v.off) ? '' : row(v.n, v.p, sold || (ED && v.off), `item.${id}.v${k}.n`, `item.${id}.v${k}.p`)).join('') : '';
+  const title = hv && i.name ? `<div class="row row-title"><span class="name"${E(`item.${id}.name`)}>${esc(i.name)}</span>${alcHTML}</div>` : '';
+  const single = hv ? '' : row(i.name, i.price, sold, `item.${id}.name`, `item.${id}.price`, alcHTML);
+  const vBlock = vLab ? `<div class="flv-l vlab">${esc(vLab)}</div>` : '';
+  let body = hv ? (i.name ? title + descHTML + vBlock + vrows : vBlock + vrows + descHTML) : single + descHTML;
   /* Comentario HTML junto al precio (solo para el dueño, no se ve): <!-- REVISAR ... --> */
-  if (i.comment && !window.EDIT) rows = rows.replace(/<\/div>$/, '<!-- ' + String(i.comment).replace(/-{2,}|>/g, ' ') + ' --></div>');
-  return `<article class="item reveal${i.tag?' has-tag':''}${hv && i.variants.length > 1 ? ' has-vars' : ''}${i.soldOut?' soldout':''}${i.hidden?' ed-hidden':''}">
+  if (i.comment && !ED) body = body.replace(/<\/div>(?![\s\S]*<\/div>)/, '<!-- ' + String(i.comment).replace(/-{2,}|>/g, ' ') + ' --></div>');
+  const flv = fl.length ? `<div class="flv"${t('flv')}><span class="flv-l">${esc(fLab)}</span><ul>${fl.map(f => `<li${offF.has(String(f)) ? ' class="off"' : ''}>${esc(f)}</li>`).join('')}</ul></div>` : (ED ? `<div class="flv"${t('flv')}><span class="ph">＋ Agregar sabores u opciones</span></div>` : '');
+  return `<article class="item reveal${i.tag?' has-tag':''}${hv > 1 ? ' has-vars' : ''}${sold?' soldout':''}${i.hidden?' ed-hidden':''}">
     ${i.tag ? `<span class="tag"${t('tag')}>★ ${esc(i.tag)}</span>` : ''}
-    ${rows}
-    ${i.desc ? `<p class="desc"${t('desc')}>${txt(i.desc)}</p>` : (window.EDIT ? `<p class="desc"${t('desc')}><span class="ph">Agregar descripción</span></p>` : '')}
-    ${sizesHtml}
-    ${(i.flavors && i.flavors.length) ? `<div class="flv"${t('flv')}><span class="flv-l">${esc(i.flvLabel || 'Sabores')}</span><ul>${i.flavors.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : (window.EDIT ? `<div class="flv"${t('flv')}><span class="ph">＋ Agregar sabores u opciones</span></div>` : '')}
+    ${body}
+    ${flv}
     ${i.micro ? `<span class="micro"${t('micro')}>${esc(i.micro)}</span>` : ''}
     ${i.note ? `<p class="note"${t('note')}>${txt(i.note)}</p>` : ''}
-    ${i.pair ? `<p class="pair${window.EDIT ? '' : ' pair-p'}"${t('pair')}>${txt(i.pair)}</p>` : ''}
+    ${i.pair ? `<p class="pair${ED ? '' : ' pair-p'}"${t('pair')}>${txt(i.pair)}</p>` : ''}
     ${i.hidden ? '<span class="ed-badge">Oculto para clientes</span>' : ''}
-    ${window.EDIT ? `<button class="ed-del" type="button" data-del="${esc(id)}" aria-label="Eliminar producto"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>Eliminar</button>` : ''}
+    ${ED ? `<button class="ed-del" type="button" data-del="${esc(id)}" aria-label="Eliminar producto"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>Eliminar</button>` : ''}
   </article>`;
 }
 
@@ -700,34 +731,46 @@ function setupObservers(){
      con un solo producto se centra. Las categorías cortas consecutivas van lado a lado; la que quede impar ocupa el ancho completo.
    · Cada hoja es de tamaño fijo con los bloques repartidos con space-between. Se calcula (sin medir el DOM) cuánto ocupa cada hoja y,
      si hay demasiado contenido, se reduce un poco la letra y el espaciado de esa hoja para que nunca pase a una 3.ª hoja. */
-const PRINT_SOLDOUT = 'etiqueta';      // agotados en papel: 'etiqueta' (con «Agotado») · 'normal' (como disponibles) · 'ocultar'
+const PRINT_SOLDOUT = 'ocultar';       // agotados/inactivos en papel: 'ocultar' (no salen) · 'etiqueta' (con «Agotado») · 'normal' (como disponibles)
+const PRINT_SAFE_MM = 12;              // área segura de corte: el marco decorativo queda a estos mm del borde de la hoja
 const PRINT_SHEET1 = /caliente|postre|copa|helado|torta|dulce/i;   // por nombre: van en la Hoja 1 (lo demás, en la 2)
 const PRINT_STRIP = /nevera|snack/i;                               // franja discreta al pie de la Hoja 2
 const PRINT_TYPE = 1.12;               // tamaño de letra al que se aspira (1 = el de antes). Baja solo si el contenido no cabe en la hoja
-const PRINT_CAP = 58.8;                // rem útiles por hoja (66 − márgenes − pie)
+const PRINT_SAFE = PRINT_SAFE_MM / 4.2333;   // el mismo margen en rem (1 rem = 12 pt = 4,233 mm)
+const PRINT_CAP = 66 - (PRINT_SAFE + 1.4) - (PRINT_SAFE + 3.7);   // rem útiles por hoja: alto − margen de arriba − margen de abajo (incluye el pie)
 const PRINT_HERO = 10.4, PRINT_MINI = 3.2, PRINT_CLOSE = 1.9;     // alto estimado del encabezado, del encabezado compacto y del mensaje final
 function pSheetOf(c){ const v = String(c.sheet || '').trim(); return v === '1' ? 1 : v === '2' ? 2 : PRINT_SHEET1.test(c.title || '') ? 1 : 2; }
+/* Producto tal como sale en papel, o null si no debe salir: oculto, agotado, sin presentaciones activas; los sabores inactivos se quitan */
+function pAvail(i){
+  if (i.hidden || (PRINT_SOLDOUT === 'ocultar' && i.soldOut)) return null;
+  const off = new Set((i.flvOff || []).map(String));
+  const o = Object.assign({}, i, { soldOut: PRINT_SOLDOUT === 'etiqueta' ? i.soldOut : false, flavors: (i.flavors || []).filter(f => !off.has(String(f))), flvOff: [] });
+  if (i.variants && i.variants.length) {
+    const vs = i.variants.filter(v => !v.off);
+    if (!vs.length) return null;
+    if (vs.length === 1 && !i.name) { o.name = vs[0].n; o.price = vs[0].p; o.variants = []; } else o.variants = vs;
+  }
+  return o;
+}
 function printSections(cats){
   const out = [];
   cats.forEach(c => {
-    const items = c.items.filter(i => !i.hidden && !(PRINT_SOLDOUT === 'ocultar' && i.soldOut))
-      .map(i => PRINT_SOLDOUT === 'etiqueta' ? i : Object.assign({}, i, { soldOut: false }));
+    const items = c.items.map(pAvail).filter(Boolean);
     if (!items.length) return;                                                                         // categoría vacía: no sale
     out.push({ title: c.title, sub: c.sub, items, sheet: pSheetOf(c), strip: PRINT_STRIP.test(c.title || '') });
   });
   return out;
 }
-const pInline = i => !!(i.variants && i.variants.length > 1 && (i.sizes || i.variants.every(v => /^\d+\s*bolas?$/i.test(String(v.n).trim()))));
 const pWeight = i => 1 + String(i.desc || '').length / 62 + (i.variants && i.variants.length > 1 ? i.variants.length * .75 : 0) + (i.pair ? .8 : 0) + (i.tag ? .6 : 0) + (i.note ? .4 : 0) + (i.flavors && i.flavors.length ? .5 + i.flavors.join('').length / 30 : 0);
 const pCompact = s => s.items.length <= 5 && s.items.reduce((a, i) => a + pWeight(i), 0) <= 9;   // categoría corta: hasta 5 productos y poco texto
 /* Alto estimado (rem) de un producto / una columna / un bloque con letra F (1 = tamaño base): sirve para elegir la letra de la hoja sin medir el DOM */
 const pLines = (t, cpl) => t ? Math.ceil(String(t).length / cpl) : 0;
 function pItemH(i, F){
-  const cpl = 58 / F, nv = (i.variants && i.variants.length) || 0;
-  let h = 1.27;
-  if (nv && !pInline(i)) h += nv * 1.18; else if (nv) h += 1.22;
+  const cpl = 55 / F, nv = (i.variants && i.variants.length) || 0, fl = i.flavors || [];
+  let h = nv ? (i.name ? 1.27 : 0) + nv * 1.18 : 1.27;
+  if (nv > 1 && fl.length) h += .95;                                   // «1. ELIGE EL TAMAÑO:»
   h += pLines(i.desc, cpl) * .92;
-  if (i.flavors && i.flavors.length) h += 1.5;
+  if (fl.length) h += .95 + Math.ceil(fl.reduce((a, f) => a + String(f).length * .32 + .9, 0) * F / 19) * 1.2;   // etiqueta + cápsulas de sabores
   if (i.note) h += 1.1; if (i.pair) h += pLines(i.pair, cpl) * 1.1 + .2; if (i.micro) h += 1.1; if (i.tag) h += 1;
   return h * F + .56;
 }
@@ -781,6 +824,7 @@ let LAST = null;   // lo último que pintó el menú digital (categorías visibl
 function buildPrintDoc(cats, X){
   const pd = $('pd'); if (!pd) return;
   pd.innerHTML = '';                                                   // siempre se arma desde cero
+  document.documentElement.style.setProperty('--safe', PRINT_SAFE.toFixed(3) + 'rem');   // área segura de corte (marco y márgenes)
   if (window.EDIT) return;
   const secs = printSections(cats), s1 = pBlocks(secs.filter(s => s.sheet === 1)), s2 = pBlocks(secs.filter(s => s.sheet === 2));
   const hero = document.querySelector('.wrap > .hero').cloneNode(true);
@@ -788,7 +832,7 @@ function buildPrintDoc(cats, X){
   const ig = $('igPrint').textContent, info = $('info').innerHTML, closeTxt = X.footerPrint || X.footerScreen || '';
   const brand = ($('bName') || {}).textContent || 'Dulce & Café';
   const next = String(X.printNext == null ? '' : X.printNext).trim();
-  const foot = hint => `<div class="p-foot">${hint ? `<div class="p-next">${esc(hint)}</div>` : ''}${ig ? `<div class="p-ig">${esc(ig)}</div>` : ''}<div class="info">${info}</div></div>`;
+  const foot = hint => `<div class="p-foot">${hint ? `<div class="p-next">${esc(hint)}</div>` : ''}<div class="p-line">${ig ? `<span class="p-ig">${esc(ig)}</span>` : ''}<div class="info">${info}</div></div></div>`;
   const close = closeTxt ? `<p class="p-close">✦ ${esc(closeTxt)}</p>` : '';
   const sheet = (head, blocks, headH, closeHTML, hint) => {
     const F = pFit(blocks, headH + (closeHTML ? PRINT_CLOSE : 0)).F;
