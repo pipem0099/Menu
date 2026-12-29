@@ -93,7 +93,7 @@ Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendie
 - **Precios:** siempre con «k» y sin ceros sobrantes (8000 → 8k, 7500 → 7.5k, 8.0 → 8k). Van alineados a la derecha, en negrita, con puntos guía; las presentaciones van en lista vertical, nunca dentro de un párrafo.
 - **Listas con títulos automáticos:** presentaciones + sabores → «1. ELIGE EL TAMAÑO:» y «2. ELIGE TUS SABORES:» (el título se cambia en el producto, p. ej. «Elige la base» / «Elige la fruta» en el Jugo Natural); precio único + sabores → «ELIGE 1 SABOR:».
 - **Alcohol:** en cada producto, «Alcohol» → Con alcohol / Sin alcohol, y se muestra una etiqueta junto al nombre (texto editable: «Con cerveza»).
-- **Impresión para imprenta:** el marco decorativo queda a 12 mm del borde (`PRINT_SAFE_MM`), el fondo llega a sangre, colores exactos, grises de descripciones y puntos guía más oscuros, y exactamente 2 hojas.
+- **Impresión para imprenta:** el marco decorativo queda a 8 mm del borde (`PRINT_SAFE_MM`), el fondo llega a sangre, colores exactos, grises de descripciones y puntos guía más oscuros, y exactamente 2 hojas.
 
 ## Revisar la carta y proteger tus cambios
 - **Ajustes → Revisar la carta → Revisar:** lista productos sin precio o sin nombre, precios raros, productos repetidos entre categorías, categorías vacías y descripciones tan largas que achican la letra impresa. Cada punto tiene un botón **Abrir** que va directo al producto. Conviene pulsarlo antes de cada impresión.

@@ -335,12 +335,12 @@ body{font-size:.75rem;line-height:1.38}
 .only-print{display:inline!important}
 .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
 /* Un solo fondo y un solo marco por hoja (position:fixed se repite en cada página) */
-.print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:var(--safe);left:var(--safe);width:calc(51rem - 2 * var(--safe));height:calc(66rem - 2 * var(--safe));border:.2rem solid var(--ink);box-shadow:none;border-radius:0}   /* marco a 12 mm del borde: la guillotina no lo toca; el fondo sí llega a sangre */
+.print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:var(--safe);left:var(--safe);width:calc(51rem - 2 * var(--safe));height:calc(66rem - 2 * var(--safe));border:.2rem solid var(--ink);box-shadow:none;border-radius:0}   /* marco a 8 mm del borde: la guillotina no lo toca; el fondo sí llega a sangre */
 .print-frame::after{content:"";position:absolute;inset:.375rem;border:.0667rem solid var(--ink)}
 .wm-page{position:fixed;top:0;left:0;width:100vw;height:calc(100vw * 11 / 8.5);opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center;z-index:0}
 #pd,html.simprint #pd{display:block!important;position:relative;z-index:1}
 /* Hoja */
-.pg{--sp:1;--fs:1;position:relative;display:flex;flex-direction:column;width:51rem;height:65.9rem;padding:calc(var(--safe) + 1.4rem) calc(var(--safe) + 1.3rem) calc(var(--safe) + 3.7rem);break-after:page;page-break-after:always;overflow:visible}
+.pg{--sp:1;--fs:1;position:relative;display:flex;flex-direction:column;width:51rem;height:65.9rem;padding:calc(var(--safe) + 1.4rem) calc(var(--safe) + 1.3rem) calc(var(--safe) + 5.1rem);break-after:page;page-break-after:always;overflow:visible}
 .pg:last-child{break-after:auto;page-break-after:auto}
 .pg-in{display:flex;flex-direction:column;justify-content:space-between;gap:calc(.6rem*var(--sp));flex:1 1 0;min-height:0;overflow:hidden}   /* alto fijo: si algo no cupiera, se recorta aquí y nunca pasa a otra hoja ni mueve los pies */
 .pg-in > *{flex:none}
@@ -395,9 +395,6 @@ html:not([data-printk="1"]) .k{display:none}   /* con «k» o sin «k»: se camb
 .p-line .p-ig::after{content:"·";margin-left:.5rem;color:var(--line-strong)}
 .p-next{font:italic 500 .72rem var(--serif);color:var(--honey);margin:0 0 .25rem}
 .hero-mini{text-align:center;font:700 1.05rem var(--serif);letter-spacing:.34em;color:var(--ink);padding:.15rem 0 calc(.65rem*var(--sp));border-bottom:.0667rem solid var(--ink)}
-#pd .prow.strip .cat-title{font-size:calc(1rem*var(--fs))}
-#pd .prow.strip .name{font-size:calc(.8rem*var(--fs))}
-#pd .prow.strip .price{font-size:calc(.92rem*var(--fs))}
 #pd .prow.strip .item{margin-bottom:0}
 #pd .alc{font-size:calc(.5rem*var(--fs));border-width:.04rem;padding:.05rem .36rem;margin-left:.3rem}
 #pd .tag:empty,#pd .micro:empty{display:none}
@@ -409,6 +406,46 @@ html:not([data-printk="1"]) .k{display:none}   /* con «k» o sin «k»: se camb
 #pd .flv li{color:#2b1c10;border-color:rgba(59,38,24,.62)}
 #pd .flv-l{color:#8A4B16}.p-ig{font:600 .78rem var(--sans);margin:0 0 .2rem}
 .p-foot .info{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.15rem 1.4rem;font-size:.72rem}
+/* ===== Acabado de lámina: líneas suaves, títulos con aire y columnas equilibradas ===== */
+/* Puntos guía hacia el precio */
+#pd .leader{border-bottom:1px dotted #B8A89A;opacity:1}
+/* Separadores entre productos y entre tamaños */
+#pd .item,#pd .item.has-tag{border-bottom:.5pt dashed #E2D6C8;padding-bottom:calc(.42rem*var(--sp));margin-bottom:calc(.42rem*var(--sp))}
+#pd .item.has-vars > .row:not(.row-title) + .row{border-top:.5pt dashed #E2D6C8;padding-top:calc(.22rem*var(--sp))}
+/* Títulos de categoría */
+#pd .psec .cat-title{font-size:calc(1.4rem*var(--fs));margin:.3rem 0 .2rem;padding-bottom:0}
+#pd .psec .cat-head{margin:calc(.25rem*var(--sp)) 0 calc(.85rem*var(--sp))}
+/* Aire entre una sección y la siguiente */
+#pd .pg-in > .psec ~ .psec,#pd .pg-in > .psec ~ .prow{margin-top:calc(.6rem*var(--sp))}
+/* Columnas parejas: las dos terminan a la misma altura */
+#pd .pbody.bal{align-items:stretch}
+#pd .pbody.bal > .pcol{display:flex;flex-direction:column;justify-content:space-between}
+/* La columna sin etiqueta baja lo mismo que ocupa la etiqueta de la otra */
+#pd .tag.ghost{visibility:hidden}
+/* Columna corta junto a las copas con tamaños: más aire entre productos */
+#pd .pcol.airy > .item:not(:last-child){padding-bottom:calc(1rem*var(--sp));margin-bottom:calc(1rem*var(--sp))}
+/* El precio nunca se corta, aunque el nombre ocupe dos líneas */
+#pd .row > .price,#pd .row > .sold{flex:none}
+#pd .row > .name{min-width:0}
+#pd .emblem{width:4.3rem;margin:.3rem auto .35rem}
+#pd .brand-sub{margin-bottom:.25rem}
+#pd .orn{margin-bottom:.15rem}
+#pd .pg{padding-top:calc(var(--safe) + 1rem);padding-left:calc(var(--safe) + 1rem);padding-right:calc(var(--safe) + 1rem)}
+#pd .hero{padding-bottom:calc(.4rem*var(--sp))}
+/* Descripciones más legibles (igual en las dos hojas) */
+#pd .desc{font-size:calc(.71rem*var(--fs))}
+/* Sin etiquetas «Con cerveza / Sin alcohol» en el papel */
+#pd .alc{display:none}
+/* Frases de cierre: mismo tamaño en las dos hojas */
+#pd .p-close,#pd .p-next{font-size:.76rem}
+/* Cuadro debajo de la columna corta: ocupa solo el espacio libre, sin alargar la hoja */
+#pd .pbody.with-cuadro{align-items:stretch}
+#pd .with-cuadro > .pcol.airy{display:flex;flex-direction:column}
+#pd .p-cuadro{flex:1 1 0;min-height:7.5rem;container-type:size;display:flex;align-items:center;justify-content:center}
+#pd .p-cuadro .emblem{width:min(100cqw - 2rem, (100cqh - 1.6rem) * 1.43);margin:0}
+#pd .with-cuadro > .pcol.airy > .item:nth-last-child(2){border-bottom:0}
+/* Pie: filete divisorio */
+.p-foot::before{content:"";display:block;width:14rem;margin:0 auto .5rem;border-top:.5pt dashed #B8A89A}
 </style>
 <style>
 @media screen{#pd{display:none}}
@@ -734,12 +771,12 @@ function setupObservers(){
    · Cada hoja es de tamaño fijo con los bloques repartidos con space-between. Se calcula (sin medir el DOM) cuánto ocupa cada hoja y,
      si hay demasiado contenido, se reduce un poco la letra y el espaciado de esa hoja para que nunca pase a una 3.ª hoja. */
 const PRINT_SOLDOUT = 'ocultar';       // agotados/inactivos en papel: 'ocultar' (no salen) · 'etiqueta' (con «Agotado») · 'normal' (como disponibles)
-const PRINT_SAFE_MM = 12;              // área segura de corte: el marco decorativo queda a estos mm del borde de la hoja
+const PRINT_SAFE_MM = 8;              // área segura de corte: el marco decorativo queda a estos mm del borde de la hoja (menos = marco más grande)
 const PRINT_SHEET1 = /caliente|postre|copa|helado|torta|dulce/i;   // por nombre: van en la Hoja 1 (lo demás, en la 2)
 const PRINT_STRIP = /nevera|snack/i;                               // franja discreta al pie de la Hoja 2
 const PRINT_TYPE = 1.12;               // tamaño de letra al que se aspira (1 = el de antes). Baja solo si el contenido no cabe en la hoja
 const PRINT_SAFE = PRINT_SAFE_MM / 4.2333;   // el mismo margen en rem (1 rem = 12 pt = 4,233 mm)
-const PRINT_CAP = 66 - (PRINT_SAFE + 1.4) - (PRINT_SAFE + 3.7);   // rem útiles por hoja: alto − margen de arriba − margen de abajo (incluye el pie)
+const PRINT_CAP = 66 - (PRINT_SAFE + 1.4) - (PRINT_SAFE + 5.1);   // rem útiles por hoja: alto − margen de arriba − margen de abajo (incluye el pie)
 const PRINT_HERO = 10.4, PRINT_MINI = 3.2, PRINT_CLOSE = 1.9;     // alto estimado del encabezado, del encabezado compacto y del mensaje final
 function pSheetOf(c){ const v = String(c.sheet || '').trim(); return v === '1' ? 1 : v === '2' ? 2 : PRINT_SHEET1.test(c.title || '') ? 1 : 2; }
 /* Producto tal como sale en papel, o null si no debe salir: oculto, agotado, sin presentaciones activas; los sabores inactivos se quitan */
@@ -796,17 +833,17 @@ function pPillLines(list, F, width){                                // cápsulas
 function pItemH(i, F){
   const nv = (i.variants && i.variants.length) || 0, fl = i.flavors || [], W = PRINT_COLW;
   const nm = i.name || (nv ? '' : ''), nameL = nm ? pWrapLines(nm, .84 * F, W - 5.4, 'serif', 600) : 0;
-  let h = nv ? (nm ? 1.27 * F + Math.max(0, nameL - 1) * F : 0) + nv * 1.18 * F : 1.27 * F + Math.max(0, nameL - 1) * F;
+  let h = nv ? (nm ? 1.27 * F + Math.max(0, nameL - 1) * F : 0) + nv * 1.26 * F : 1.27 * F + Math.max(0, nameL - 1) * F;
   if (nv > 1 && fl.length) h += .95 * F;                                       // «1. ELIGE EL TAMAÑO:»
   h += pWrapLines(i.desc, .65 * F, W, 'sans', 400) * .92 * F;
   if (fl.length) h += .95 * F + pPillLines(fl, F, W) * 1.3 * F + .2 * F;      // etiqueta + filas de cápsulas
   if (i.note) h += 1.1 * F; if (i.pair) h += pWrapLines(i.pair, .68 * F, W, 'serif', 500, 'italic') * 1.1 * F + .2 * F;
   if (i.micro) h += 1.1 * F; if (i.tag) h += 1.05 * F;
-  return h * PRINT_SAFETY + .56;
+  return h * PRINT_SAFETY + .6;
 }
 const pColH = (l, F) => l.reduce((a, i) => a + pItemH(i, F), 0);
 function pSecH(s, cols, F){
-  const head = (2.4 + (s.sub ? 1.1 : 0)) * F + .6;
+  const head = (2.7 + (s.sub ? 1.1 : 0)) * F + .6;
   if (cols === 1) return head + pColH(s.items, F);
   const k = pSplit(s.items);
   return head + Math.max(pColH(s.items.slice(0, k), F), pColH(s.items.slice(k), F));
@@ -821,11 +858,16 @@ function pSplit(items){
 }
 /* Una categoría en papel. cols: 2 (mitad izquierda / mitad derecha) o 1 (columna única, para los pares) */
 function pSecHTML(s, items, cols){
-  const col = l => `<div class="pcol">${itemsHTML(l)}</div>`;
-  const k = pSplit(items);
+  const col = (l, cls) => `<div class="pcol${cls || ''}">${itemsHTML(l)}</div>`;
+  const k = pSplit(items), L = items.slice(0, k), R = items.slice(k);
+  const bal = L.length >= 4 && R.length >= 4;                                    // columnas largas: terminan parejas
+  const airy = !bal && R.length <= 3 && L.some(i => i.variants && i.variants.length > 1);
+  let right = col(R, airy ? ' airy' : '');
+  if (L[0] && L[0].tag && R[0] && !R[0].tag)                                     // alinea el primer título de ambas columnas
+    right = right.replace(/(<article[^>]*>)/, '$1<span class="tag ghost" aria-hidden="true">★</span>');
   const body = cols === 1 ? `<div class="pbody one">${col(items)}</div>`
     : items.length === 1 ? `<div class="pbody solo">${col(items)}</div>`
-    : `<div class="pbody">${col(items.slice(0, k))}${col(items.slice(k))}</div>`;
+    : `<div class="pbody${bal ? ' bal' : ''}">${col(L)}${right}</div>`;
   const head = `<div class="cat-head"><h2 class="cat-title">${esc(s.title)}</h2>${s.sub ? `<div class="cat-sub">${esc(s.sub)}</div>` : ''}</div>`;
   return `<section class="psec${pCompact(s) ? ' compact' : ''}">${head}${body}</section>`;
 }
@@ -861,7 +903,8 @@ function printReport(){
     const r1 = s1.length ? pFit(pBlocks(s1), PRINT_HERO + (s2.length ? 0 : (hasClose ? PRINT_CLOSE : 0))) : null;
     const r2 = s2.length ? pFit(pBlocks(s2), PRINT_MINI + (hasClose ? PRINT_CLOSE : 0)) : null;
     const f1 = r1 && r1.F, f2 = r2 && r2.F;
-    return { f1, f2, fits1: !r1 || r1.fits, fits2: !r2 || r2.fits, min: Math.min(f1 == null ? 9 : f1, f2 == null ? 9 : f2) };
+    const same = Math.min(f1 == null ? 9 : f1, f2 == null ? 9 : f2);
+    return { f1: f1 == null ? f1 : same, f2: f2 == null ? f2 : same, fits1: !r1 || r1.fits, fits2: !r2 || r2.fits, min: Math.min(f1 == null ? 9 : f1, f2 == null ? 9 : f2) };
   };
   const cur = fitFor(secs);
   let best = null;
@@ -893,18 +936,45 @@ function buildPrintDoc(cats, X){
   let h = sheet(hero.outerHTML, s1, PRINT_HERO, s2.length ? '' : close, s2.length ? next : '');
   if (s2.length) h += sheet(mini, s2, PRINT_MINI, close, '');
   pd.innerHTML = h;
+  /* El cuadro baja del encabezado al hueco bajo la columna corta de postres (si no hay hueco, se queda arriba) */
+  const spot = pd.querySelector('.pg .pcol.airy'), em = pd.querySelector('.pg .hero .emblem');
+  if (spot && em && !em.hidden) {
+    const box = document.createElement('div'); box.className = 'p-cuadro';
+    box.appendChild(em); spot.appendChild(box); spot.parentNode.classList.add('with-cuadro');
+  }
 }
 function fitPages(){}   // ya no se mide nada: el tamaño se calcula al armar las hojas (buildPrintDoc)
 let fitT; const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitPages, 120); };
+/* Ajuste final antes de imprimir: mide las hojas reales (a tamaño carta) y deja la letra más grande que quepa en cada una.
+   Se aplica el CSS de impresión solo durante la medición (todo ocurre de una vez: en pantalla no se ve nada). */
+function pMeasure(){
+  const css = $('pcss'), h = document.documentElement, pages = document.querySelectorAll('#pd .pg');
+  if (!css || !pages.length) return;
+  const y = scrollY;
+  try {
+    css.media = 'all'; h.style.setProperty('font-size', '16px', 'important');        // 51rem = 816px = ancho carta
+    const fits = pg => { const box = pg.querySelector('.pg-in'); return box.scrollHeight <= box.clientHeight; };
+    const set = (pg, F, sp) => { pg.style.setProperty('--fs', F.toFixed(3)); pg.style.setProperty('--sp', sp.toFixed(3)); };
+    /* 1) La misma letra en todas las hojas: la que cabe en la más llena */
+    let F = PRINT_TYPE;
+    pages.forEach(pg => { for (; F > .7; F -= .01) { set(pg, F, Math.min(1, F)); if (fits(pg)) break; } });
+    /* 2) Donde sobra hoja, solo crece el espacio entre productos (nunca la letra) */
+    pages.forEach(pg => {
+      const base = Math.min(1, F); let sp = base; set(pg, F, sp);
+      while (sp < 1.6) { set(pg, F, sp + .05); if (!fits(pg)) break; sp += .05; }
+      set(pg, F, sp);
+    });
+  } finally { css.media = 'print'; h.style.removeProperty('font-size'); scrollTo({ top: y, behavior: 'instant' }); }
+}
 /* Antes de imprimir: se vuelve a leer la carta guardada (si hay una más nueva que lo pintado) y se arma el papel otra vez desde cero */
 function printRefresh(){
   if (window.EDIT) return;
   try {
     const c = !window.FROZEN && DC.cached && DC.cached();
-    if (c && (c.updated || 0) > ((LAST && LAST.updated) || 0)) { render(c); return fitPages(); }
+    if (c && (c.updated || 0) > ((LAST && LAST.updated) || 0)) { render(c); return pMeasure(); }
     if (LAST) buildPrintDoc(LAST.cats, LAST.X);
+    pMeasure();
   } catch (e) { console.error(e); }
-  fitPages();
 }
 function printNow(){ printRefresh(); window.print(); }
 window.addEventListener('beforeprint', printRefresh);
