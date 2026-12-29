@@ -150,6 +150,8 @@ details{border-bottom:1px solid var(--ln)}summary{padding:14px 0;font-weight:600
 #login{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}#login .bx{max-width:340px;background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:30px 24px}#login h1{font:700 1.6rem Georgia,serif;margin:0 0 6px}#login p{color:var(--mut);margin-bottom:16px}
 h3.ct{font:700 1.1rem Georgia,serif;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+button:focus:not(:focus-visible){outline:none}
 </style>
 </head>
 <body>
@@ -188,7 +190,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const P={book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6',pal:'M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.6-2.3H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3zM7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01',prt:'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z',gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1.5-2-3.5-2.4.8-1.6-1-.5-2.5h-4l-.5 2.5-1.6 1L5 6l-2 3.5L5 11v2l-2 1.5L5 18l2.4-.8 1.6 1 .5 2.5h4l.5-2.5 1.6-1 2.4.8 2-3.5z',eye:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',moon:'M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',dots:'M5 12h.01M12 12h.01M19 12h.01',x:'M6 6l12 12M18 6L6 18',srch:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
   grip:'M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01',up:'M6 14l6-6 6 6',dn:'M6 10l6 6 6-6',type:'M5 7V4h14v3M12 4v16M9 20h6',sort:'M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3'};
 const ic=n=>`<svg viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
-let D,tab='carta',sub='carta',flt='all',q='',cat=null,dirty=false,S={o:null,c:null,re:null,fn:null,cust:false},svc=false,simEdit=true;
+let baseUp=0,D,tab='carta',sub='carta',flt='all',q='',cat=null,dirty=false,S={o:null,c:null,re:null,fn:null,cust:false},svc=false,simEdit=true;
 const TABS=[['carta','book','Carta y Combos','Carta'],['textos','type','Textos y marca','Textos'],['aspecto','pal','Apariencia','Apariencia'],['imprimir','prt','Imprimir y QR','Imprimir'],['ajustes','gear','Ajustes y Local','Ajustes']];
 const getP=p=>p.split('.').reduce((o,k)=>o&&o[k],D),setP=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,x)=>o[x]=o[x]||{},D)[l]=v};
 const val=t=>t.type==='checkbox'?t.checked:t.type==='range'?+t.value:t.value;
@@ -289,7 +291,7 @@ const savTxt=x=>{const w=num(x.was),n=num(x.now);return w!=null&&n!=null&&w>n?'A
 
 const G={
  item:{groups:[['main','Nombre y precio'],['desc','Descripción'],['tag','Insignia'],['flv','Sabores'],['extra','Extras']],
-  of:f=>/^(name|price|v\d+\.[np])$/.test(f)?'main':f==='desc'?'desc':f==='flv'?'flv':f==='tag'?'tag':'extra',
+  of:f=>/^(name|price|v\d+\.[np])$/.test(f)?'main':f==='desc'?'desc':/^(flv|varL|flvL)$/.test(f)?'flv':f==='tag'?'tag':'extra',
   title:m=>m.o.name||m.o.variants.map(v=>v.n).filter(Boolean).join(' / ')||'Producto nuevo',
   sub:m=>m.c.title||'Producto',
   move:m=>{const k=m.c.items.indexOf(m.o);return{up:k>0,dn:k<m.c.items.length-1}},
@@ -297,7 +299,7 @@ const G={
    if(g==='main')return hv?fIn({key:'name',l:'Título del producto (opcional)',get:()=>i.name,set:v=>i.name=v,e:pre+'.name',after:qeTitle,ph:'Ej: Jugo Natural'})+i.variants.map((v,k)=>`<div class="vr">${ctl({key:`v${k}.n`,get:()=>v.n,set:x=>v.n=x,ph:'Presentación',e:`${pre}.v${k}.n`,after:qeTitle})}${ctl({key:`v${k}.p`,t:'price',get:()=>v.p,set:x=>v.p=x,e:`${pre}.v${k}.p`})}<button class="btn" data-act="vTog" data-v="${k}" aria-pressed="${v.off?'true':'false'}" title="Si está agotada no sale en el menú ni en la carta impresa">${v.off?'Agotada':'Disponible'}</button><button class="btn dg" data-act="vDel" data-v="${k}" aria-label="Quitar">${ic('x')}</button></div>`).join('')+`<div class="btns"><button class="btn" data-act="vAdd">Otra presentación</button><button class="btn" data-act="vOff">Precio único</button></div>`
      :`<div class="two2">${fIn({key:'name',l:'Nombre',get:()=>i.name,set:v=>i.name=v,e:pre+'.name',after:qeTitle})}${fIn({key:'price',l:'Precio',t:'price',get:()=>i.price,set:v=>i.price=v,e:pre+'.price'})}</div><div class="btns"><button class="btn" data-act="vOn">Varias presentaciones</button></div>`;
    if(g==='desc')return fIn({key:'desc',l:'Descripción',t:'area',rows:3,get:()=>i.desc,set:v=>i.desc=v,e:pre+'.desc',mic:1,cnt:140,ph:'Cuenta qué lo hace especial'});
-   if(g==='flv')return (hv>1?fIn({key:'varL',l:'Título de las presentaciones (aparece como «1. …» si hay sabores)',get:()=>i.varLabel||'',set:v=>i.varLabel=v,e:pre+'.flv',ph:'Elige el tamaño'}):'')+fIn({key:'flvL',l:'Título de los sabores (vacío = automático: «Elige tus sabores» o «Elige 1 sabor»)',get:()=>i.flvLabel||'',set:v=>i.flvLabel=v,e:pre+'.flv',ph:'Elige tus sabores'})+fIn({key:'flv',l:'Sabores u opciones (uno por línea)',t:'area',rows:6,get:()=>(i.flavors||[]).join('\n'),set:v=>i.flavors=v.split('\n').map(x=>x.trim()).filter(Boolean),e:pre+'.flv',ph:'Fresa\nMora\nMaracuyá'})+`${(i.flavors||[]).length?`<div style="font-size:12.5px;font-weight:600;color:var(--mut);margin:8px 0 6px">Disponibles ahora (toca para activar o desactivar)</div><div class="pills" id="fo">${i.flavors.map((f,k)=>`<button class="${(i.flvOff||[]).includes(f)?'':'on'}" data-act="fTog" data-f="${k}">${esc(f)}</button>`).join('')}</div>`:''}<p class="hint" style="margin:0">Se muestran como cápsulas debajo de la descripción. Los sabores desactivados no salen en el menú ni en la carta impresa. Déjalo vacío para quitarlas.</p>`;
+   if(g==='flv')return (hv>1?fIn({key:'varL',l:'Título de la lista de presentaciones (se escribe «1. …» solo si hay sabores)',get:()=>i.varLabel||'',set:v=>i.varLabel=v,e:pre+'.flv',ph:'Elige el tamaño'}):'')+fIn({key:'flvL',l:'Título de la lista de sabores (vacío = automático: «Elige tus sabores» o «Elige 1 sabor»)',get:()=>i.flvLabel||'',set:v=>i.flvLabel=v,e:pre+'.flv',ph:'Elige tus sabores'})+fIn({key:'flv',l:'Sabores u opciones (uno por línea)',t:'area',rows:6,get:()=>(i.flavors||[]).join('\n'),set:v=>i.flavors=v.split('\n').map(x=>x.trim()).filter(Boolean),e:pre+'.flv',ph:'Fresa\nMora\nMaracuyá'})+`${(i.flavors||[]).length?`<div style="font-size:12.5px;font-weight:600;color:var(--mut);margin:8px 0 6px">Disponibles ahora (toca para activar o desactivar)</div><div class="pills" id="fo">${i.flavors.map((f,k)=>`<button class="${(i.flvOff||[]).includes(f)?'':'on'}" data-act="fTog" data-f="${k}">${esc(f)}</button>`).join('')}</div>`:''}<p class="hint" style="margin:0">Se muestran como cápsulas debajo de la descripción. Los sabores desactivados no salen en el menú ni en la carta impresa. Déjalo vacío para quitarlas.</p>`;
    if(g==='tag'){const cu=(i.tag&&!TAGS.includes(i.tag))||S.cust;return `<div class="pills" id="tg">${TAGS.map(t=>`<button class="${!cu&&(i.tag||'')===t?'on':''}" data-act="tag" data-t="${t}">${t||'Ninguna'}</button>`).join('')}<button class="${cu?'on':''}" data-act="tagC">Personalizada</button></div>${cu?fIn({key:'tag',l:'Insignia propia',get:()=>i.tag,set:v=>i.tag=v,e:pre+'.tag',ph:'Ej: Nuevo sabor'}):''}`}
    return `<div style="font-size:12.5px;font-weight:600;color:var(--mut);margin:0 0 6px">Alcohol (etiqueta junto al nombre)</div><div class="pills" id="al">${[['','Ninguno'],['con','Con alcohol'],['sin','Sin alcohol']].map(([a,l])=>`<button class="${(i.alcohol||'')===a?'on':''}" data-act="alc" data-a="${a}">${l}</button>`).join('')}</div>`+(i.alcohol?fo(i,'alcoholTxt','Texto de la etiqueta (opcional)',pre,{ph:i.alcohol==='con'?'Con cerveza':'Sin alcohol'}):'')+fo(i,'group','Subtítulo del grupo (opcional)',pre,{ph:'Ej: Copas con brownie'})+fo(i,'micro','Micro-etiqueta',pre,{ph:'Ej: Nuevo'})+fo(i,'note','Nota pequeña',pre)+fo(i,'pair','Sugerencia de maridaje',pre,{ph:'Ej: Combínalo con maní +4k'})
      +tg('Agotado',{key:'sold',get:()=>i.soldOut,set:v=>{i.soldOut=v;i.soldOutAt=v?Date.now():0}})+tg('Ocultar del menú',{key:'hid',get:()=>i.hidden,set:v=>i.hidden=v})}},
@@ -381,6 +383,31 @@ const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036
 const ALIAS={'jugo natural en agua':'jugo natural','jugo natural en leche':'jugo natural','jugo natural de lulo en agua':'jugo natural','copa de helado':'copa de helado personal','helado artesanal porcion':'helado artesanal','copa de helado con brownie 1 bola':'copa de helado con brownie sencilla'};
 const keyOf=i=>{const k=nrm(i.name||(i.variants[0]||{}).n);return ALIAS[k]||k};
 function cartaTip(){let d;try{d=localStorage.getItem('dc_tip_carta8')}catch(e){}return D.migr8||d?'':`<div class="tip"><span><b>Nueva organización lista:</b> carta de 2 hojas, copas condensadas, productos nuevos y Nevera con precios.</span><button class="btn" data-act="applyCarta">Aplicar</button><button class="ibtn" data-act="tipCarta" style="width:32px;height:32px" aria-label="Ocultar aviso">${ic('x')}</button></div>`}
+/* Revisión de la carta: lista lo que conviene corregir antes de imprimir; cada punto abre el producto */
+function runReview(){
+  const out=$('#revOut');if(!out)return;const iss=[],seen=new Map();
+  D.categories.filter(c=>!c.hidden).forEach(c=>{
+    if(!c.items.some(i=>!i.hidden))iss.push({s:1,t:'Categoría sin productos visibles: '+c.title,a:`cat.${c.id}.title`});
+    c.items.forEach(i=>{if(i.hidden)return;
+      const vs=i.variants||[],nm=String(i.name||(vs[0]&&vs[0].n)||'').trim(),first=vs.length&&!i.name?`item.${i.id}.v0.n`:`item.${i.id}.name`;
+      if(!nm)iss.push({s:0,t:`Producto sin nombre en «${c.title}»`,a:first});
+      (vs.length?vs.map((v,k)=>[v.p,`${nm?nm+' · ':''}${v.n||'presentación '+(k+1)}`,`item.${i.id}.v${k}.p`,v.off]):[[i.price,nm,`item.${i.id}.price`,false]]).forEach(([p,lab,a,off])=>{
+        if(off)return;const sp=String(p==null?'':p).trim();
+        if(!sp)iss.push({s:0,t:`Sin precio: ${lab} (${c.title})`,a});
+        else if(!/^\d+([.,]\d+)?\s*k?$/i.test(sp))iss.push({s:1,t:`Precio raro «${sp}»: ${lab}`,a});});
+      (i.name?[i.name]:vs.map(v=>v.n)).filter(Boolean).forEach(n=>{const k=nrm(n);if(!seen.has(k))seen.set(k,[]);seen.get(k).push({c:c.title,a:first})});
+      const dl=String(i.desc||'').length;if(dl>140)iss.push({s:2,t:`Descripción larga (${dl} letras): ${nm}. En papel obliga a achicar la letra.`,a:`item.${i.id}.desc`});
+      if(i.soldOut)iss.push({s:2,t:`Agotado: ${nm} (no sale en la carta impresa)`,a:first});});});
+  seen.forEach((l,k)=>{if(l.length>1)iss.push({s:1,t:`Repetido: «${k}» está en ${l.map(x=>x.c).join(' y ')}`,a:l[l.length-1].a})});
+  /* Carta impresa: letra que le queda a cada hoja (se lee de la vista previa) y un reparto mejor si existe */
+  try{const pw=[$('#pvF'),$('#simF')].map(f=>f&&f.contentWindow).find(w=>w&&typeof w.printReport==='function'),rp=pw&&pw.printReport();
+    if(rp&&rp.cur){const pct=F=>Math.round(F*100)+' %',pt=F=>(.65*12*F).toFixed(1).replace('.',',')+' pt';
+      [[1,rp.cur.f1,rp.cur.fits1,rp.titles1],[2,rp.cur.f2,rp.cur.fits2,rp.titles2]].forEach(([n,F,fit,tt])=>{if(F==null)return;
+        iss.push({s:!fit?0:F<.9?1:2,t:`Carta impresa · hoja ${n} (${tt.join(' + ')}): letra al ${pct(F)} de la base, descripciones ≈ ${pt(F)}${fit?'':'. NO CABE: parte del final se recortaría; quita o acorta productos de esa hoja'}`,a:''})});
+      const b=rp.best;if(b&&b.min>rp.cur.min+.03)iss.push({s:1,t:`Sugerencia para la letra impresa: pon en la hoja 1 «${b.a.join(' + ')}» y en la hoja 2 «${b.b.join(' + ')}» (letra ${pct(b.f1)} y ${pct(b.f2)}). Se cambia en cada categoría → «Hoja de la carta impresa».`,a:'',sh:encodeURIComponent(JSON.stringify(b.a))})}}catch(e){}
+  iss.sort((x,y)=>x.s-y.s);
+  const ic=['⛔','⚠️','ℹ️'];
+  out.innerHTML=iss.length?`<p class="hint" style="margin:10px 0 4px"><b>${iss.filter(x=>x.s<2).length}</b> por corregir · ${iss.filter(x=>x.s===2).length} avisos</p>`+iss.map(x=>`<div class="act"><div><b>${ic[x.s]} ${esc(x.t)}</b></div>${x.a?`<button class="btn" data-act="qe" data-t="${esc(x.a)}">Abrir</button>`:x.sh?`<button class="btn pri" data-act="applySheets" data-a="${x.sh}">Aplicar</button>`:''}</div>`).join(''):'<p class="hint" style="margin:10px 0 0">✅ Todo en orden: todos los productos tienen nombre y precio, y no hay repetidos.</p>'}
 /* Recupera TEXTOS (descripciones y subtítulos) sin tocar precios, orden ni nada más. Fuentes: categorías «Anterior ·», historial de este dispositivo o un archivo de respaldo (.json) */
 const dKey=i=>{const vs=i.variants||[];return nrm(i.name||(vs.length?vs[vs.length-1].n:''))};   // sin nombre y con varias variantes: la descripción es de la última (p. ej. «Americano»)
 function gatherTexts(cats,old,oldSub){(cats||[]).forEach(c=>{const ck=nrm(String(c.title||'').replace(/^Anterior · /,''));if(String(c.sub||'').trim()&&!oldSub.has(ck))oldSub.set(ck,c.sub);(c.items||[]).forEach(i=>{const k=dKey(i);if(k&&String(i.desc||'').trim()&&!old.has(k))old.set(k,i.desc)})})}
@@ -452,6 +479,7 @@ function vImprimir(){return `<div class="card pad"><h3 class="ct">Carta impresa<
   <div class="card pad"><h3 class="ct">Código QR del menú</h3><div id="qr" style="text-align:center;padding:10px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="qrDl">Descargar QR</button><button class="btn" data-act="copyLink">Copiar enlace del menú</button></div></div>`}
 function vAjustes(){const f=(l,p,ph)=>`<label class="f">${l}<input data-p="${p}" value="${esc(getP(p))}" placeholder="${ph||''}"></label>`,h=JSON.parse(localStorage.getItem('dc_hist')||'[]');
   return `<div class="card pad"><h3 class="ct">Negocio</h3>${f('Dirección','contact.address')}${f('Horario','contact.hours','Lun a Dom 8:00 a.m. a 9:00 p.m.')}${f('Instagram (sin @)','contact.instagram')}<div class="two">${f('Red WiFi','contact.wifiNet')}${f('Clave WiFi','contact.wifiPass')}</div></div>
+  <div class="card pad"><h3 class="ct">Revisar la carta</h3><div class="act"><div><b>Buscar problemas</b><p>Productos sin precio, sin nombre o repetidos, precios raros, categorías vacías y descripciones tan largas que achican la letra impresa.</p></div><button class="btn pri" data-act="review">Revisar</button></div><div id="revOut"></div></div>
   <div class="card pad"><h3 class="ct">Nueva organización de la carta</h3><div class="act"><div><b>Aplicar nueva organización</b><p>Carta de 2 hojas (frente y respaldo), copas condensadas en 2 productos con tamaños, Migote a 14k, productos nuevos y Nevera con precios. Tus categorías actuales quedan <b>ocultas</b> al final por si quieres volver. Conserva lo agotado, tu contacto y tu apariencia.</p></div><button class="btn pri" data-act="applyCarta">Aplicar</button></div><div class="act"><div><b>Recuperar mis descripciones</b><p>Si la nueva organización cambió textos que habías escrito, los trae de vuelta desde tus categorías «Anterior ·».</p></div><button class="btn" data-act="recoverDesc">Recuperar</button></div><div class="act"><div><b>Desde un respaldo (.json)</b><p>Elige el archivo que exportaste (dulce-cafe-respaldo.json): solo trae descripciones y subtítulos; no cambia precios, orden ni productos.</p></div><button class="btn pri" data-act="recoverFile">Elegir archivo</button></div><input type="file" id="descF" accept=".json" hidden></div>
   <div class="card pad"><h3 class="ct">Respaldo</h3><div class="act"><div><b>Exportar</b><p>Descarga una copia de tu carta (.json).</p></div><button class="btn" data-act="export">Exportar</button></div><div class="act"><div><b>Importar</b><p>Carga una copia guardada antes.</p></div><button class="btn" data-act="import">Importar</button></div><input type="file" id="impF" accept=".json" hidden>
   ${h.length?`<p style="margin:14px 0 2px;font-weight:600">Últimos guardados</p>${h.map((x,k)=>`<div class="act"><div><b style="font-weight:500">${new Date(x.t).toLocaleString('es')}</b></div><button class="btn" data-act="restore" data-k="${k}">Restaurar</button></div>`).join('')}`:''}</div>
@@ -593,6 +621,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case 'mic':{const ta=$('[data-qk="'+b.dataset.qk+'"]'),r=new SR();r.lang='es-CO';r.onresult=ev=>{const t=ev.results[0][0].transcript;ta.value=(ta.value+' '+t).trim();ta.dispatchEvent(new Event('input',{bubbles:true}))};r.start();break}
   case 'applyCarta':applyCarta();break;
   case 'recoverDesc':recoverDesc();break;
+  case 'review':runReview();break;
+  case 'applySheets':{let a=[];try{a=JSON.parse(decodeURIComponent(b.dataset.a))}catch(e){}D.categories.filter(c=>!c.hidden).forEach(c=>{c.sheet=a.includes(c.title)?'1':'2'});touch();render();toast('Reparto aplicado. Cambia también el texto «Continúa al respaldo…» si hace falta, y guarda.');break}
   case 'recoverFile':$('#descF').click();break;
   case 'tipCarta':try{localStorage.setItem('dc_tip_carta8','1')}catch(x){}render();break;
   case 'openPv':try{localStorage.setItem('dc_tip_pv','1')}catch(x){}openSim();break;
@@ -658,13 +688,15 @@ async function save(){if(!dirty)return;const bs=[$('#bSave'),$('#simSave')];if(b
     if(snap.theme)snap.theme.image='';  /* el historial no guarda la foto: pesaría demasiado */
     h.unshift({t:Date.now(),d:snap});
     if(new Blob([JSON.stringify(D)]).size>950000)throw new Error('size');  /* Firestore admite ~1 MB por documento */
-    await DC.save(D);try{localStorage.setItem('dc_hist',JSON.stringify(h.slice(0,5)))}catch(x){}clean();vib();toast('Guardado. Ya lo ven tus clientes')}
-  catch(err){console.error(err);toast(err&&err.message==='size'?'La carta pesa demasiado por la foto. Cambia o quita la foto de fondo e intenta de nuevo.':'No se pudo guardar. Revisa tu conexión.')}bs[0].disabled=bs[1].disabled=false;bs[0].textContent='Guardar';bs[1].textContent='Guardar'}
+    let r=await DC.save(D,baseUp);
+    if(r&&r.conflict){if(!await ask('Otro dispositivo guardó cambios','Mientras editabas, la carta se guardó desde otro dispositivo o por otra persona. Si guardas ahora, esos cambios se reemplazan por los tuyos.','Guardar igual'))throw new Error('cancel');r=await DC.save(D)}
+    baseUp=D.updated||0;try{localStorage.setItem('dc_hist',JSON.stringify(h.slice(0,5)))}catch(x){}clean();vib();toast('Guardado. Ya lo ven tus clientes')}
+  catch(err){if(!(err&&err.message==='cancel'))console.error(err);if(err&&err.message==='cancel'){}else toast(err&&err.message==='size'?'La carta pesa demasiado por la foto. Cambia o quita la foto de fondo e intenta de nuevo.':'No se pudo guardar. Revisa tu conexión.')}bs[0].disabled=bs[1].disabled=false;bs[0].textContent='Guardar';bs[1].textContent='Guardar'}
 $('#bSave').onclick=save;
-$('#bDis').onclick=async()=>{if(await ask('Descartar cambios','Se perderán los cambios que no has guardado.','Descartar')){closeQE(true);D=DC.normalize(await DC.load());clean();render()}};
+$('#bDis').onclick=async()=>{if(await ask('Descartar cambios','Se perderán los cambios que no has guardado.','Descartar')){closeQE(true);D=DC.normalize(await DC.load());baseUp=D.updated||0;clean();render()}};
 
 /* ---------- arranque ---------- */
-async function enter(){try{D=DC.normalize(await DC.load())}catch(e){$('#loginErr').hidden=false;$('#loginErr').textContent='No se pudo cargar: '+(e.message||e);return showLogin()}
+async function enter(){try{D=DC.normalize(await DC.load());baseUp=D.updated||0}catch(e){$('#loginErr').hidden=false;$('#loginErr').textContent='No se pudo cargar: '+(e.message||e);return showLogin()}
   $('#login').hidden=true;$('#app').hidden=false;render(true);placeAll();
   try{const d=JSON.parse(localStorage.getItem('dc_draft')||'null');if(d&&JSON.stringify(d)!==JSON.stringify(D)&&await ask('Borrador encontrado','Hay cambios sin guardar de tu última sesión.','Recuperar')){D=DC.normalize(d);touch();render(true)}}catch(e){}}
 function showLogin(){$('#app').hidden=true;$('#login').hidden=false;$('#demoNote').hidden=!DC.demo}

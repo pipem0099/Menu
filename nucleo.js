@@ -60,12 +60,21 @@ window.DC = (function () {
       const s = await fb.fs.getDoc(ref());
       return s.exists() ? s.data() : clone(window.DEFAULT_MENU);
     },
-    async save(d) {
+    /* base = marca de tiempo de la carta que se cargó para editar. Si en Firebase hay una más nueva (otro dispositivo u otra persona guardó),
+       no se sobrescribe y se devuelve {conflict:true}; sin base se guarda igual. */
+    async save(d, base) {
+      if (!demo) {
+        await boot();
+        if (base) {
+          const s = await fb.fs.getDoc(ref()), r = s.exists() ? (s.data().updated || 0) : 0;
+          if (r && r !== base) return { conflict: true, remote: r };
+        }
+      }
       d.updated = Date.now();
-      if (demo) { cache(d); return; }
-      await boot();
+      if (demo) { cache(d); return { ok: true }; }
       await fb.fs.setDoc(ref(), d);
       cache(d);
+      return { ok: true };
     },
     async onUser(cb) {
       if (demo) { cb({ email: 'modo-demo', demo: true }); return; }

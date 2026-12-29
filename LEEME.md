@@ -95,6 +95,13 @@ Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendie
 - **Alcohol:** en cada producto, «Alcohol» → Con alcohol / Sin alcohol, y se muestra una etiqueta junto al nombre (texto editable: «Con cerveza»).
 - **Impresión para imprenta:** el marco decorativo queda a 12 mm del borde (`PRINT_SAFE_MM`), el fondo llega a sangre, colores exactos, grises de descripciones y puntos guía más oscuros, y exactamente 2 hojas.
 
+## Revisar la carta y proteger tus cambios
+- **Ajustes → Revisar la carta → Revisar:** lista productos sin precio o sin nombre, precios raros, productos repetidos entre categorías, categorías vacías y descripciones tan largas que achican la letra impresa. Cada punto tiene un botón **Abrir** que va directo al producto. Conviene pulsarlo antes de cada impresión.
+- **Carta impresa:** el mismo botón informa la letra que le queda a cada hoja, avisa si una hoja **no cabe** (parte del final se recortaría) y propone otro reparto de categorías con un botón **Aplicar**. Cada hoja es de alto fijo: nunca pasa a una 3.ª hoja ni mueve los pies de página. El alto de cada producto se calcula midiendo el texto real (descripciones, nombres largos y filas de cápsulas de sabores).
+- **Títulos de las listas editables:** «1. ELIGE EL TAMAÑO:», «2. ELIGE TUS SABORES:» y «ELIGE 1 SABOR:» se cambian tocándolos en el editor, o en el producto → Sabores (el «1.» y «2.» se ponen solos).
+- **No se pisan cambios:** si guardas desde un dispositivo y la carta ya se había guardado desde otro (tú desde el celular y otra persona desde el computador, por ejemplo), el panel avisa antes de reemplazarla.
+- **Seguridad:** `firebase.json` y `_headers` (Netlify) agregan protecciones estándar del navegador (nosniff, referrer, marcos), y las reglas de Firestore no aceptan guardar una carta sin categorías. Después de publicar, copia `firestore.rules` en la consola de Firebase (o `firebase deploy --only firestore:rules`).
+
 ## Aplicar la nueva organización
 Panel → Ajustes → **Nueva organización de la carta → Aplicar**. Reemplaza tus categorías por las de la carta de 2 hojas (Migote a 14k, productos nuevos: Fresas con Crema, Aromática y Michelada de Bretaña, Nevera con precios). **Tus categorías actuales no se borran: todas quedan ocultas al final** (con el prefijo «Anterior ·»). Con el botón **Recuperar mis descripciones** puedes traer de vuelta tus textos desde ahí o desde el historial de ese dispositivo, y con **Desde un respaldo (.json)** desde el archivo que exportaste (solo cambia descripciones y subtítulos; no toca precios, orden ni productos). Nada se publica hasta que guardes, y puedes descartar antes. Revisa Aromática y Fresas con Crema: sus descripciones las escribí yo.
 
