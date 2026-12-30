@@ -50,7 +50,7 @@ Genera un QR (por ejemplo en https://www.qr-code-generator.com o desde Canva) co
 ---
 
 ## Para imprimir
-Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendiente y abre **directo el diálogo de imprimir** (en el diálogo elige *Guardar como PDF*, tamaño **Carta**, y activa **Gráficos de fondo**). Al terminar o cancelar, esa pestaña se cierra sola y vuelves al panel. El cliente nunca ve el botón de imprimir (solo aparece con `index.html?imprimir=1`).
+Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendiente y abre **directo el diálogo de imprimir** (en el diálogo elige *Guardar como PDF*, tamaño **Oficio 8,5 x 13**, y activa **Gráficos de fondo**). Al terminar o cancelar, esa pestaña se cierra sola y vuelves al panel. El cliente nunca ve el botón de imprimir (solo aparece con `index.html?imprimir=1`).
 
 ## Foto de fondo
 Se guarda dentro de la carta (máx. ≈ 250 KB, se comprime sola). Si la carta pesara demasiado para Firebase (1 MB), el panel avisa y no guarda hasta que cambies o quites la foto. El historial local no guarda la foto.
@@ -75,7 +75,7 @@ Se guarda dentro de la carta (máx. ≈ 250 KB, se comprime sola). Si la carta p
 - Impresión: `@page { margin: 0 }`, fondo y marco de borde a borde. Imprime con «Gráficos de fondo» activado y márgenes en *Ninguno*.
 
 ## Carta impresa (2 hojas Carta: frente y respaldo)
-Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendiente y abre **directo el diálogo de imprimir** (elige *Guardar como PDF*, tamaño **Carta**, y activa **Gráficos de fondo**). Al terminar o cancelar, esa pestaña se cierra sola.
+Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendiente y abre **directo el diálogo de imprimir** (elige *Guardar como PDF*, tamaño **Oficio 8,5 x 13**, y activa **Gráficos de fondo**). Al terminar o cancelar, esa pestaña se cierra sola.
 
 - **Hoja 1 (Cafetería & Dulce):** encabezado completo + Calientes & Tradición + Postres & Copas de Helado. Al pie: «Continúa al respaldo…» (editable en Textos del menú) y la dirección.
 - **Hoja 2 (Refrescantes, Tardeo & Antojos):** encabezado de una línea (DULCE & CAFÉ) + Bebidas Frías + Jugos | Micheladas lado a lado + franja Nevera | Snacks al pie + mensaje final en cursiva con ✦.
@@ -93,7 +93,7 @@ Panel → pestaña **Imprimir** → **Imprimir o guardar PDF**: guarda lo pendie
 - **Precios:** siempre con «k» y sin ceros sobrantes (8000 → 8k, 7500 → 7.5k, 8.0 → 8k). Van alineados a la derecha, en negrita, con puntos guía; las presentaciones van en lista vertical, nunca dentro de un párrafo.
 - **Listas con títulos automáticos:** presentaciones + sabores → «1. ELIGE EL TAMAÑO:» y «2. ELIGE TUS SABORES:» (el título se cambia en el producto, p. ej. «Elige la base» / «Elige la fruta» en el Jugo Natural); precio único + sabores → «ELIGE 1 SABOR:».
 - **Alcohol:** en cada producto, «Alcohol» → Con alcohol / Sin alcohol, y se muestra una etiqueta junto al nombre (texto editable: «Con cerveza»).
-- **Impresión para imprenta:** el marco decorativo queda a 8 mm del borde (`PRINT_SAFE_MM`), el fondo llega a sangre, colores exactos, grises de descripciones y puntos guía más oscuros, y exactamente 2 hojas.
+- **Impresión para imprenta:** el marco decorativo queda a 5 mm del borde (`PRINT_SAFE_MM`), el fondo llega a sangre, colores exactos, grises de descripciones y puntos guía más oscuros, y exactamente 2 hojas.
 
 ## Revisar la carta y proteger tus cambios
 - **Ajustes → Revisar la carta → Revisar:** lista productos sin precio o sin nombre, precios raros, productos repetidos entre categorías, categorías vacías y descripciones tan largas que achican la letra impresa. Cada punto tiene un botón **Abrir** que va directo al producto. Conviene pulsarlo antes de cada impresión.

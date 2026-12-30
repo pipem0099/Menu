@@ -231,7 +231,7 @@ footer p{font-family:var(--serif);font-style:normal;font-size:1.02rem;line-heigh
 /* =========================================================
    VERSIÓN IMPRESA — carta, 2 columnas, doble marco, siempre en modo claro
    ========================================================= */
-@page{size:letter portrait;margin:0}   /* sin márgenes: fondo y marcos llegan de borde a borde (si imprimes horizontal: letter landscape) */
+@page{size:8.5in 13in;margin:0}   /* sin márgenes: fondo y marcos llegan de borde a borde (si imprimes horizontal: letter landscape) */
 
 /* ---------- Estilos elegibles desde Apariencia (solo pantalla; el PDF no cambia) ---------- */
 @media screen{
@@ -335,12 +335,12 @@ body{font-size:.75rem;line-height:1.38}
 .only-print{display:inline!important}
 .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
 /* Un solo fondo y un solo marco por hoja (position:fixed se repite en cada página) */
-.print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:var(--safe);left:var(--safe);width:calc(51rem - 2 * var(--safe));height:calc(66rem - 2 * var(--safe));border:.2rem solid var(--ink);box-shadow:none;border-radius:0}   /* marco a 8 mm del borde: la guillotina no lo toca; el fondo sí llega a sangre */
+.print-frame{display:block;position:fixed;z-index:50;pointer-events:none;top:var(--safe);left:var(--safe);width:calc(51rem - 2 * var(--safe));height:calc(78rem - 2 * var(--safe));border:.2rem solid var(--ink);box-shadow:none;border-radius:0}   /* marco a 5 mm del borde: la guillotina no lo toca; el fondo sí llega a sangre */
 .print-frame::after{content:"";position:absolute;inset:.375rem;border:.0667rem solid var(--ink)}
-.wm-page{position:fixed;top:0;left:0;width:100vw;height:calc(100vw * 11 / 8.5);opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center;z-index:0}
+.wm-page{position:fixed;top:0;left:0;width:100vw;height:calc(100vw * 13 / 8.5);opacity:var(--wmp);display:block;box-shadow:none;border-radius:0;background-size:cover;background-position:center;z-index:0}
 #pd,html.simprint #pd{display:block!important;position:relative;z-index:1}
 /* Hoja */
-.pg{--sp:1;--fs:1;position:relative;display:flex;flex-direction:column;width:51rem;height:65.9rem;padding:calc(var(--safe) + 1.4rem) calc(var(--safe) + 1.3rem) calc(var(--safe) + 5.1rem);break-after:page;page-break-after:always;overflow:visible}
+.pg{--sp:1;--fs:1;position:relative;display:flex;flex-direction:column;width:51rem;height:77.9rem;padding:calc(var(--safe) + 1.4rem) calc(var(--safe) + 1.3rem) calc(var(--safe) + 5.1rem);break-after:page;page-break-after:always;overflow:visible}
 .pg:last-child{break-after:auto;page-break-after:auto}
 .pg-in{display:flex;flex-direction:column;justify-content:space-between;gap:calc(.6rem*var(--sp));flex:1 1 0;min-height:0;overflow:hidden}   /* alto fijo: si algo no cupiera, se recorta aquí y nunca pasa a otra hoja ni mueve los pies */
 .pg-in > *{flex:none}
@@ -434,6 +434,9 @@ html:not([data-printk="1"]) .k{display:none}   /* con «k» o sin «k»: se camb
 #pd .hero{padding-bottom:calc(.4rem*var(--sp))}
 /* Descripciones más legibles (igual en las dos hojas) */
 #pd .desc{font-size:calc(.71rem*var(--fs))}
+#pd .desc{font-size:calc(.78rem*var(--fs));line-height:1.25}
+#pd .name{font-size:calc(.92rem*var(--fs))}
+#pd .pair,#pd .p-next,#pd .brand-sub,#pd .tagline b,#pd .tagline strong,#pd .flv-l{color:#7A3E0B!important}
 /* Sin etiquetas «Con cerveza / Sin alcohol» en el papel */
 #pd .alc{display:none}
 /* Frases de cierre: mismo tamaño en las dos hojas */
@@ -449,8 +452,74 @@ html:not([data-printk="1"]) .k{display:none}   /* con «k» o sin «k»: se camb
 /* Con el cuadro debajo: solo Fresas–Tortas lleva aire extra; lo demás se lo queda el dibujo */
 #pd .with-cuadro > .pcol.airy > .item:not(:first-child){padding-bottom:calc(.3rem*var(--sp));margin-bottom:calc(.3rem*var(--sp))}
 #pd .with-cuadro > .pcol.airy > .item:first-child{padding-bottom:calc(.65rem*var(--sp));margin-bottom:calc(.65rem*var(--sp))}
+/* Letra grande (4 caras): encabezado, etiquetas y pie crecen en la misma proporción */
+#pd.big .brand-name{font-size:2.9rem}
+#pd.big .brand-sub{font-size:.9rem}
+#pd.big .hero p{font-size:1.1rem}
+#pd.big .hero-mini{font-size:1.2rem}
+#pd.big .tag{font-size:.74rem}
+#pd.big .p-close{font-size:1rem}
+#pd.big .p-line .p-ig,#pd.big .p-line .info{font-size:.95rem}
+#pd.big .pg-in > .hero-mini + .psec:last-child{margin-block:auto}
+/* Marco amplio: márgenes internos ajustados para dar el espacio a la letra */
+#pd .pg{padding:calc(var(--safe) + .7rem) calc(var(--safe) + .85rem) calc(var(--safe) + 2.8rem)}
+/* Pie en una sola línea: menos alto, más espacio para la carta */
+#pd .p-foot{bottom:calc(var(--safe) + .85rem);display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:1.4rem}
+#pd .p-foot::before{flex-basis:100%;max-width:14rem;margin:0 30% .3rem}
+#pd .p-foot .p-next,#pd .p-foot .p-line,#pd .p-foot .p-ig,#pd .p-foot .info{margin:0}
+#pd .p-foot .p-next{font-size:.72rem}
+#pd .p-foot .p-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.8rem}
 /* Pie: filete divisorio */
 .p-foot::before{content:"";display:block;width:14rem;margin:0 auto .5rem;border-top:.5pt dashed #B8A89A}
+#pd .name{font-size:calc(1.08rem*var(--fs));line-height:1.15}
+#pd .price{font-size:calc(1.08rem*var(--fs))}
+#pd .desc{font-size:calc(.74rem*var(--fs));line-height:1.22}
+/* Encabezados más abajo, bienvenida grande, postres más juntos */
+#pd .pg{padding-top:calc(var(--safe) + 1.5rem)}
+#pd .brand-name{font-size:2.4rem;line-height:1.1}
+#pd .brand-sub{font-size:.68rem}
+#pd .tagline{font-size:1.08rem;line-height:1.3;max-width:none}
+#pd .hero-mini{font-size:1.45rem}
+#pd .pg-in > .psec ~ .psec{margin-top:0}
+#pd .pg-in > .psec ~ .psec .cat-head{margin:0 0 .35rem}
+#pd .pg-in > .psec ~ .psec .cat-title{margin:0}
+#pd .p-cuadro{min-height:8rem}
+#pd .p-cuadro{height:13rem;min-height:0;flex:none}
+/* Encabezado en un solo bloque: texto a la izquierda, cuadro a la derecha a su misma altura, línea completa debajo */
+#pd .pg .hero.lado{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:0 .4rem .7rem;
+  background:linear-gradient(var(--ink),var(--ink)) center bottom/100% .0667rem no-repeat}
+#pd .hero.lado .hero-txt{flex:1;min-width:0;text-align:center}
+#pd .hero.lado .p-cuadro{order:2;flex:none;width:12.6rem;height:8.8rem;min-height:0}
+#pd .hero.lado .tagline{text-wrap:balance}
+#pd .pg:first-child .psec ~ .psec{margin-top:.6rem}
+#pd .hero.lado .orn{margin-left:auto;margin-right:auto}
+#pd .pg:first-child .psec:first-of-type .cat-head{margin-top:.5rem}
+#pd .pg:first-child .pg-in{justify-content:flex-start}
+/* Composición superior centrada, etiqueta en línea, más margen y líneas guía visibles */
+#pd .pg .hero.lado{justify-content:center;gap:2.2rem}
+#pd .hero.lado .hero-txt{flex:0 0 auto;width:20rem}
+#pd .hero.lado .p-cuadro{width:10.6rem;height:7.3rem}
+#pd .hero.lado .tagline{font-size:.95rem;font-weight:400}
+#pd .pg-in{padding-left:.55rem;padding-right:.55rem}
+#pd .row .tag{margin:0 0 0 .4rem;align-self:center;white-space:nowrap}
+#pd .leader{border-bottom:.11rem dotted #A98B62;opacity:1}
+/* Encabezado como sello de marca: nombre, filete vertical y cuadro */
+#pd .pg .hero.lado{gap:0}
+#pd .hero.lado .hero-txt{width:23rem;padding-right:1.4rem;border-right:.07rem solid #C9AD85}
+#pd .hero.lado .brand-name{font-size:2.9rem;line-height:1.05}
+#pd .hero.lado .brand-sub{letter-spacing:.3em}
+#pd .hero.lado .tagline{font-size:.95rem;text-wrap:wrap}
+#pd .hero.lado .p-cuadro{width:12rem;height:8.2rem;margin-left:1.4rem}
+/* Título al extremo izquierdo; el cuadro aprovecha el espacio de la derecha */
+#pd .pg .hero.lado{justify-content:space-between;padding-left:0;padding-right:0}
+#pd .hero.lado .hero-txt{width:auto;text-align:left;padding-right:0;border-right:0}
+#pd .hero.lado .orn{margin-left:0;margin-right:0}
+#pd .hero.lado .tagline{margin-left:0;margin-right:0}
+#pd .hero.lado .p-cuadro{width:16.4rem;height:11.5rem;margin-left:0}
+/* Sin cuadro: encabezado centrado */
+#pd .pg .hero.lado{justify-content:center}
+#pd .hero.lado .hero-txt{flex:1;text-align:center}
+#pd .hero.lado .orn,#pd .hero.lado .tagline{margin-left:auto;margin-right:auto}
 </style>
 <style>
 @media screen{#pd{display:none}}
@@ -776,10 +845,11 @@ function setupObservers(){
    · Cada hoja es de tamaño fijo con los bloques repartidos con space-between. Se calcula (sin medir el DOM) cuánto ocupa cada hoja y,
      si hay demasiado contenido, se reduce un poco la letra y el espaciado de esa hoja para que nunca pase a una 3.ª hoja. */
 const PRINT_SOLDOUT = 'ocultar';       // agotados/inactivos en papel: 'ocultar' (no salen) · 'etiqueta' (con «Agotado») · 'normal' (como disponibles)
-const PRINT_SAFE_MM = 8;              // área segura de corte: el marco decorativo queda a estos mm del borde de la hoja (menos = marco más grande)
+const PRINT_SAFE_MM = 5;              // área segura de corte: el marco decorativo queda a estos mm del borde de la hoja (menos = marco más grande)
 const PRINT_SHEET1 = /caliente|postre|copa|helado|torta|dulce/i;   // por nombre: van en la Hoja 1 (lo demás, en la 2)
 const PRINT_STRIP = /nevera|snack/i;                               // franja discreta al pie de la Hoja 2
-const PRINT_TYPE = 1.12;               // tamaño de letra al que se aspira (1 = el de antes). Baja solo si el contenido no cabe en la hoja
+const PRINT_BIG = false;                 // letra grande: la carta sale en 4 caras (false = vuelve a 2)
+const PRINT_TYPE = PRINT_BIG ? 1.45 : 1.4;               // tamaño de letra al que se aspira (1 = el de antes). Baja solo si el contenido no cabe en la hoja
 const PRINT_SAFE = PRINT_SAFE_MM / 4.2333;   // el mismo margen en rem (1 rem = 12 pt = 4,233 mm)
 const PRINT_CAP = 66 - (PRINT_SAFE + 1.4) - (PRINT_SAFE + 5.1);   // rem útiles por hoja: alto − margen de arriba − margen de abajo (incluye el pie)
 const PRINT_HERO = 10.4, PRINT_MINI = 3.2, PRINT_CLOSE = 1.9;     // alto estimado del encabezado, del encabezado compacto y del mensaje final
@@ -796,12 +866,22 @@ function pAvail(i){
   }
   return o;
 }
-function printSections(cats){
+function printSectionsBase(cats){
   const out = [];
   cats.forEach(c => {
     const items = c.items.map(pAvail).filter(Boolean);
     if (!items.length) return;                                                                         // categoría vacía: no sale
     out.push({ title: c.title, sub: c.sub, items, sheet: pSheetOf(c), strip: PRINT_STRIP.test(c.title || '') });
+  });
+  return out;
+}
+function printSections(cats){
+  const out = [];
+  printSectionsBase(cats).forEach(s => {
+    const copas = s.items.filter(i => i.variants && i.variants.length > 2), otros = s.items.filter(i => !copas.includes(i));
+    if (/postre/i.test(s.title || '') && copas.length && otros.length)
+      out.push(Object.assign({}, s, { title: 'Copas de Helado', sub: '', items: copas }), Object.assign({}, s, { title: 'Postres', items: otros, sheet: 2 }));
+    else out.push(s);
   });
   return out;
 }
@@ -864,6 +944,13 @@ function pSplit(items){
 /* Una categoría en papel. cols: 2 (mitad izquierda / mitad derecha) o 1 (columna única, para los pares) */
 function pSecHTML(s, items, cols){
   const col = (l, cls) => `<div class="pcol${cls || ''}">${itemsHTML(l)}</div>`;
+  const copas = items.filter(i => i.variants && i.variants.length > 2), otros = items.filter(i => !copas.includes(i));
+  if (cols === 2 && /postre/i.test(s.title || '') && copas.length && otros.length) {   // dos secciones: copas | postres
+    const box = (t, left, right) => `<section class="psec"><div class="cat-head"><h2 class="cat-title">${t}</h2></div><div class="pbody">${left}${right}</div></section>`;
+    const half = Math.ceil(otros.length / 2);
+    return box('Copas de Helado', col(copas.slice(0, 1)), col(copas.slice(1)))
+         + box('Postres', col(otros.slice(0, half)), col(otros.slice(half), ' airy'));
+  }
   const k = pSplit(items); let L = items.slice(0, k), R = items.slice(k);
   const bal = L.length >= 4 && R.length >= 4;                                    // columnas largas: terminan parejas
   const airy = !bal && R.length <= 3 && L.some(i => i.variants && i.variants.length > 1);
@@ -925,7 +1012,7 @@ function printReport(){
 let LAST = null;   // lo último que pintó el menú digital (categorías visibles + textos): de aquí sale también el papel
 function buildPrintDoc(cats, X){
   const pd = $('pd'); if (!pd) return;
-  pd.innerHTML = '';                                                   // siempre se arma desde cero
+  pd.innerHTML = ''; pd.classList.remove('big');                        // siempre se arma desde cero
   document.documentElement.style.setProperty('--safe', PRINT_SAFE.toFixed(3) + 'rem');   // área segura de corte (marco y márgenes)
   if (window.EDIT) return;
   const secs = printSections(cats), s1 = pBlocks(secs.filter(s => s.sheet === 1)), s2 = pBlocks(secs.filter(s => s.sheet === 2));
@@ -941,14 +1028,27 @@ function buildPrintDoc(cats, X){
     return `<div class="pg" style="--sp:${Math.min(1, F).toFixed(3)};--fs:${F.toFixed(3)}"><div class="pg-in">${head}${blocks.map(b => b.html).join('')}${closeHTML}</div>${foot(hint)}</div>`;
   };
   const mini = `<div class="hero-mini">${esc(String(brand).toUpperCase())}</div>`;
-  let h = sheet(hero.outerHTML, s1, PRINT_HERO, s2.length ? '' : close, s2.length ? next : '');
-  if (s2.length) h += sheet(mini, s2, PRINT_MINI, close, '');
+  let h = '';
+  if (PRINT_BIG && s1.length > 1 && s2.length > 1) {                    // cada hoja se reparte en dos caras
+    const faces = [s1.slice(0, 1), s1.slice(1), s2.slice(0, 1), s2.slice(1)];
+    faces.forEach((f, i) => { h += sheet(i ? mini : hero.outerHTML, f, i ? PRINT_MINI : PRINT_HERO, i === 3 ? close : '', ''); });
+    pd.classList.add('big');
+  } else {
+    h = sheet(hero.outerHTML, s1, PRINT_HERO, s2.length ? '' : close, s2.length ? next : '');
+    if (s2.length) h += sheet(mini, s2, PRINT_MINI, close, '');
+  }
   pd.innerHTML = h;
-  /* El cuadro baja del encabezado al hueco bajo la columna corta de postres (si no hay hueco, se queda arriba) */
-  const spot = pd.querySelector('.pg .pcol.airy'), em = pd.querySelector('.pg .hero .emblem');
-  if (spot && em && !em.hidden) {
-    const box = document.createElement('div'); box.className = 'p-cuadro';
-    box.appendChild(em); spot.appendChild(box); spot.parentNode.classList.add('with-cuadro');
+  /* Cuadro a la izquierda del encabezado */
+  pd.querySelectorAll('.pg .tag:not(.ghost)').forEach(t => {       // etiqueta en la misma línea del nombre
+    const n = t.closest('.item').querySelector('.row .name'); if (n) n.after(t); });
+  pd.querySelectorAll('.pg .tag.ghost').forEach(t => t.remove());
+  const hd = pd.querySelector('.pg .hero'), em = hd && hd.querySelector('.emblem');
+  if (em && !em.hidden) {                                        // cuadro a la izquierda, encabezado a la derecha
+    const txt = document.createElement('div'); txt.className = 'hero-txt';
+    [...hd.children].filter(c => c !== em).forEach(c => txt.appendChild(c));
+    const tg = txt.querySelector('.tagline'), w = tg && document.createTreeWalker(tg, NodeFilter.SHOW_TEXT);
+    for (let t; w && (t = w.nextNode());) { const k = t.data.indexOf('. '); if (k > -1) { const r = t.splitText(k + 2); r.before(document.createElement('br')); break; } }   // la frase se parte tras el primer punto
+    em.remove(); hd.append(txt); hd.classList.add('lado');   // sin cuadro
   }
 }
 function fitPages(){}   // ya no se mide nada: el tamaño se calcula al armar las hojas (buildPrintDoc)
@@ -968,12 +1068,11 @@ function pMeasure(){
     };
     const set = (pg, F, sp) => { pg.style.setProperty('--fs', F.toFixed(3)); pg.style.setProperty('--sp', sp.toFixed(3)); };
     /* 1) La misma letra en todas las hojas: la que cabe en la más llena */
-    let F = PRINT_TYPE;
-    pages.forEach(pg => { for (; F > .55; F -= .01) { set(pg, F, Math.min(1, F)); if (fits(pg)) break; } });
+    const Fs = [...pages].map(pg => { let F = PRINT_TYPE; for (; F > .55; F -= .01) { set(pg, F, Math.min(1, F)); if (fits(pg)) break; } return F; });
     /* 2) Donde sobra hoja, solo crece el espacio entre productos (nunca la letra) */
-    pages.forEach(pg => {
-      const base = Math.min(1, F); let sp = base; set(pg, F, sp);
-      while (sp < 1.6) { set(pg, F, sp + .05); if (!fits(pg)) break; sp += .05; }
+    pages.forEach((pg, n) => {
+      const F = Math.min(...Fs), base = Math.min(1, F); let sp = base; set(pg, F, sp);
+      while (sp < (n ? 1.6 : 1)) { set(pg, F, sp + .05); if (!fits(pg)) break; sp += .05; }
       set(pg, F, sp);
     });
   } finally { css.media = 'print'; h.style.removeProperty('font-size'); scrollTo({ top: y, behavior: 'instant' }); }
